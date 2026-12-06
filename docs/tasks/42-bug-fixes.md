@@ -15,6 +15,34 @@ docs/backend-clean-architecture.md
 
 ---
 
+# TASK-42.08 Docs: clarify Epic Lifecycle Rules in CLAUDE.md
+
+## Status
+
+DONE
+
+## Context
+
+The Epic Lifecycle Rules in CLAUDE.md were ambiguous — it wasn't clear that closing an epic means both marking it DONE and moving it to `docs/tasks/done/` in one commit.
+
+## Goal
+
+Update CLAUDE.md to explicitly state that both actions happen in the same commit.
+
+## Files to Modify
+
+```txt
+CLAUDE.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-42.08 Docs: clarify Epic Lifecycle Rules in CLAUDE.md
+```
+
+---
+
 # TASK-42.07 Frontend: localize GraphQL error messages via appCode mapping
 
 ## Status

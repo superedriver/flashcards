@@ -148,8 +148,8 @@ Never start fixing before the user says to proceed.
 
 ## Epic Lifecycle Rules
 
-- Only mark an epic DONE when the user explicitly says so. Never do it autonomously after the last task.
-- When closing an epic: move the file from `docs/tasks/` to `docs/tasks/done/` — do not just update the status in place.
+- Only close an epic when the user explicitly says so. Never do it autonomously after the last task.
+- When closing an epic: update status to DONE and move the file from `docs/tasks/` to `docs/tasks/done/` — both in the same commit.
 
 ## Git Rebase Rules
 
