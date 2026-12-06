@@ -55,7 +55,7 @@ TASK-43.00 Docs: update CLAUDE.md with agent behavior rules
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

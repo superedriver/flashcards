@@ -11,3 +11,6 @@ pnpm-lock.yaml
 apps/mobile/web-build
 apps/mobile/dist
 apps/api/src/generated
+apps/mobile/android/app/.cxx
+apps/mobile/web/site.webmanifest
+wrangler.jsonc
