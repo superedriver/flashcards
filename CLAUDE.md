@@ -104,7 +104,7 @@ Auth tokens: access token in memory only; refresh token in `expo-secure-store` o
 | Security          | `docs/security/security-checklist.md`                             |
 | Task format       | `docs/tasks/cursor-task-template.md`                              |
 
-Active epic: `docs/tasks/35-account-deletion-prod-gaps.md`. Completed epics: `docs/tasks/done/`.
+Active epic: `docs/tasks/43-resend-email-provider.md`. Completed epics: `docs/tasks/done/`.
 
 ---
 
@@ -174,3 +174,15 @@ git show --stat HEAD
 ## Do Not Push
 
 Never push to remote unless explicitly asked.
+
+## Confirm Before Acting
+
+Never perform any actions (file changes, commands, commits) without explicit confirmation from the user. First — investigate and propose a plan. Only act after an explicit command: "do it", "yes", "go ahead", etc.
+
+## Answer Questions Directly
+
+When the user asks a question — answer it clearly and directly. Do not perform any actions in response to a question. Taking action in response to a question is an error.
+
+## Communication Style
+
+Communicate with the user in Simplified Technical English (ASD-STE100): short sentences, active voice, one instruction per sentence, no jargon unless it is a technical term.

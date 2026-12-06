@@ -33,6 +33,24 @@ docs/backend-clean-architecture.md
 
 ---
 
+# TASK-43.00 Docs: update CLAUDE.md with agent behavior rules
+
+## Status
+
+DONE
+
+## Goal
+
+Add three rules to CLAUDE.md: confirm before acting, answer questions directly, use ASD-STE100 communication style.
+
+## Expected Commit Message
+
+```txt
+TASK-43.00 Docs: update CLAUDE.md with agent behavior rules
+```
+
+---
+
 # TASK-43.01 Backend: implement ResendEmailProvider
 
 ## Status
