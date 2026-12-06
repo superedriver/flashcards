@@ -51,6 +51,24 @@ TASK-43.00 Docs: update CLAUDE.md with agent behavior rules
 
 ---
 
+# TASK-43.02 Backend: check Resend error response in ResendEmailProvider
+
+## Status
+
+DONE
+
+## Goal
+
+Resend SDK returns `{ data, error }` instead of throwing. Add error check and throw on failure.
+
+## Expected Commit Message
+
+```txt
+TASK-43.02 Backend: check Resend error response in ResendEmailProvider
+```
+
+---
+
 # TASK-43.01 Backend: implement ResendEmailProvider
 
 ## Status

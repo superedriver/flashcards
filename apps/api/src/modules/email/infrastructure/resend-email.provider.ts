@@ -17,12 +17,15 @@ export class ResendEmailProvider implements EmailProviderPort {
   }
 
   async send(message: EmailMessage): Promise<void> {
-    await this.resend.emails.send({
+    const { error } = await this.resend.emails.send({
       from: this.from,
       to: message.to,
       subject: message.subject,
       text: message.text,
       html: message.html,
     });
+    if (error) {
+      throw new Error(`Resend error: ${error.message}`);
+    }
   }
 }
