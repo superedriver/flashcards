@@ -1,0 +1,689 @@
+# EPIC-44 Dependency Audit and Update
+
+## Epic Goal
+
+Audit and update project dependencies to eliminate security vulnerabilities, resolve peer dependency conflicts, align package versions, and reduce technical debt — without changing business logic or application behavior.
+
+## Scope
+
+```txt
+- Upgrade pnpm from 9 to 10
+- Run security audit and fix confirmed vulnerabilities
+- Align Prisma package versions (prisma, @prisma/client, @prisma/adapter-pg)
+- Update NestJS from 12.1.1 to 12.6.3
+- Resolve GraphQL peer dependency conflicts
+- Migrate Google Gemini SDK from @google/generative-ai to @google/genai
+- Upgrade Expo SDK from 57 to 58
+- Evaluate Tamagui 3 migration
+- Final QA validation
+```
+
+## This Epic Does Not Include
+
+```txt
+- New features or UI/UX changes
+- Changes to Learning Steps algorithm
+- Migration to Prisma 8
+- Upgrading pnpm beyond major version 10
+- Refactoring unrelated to dependency updates
+```
+
+## Epic Status
+
+IN PROGRESS
+
+## Branch
+
+`epic-44`
+
+## Related Documents
+
+```txt
+docs/architecture.md
+docs/backend-clean-architecture.md
+```
+
+---
+
+# TASK-44.00 Docs: create EPIC-44
+
+## Status
+
+DONE
+
+## Goal
+
+Create the EPIC-44 documentation file. Define scope, task breakdown, and acceptance criteria.
+
+## Expected Commit Message
+
+```txt
+TASK-44.00 Docs: create EPIC-44 dependency audit and update
+```
+
+---
+
+# TASK-44.01 Infra: upgrade pnpm to v10
+
+## Status
+
+TODO
+
+## Context
+
+The project uses pnpm 9.0.0 declared in `package.json` `packageManager` field and in `.github/workflows/ci.yml`. On macOS ARM, pnpm 9.0.0 crashes during `pnpm audit` with a V8 segfault, making security auditing impossible. pnpm 10 is the current stable major version.
+
+## Goal
+
+Upgrade pnpm from 9 to 10. Run a full security audit and record the results.
+
+## Files to Modify
+
+```txt
+package.json
+.github/workflows/ci.yml (if pnpm version is pinned there)
+```
+
+## Requirements
+
+```txt
+1. Update "packageManager" field in package.json to pnpm@10.x.x (latest stable).
+2. Verify CI/CD config reads pnpm version from package.json (not hardcoded).
+3. Run `pnpm install` — verify lock file regenerates without errors.
+4. Run `pnpm audit` — record output in this task.
+5. Run `pnpm outdated` across all workspaces — record summary.
+6. Review existing pnpm overrides in package.json (pretty-format, esbuild, @react-native/metro-config) — confirm each is still necessary; remove obsolete ones.
+7. Verify `pnpm install --frozen-lockfile` passes after the upgrade.
+```
+
+## Acceptance Criteria
+
+```txt
+- pnpm 10 is active in local dev and CI.
+- pnpm audit runs without crashing.
+- pnpm install --frozen-lockfile passes.
+- All pnpm overrides are justified or removed.
+- Audit results are documented in this task.
+```
+
+## Commands to Run
+
+```bash
+pnpm install
+pnpm audit
+pnpm outdated
+pnpm install --frozen-lockfile
+pnpm build:api
+pnpm mobile:typecheck
+```
+
+## Do Not Do
+
+```txt
+- Do not upgrade pnpm beyond major version 10.
+- Do not update any other dependencies in this task.
+- Do not change business logic.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.01 Infra: upgrade pnpm to v10
+```
+
+---
+
+# TASK-44.02 Security: fix vulnerable dependencies
+
+## Status
+
+TODO
+
+## Context
+
+After TASK-44.01, `pnpm audit` output is available. This task acts on the confirmed vulnerabilities found in that audit.
+
+Known candidates from static analysis: `@xmldom/xmldom` (versions 0.8.13 and 0.9.10 have known CVEs) and `glob` (outdated transitive dependency).
+
+## Goal
+
+Fix confirmed high and critical vulnerabilities. Update parent packages where possible instead of forcing transitive dependency versions. Document vulnerabilities that cannot be fixed without breaking compatibility.
+
+## Requirements
+
+```txt
+1. For each confirmed high/critical vulnerability:
+   a. Identify the parent package that brings in the vulnerable transitive dependency.
+   b. Update the parent package to a version that ships a patched transitive dependency.
+   c. If no compatible fix exists, document the vulnerability and its status in this task.
+2. After fixes, re-run `pnpm audit` to confirm the vulnerability count decreased.
+3. Do not force-override transitive dependencies unless there is no other option.
+```
+
+## Acceptance Criteria
+
+```txt
+- All confirmed critical and high vulnerabilities are either fixed or documented with justification.
+- pnpm audit output after this task shows no unaddressed critical/high issues.
+- pnpm install --frozen-lockfile passes.
+- pnpm build:api and pnpm mobile:typecheck pass.
+```
+
+## Commands to Run
+
+```bash
+pnpm audit
+pnpm install --frozen-lockfile
+pnpm build:api
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not update packages beyond what is needed to fix vulnerabilities.
+- Do not change business logic.
+- Do not perform Prisma, NestJS, or Expo updates — those are separate tasks.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.02 Security: fix vulnerable dependencies
+```
+
+---
+
+# TASK-44.03 Backend: align Prisma versions
+
+## Status
+
+TODO
+
+## Context
+
+The API has three Prisma-related packages at mismatched versions:
+
+| Package              | Current |
+| -------------------- | ------- |
+| `prisma`             | 7.8.0   |
+| `@prisma/client`     | 7.10.0  |
+| `@prisma/adapter-pg` | 7.10.0  |
+
+Prisma requires all three packages to be on the same version. The mismatch between `prisma@7.8.0` and the client/adapter at `7.10.0` can cause subtle runtime issues.
+
+## Goal
+
+Align all three packages to the same version (7.10.1 — the latest 7.x patch, to be confirmed before implementation). Do not migrate to Prisma 8.
+
+## Files to Modify
+
+```txt
+apps/api/package.json
+```
+
+## Requirements
+
+```txt
+1. Confirm 7.10.1 is the latest stable 7.x release before updating.
+2. Update prisma, @prisma/client, and @prisma/adapter-pg to the same version.
+3. Run prisma generate after the update.
+4. Run the full API test suite.
+5. Verify database connection, migrations, and transactions work correctly.
+```
+
+## Acceptance Criteria
+
+```txt
+- prisma, @prisma/client, and @prisma/adapter-pg are on the same version.
+- pnpm db:generate passes without errors.
+- pnpm db:validate passes.
+- pnpm build:api passes.
+- API test suite passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm db:generate
+pnpm db:validate
+pnpm build:api
+pnpm --filter @flashcards/api test
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not migrate to Prisma 8 — it is out of scope for this epic.
+- Do not change any Prisma schema or migrations.
+- Do not change business logic.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.03 Backend: align Prisma versions to 7.10.1
+```
+
+---
+
+# TASK-44.04 Backend: update NestJS to 12.6.3
+
+## Status
+
+TODO
+
+## Context
+
+NestJS core packages (`@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`, `@nestjs/testing`) are at 12.1.1. The latest stable 12.x release is 12.6.3. Related packages `@nestjs/apollo` and `@nestjs/graphql` are at 14.0.3 vs latest 14.2.2. `@nestjs/jwt` is at 12.0.2 vs 12.0.5. `@nestjs/throttler` is at 6.7.1 vs 6.8.0.
+
+## Goal
+
+Update NestJS and related `@nestjs/*` packages to their latest stable 12.x / 14.x versions. Verify that guards, interceptors, exception filters, and the GraphQL API continue to work correctly.
+
+## Files to Modify
+
+```txt
+apps/api/package.json
+```
+
+## Requirements
+
+```txt
+1. Check changelogs for NestJS 12.1.1 → 12.6.3 for breaking changes before updating.
+2. Update: @nestjs/common, @nestjs/core, @nestjs/platform-express, @nestjs/testing, @nestjs/cli, @nestjs/schematics, @nestjs/config, @nestjs/jwt, @nestjs/throttler.
+3. Update: @nestjs/apollo, @nestjs/graphql to 14.2.2.
+4. Run the full API test suite after the update.
+5. Verify auth guards, GqlThrottlerGuard, and exception filters behave correctly.
+```
+
+## Acceptance Criteria
+
+```txt
+- All @nestjs/* packages are on consistent latest 12.x/14.x versions.
+- pnpm build:api passes.
+- API test suite passes.
+- No peer dependency warnings from pnpm install.
+```
+
+## Commands to Run
+
+```bash
+pnpm build:api
+pnpm --filter @flashcards/api test
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not upgrade to NestJS 13 (not yet stable).
+- Do not change guards, interceptors, or exception filter logic — only update package versions.
+- Do not change GraphQL schema or resolvers.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.04 Backend: update NestJS to 12.6.3
+```
+
+---
+
+# TASK-44.05 GraphQL: resolve peer dependency conflicts
+
+## Status
+
+TODO
+
+## Context
+
+The project uses `graphql@17.0.2`. Several packages declare peer dependency ranges that may not include graphql 17:
+
+- `@apollo/server` — currently at 5.5.1, latest is 6.0.0 (major)
+- `@as-integrations/express5` — currently at 1.1.2, latest is 2.0.0 (major)
+- `@graphql-codegen/*` packages — cli v7, latest is v8
+- `@types/graphql-depth-limit` — may be unnecessary
+
+## Goal
+
+Resolve confirmed peer dependency conflicts. Do not upgrade `@apollo/server` or `@as-integrations/express5` to a new major version unless it is required to fix a real conflict — verify first.
+
+## Files to Modify
+
+```txt
+apps/api/package.json
+apps/mobile/package.json
+```
+
+## Requirements
+
+```txt
+1. Run `pnpm install` and record all peer dependency warnings.
+2. For each warning: determine if it causes a real runtime issue or is just a semver mismatch.
+3. Update packages only where a real conflict is confirmed.
+4. Check if @types/graphql-depth-limit is still needed — remove if unused.
+5. After changes, verify GraphQL codegen runs correctly.
+6. Verify all GraphQL queries and mutations work in the API test suite.
+```
+
+## Acceptance Criteria
+
+```txt
+- No unresolved peer dependency warnings from pnpm install.
+- pnpm --filter @flashcards/mobile codegen passes.
+- pnpm build:api passes.
+- API test suite passes.
+- GraphQL schema is unchanged.
+```
+
+## Commands to Run
+
+```bash
+pnpm install
+pnpm --filter @flashcards/mobile codegen
+pnpm build:api
+pnpm --filter @flashcards/api test
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not change GraphQL schema or public API contracts.
+- Do not upgrade @apollo/server to v6 unless required to fix a confirmed conflict.
+- Do not change resolver or query logic.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.05 GraphQL: resolve peer dependency conflicts
+```
+
+---
+
+# TASK-44.06 Backend: migrate Gemini SDK
+
+## Status
+
+TODO
+
+## Context
+
+The API uses `@google/generative-ai` to implement the AI provider (card example generation). Google deprecated this package in favor of `@google/genai`. The old SDK will eventually stop receiving updates.
+
+The AI provider lives in the `ai` module under `infrastructure/` and implements a port interface (`AiProviderPort`). All callers go through the port — no direct SDK calls outside the provider implementation.
+
+## Goal
+
+Replace `@google/generative-ai` with `@google/genai`. Adapt the AI provider implementation to the new SDK API. Keep all existing port contracts and architecture layers intact.
+
+## Related Documents
+
+```txt
+docs/backend-clean-architecture.md
+```
+
+## Files to Modify
+
+```txt
+apps/api/src/modules/ai/infrastructure/ (AI provider implementation file)
+apps/api/package.json
+```
+
+## Requirements
+
+```txt
+1. Install @google/genai: pnpm --filter @flashcards/api add @google/genai
+2. Remove @google/generative-ai: pnpm --filter @flashcards/api remove @google/generative-ai
+3. Update the AI provider to use the new SDK API — adapt request construction and response parsing.
+4. Verify error handling still works correctly (network errors, quota errors, invalid responses).
+5. Update any tests that reference the old SDK or mock it.
+6. Do not change AiProviderPort or any application/domain layer code.
+```
+
+## Acceptance Criteria
+
+```txt
+- @google/generative-ai is removed from package.json.
+- @google/genai is installed.
+- pnpm build:api passes.
+- AI provider tests pass.
+- AiProviderPort interface is unchanged.
+```
+
+## Commands to Run
+
+```bash
+pnpm build:api
+pnpm --filter @flashcards/api test
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not change AiProviderPort or any use cases that call it.
+- Do not change AI-related GraphQL schema or resolvers.
+- Do not change the prompt or generation logic — only adapt to the new SDK API.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.06 Backend: migrate Gemini SDK from @google/generative-ai to @google/genai
+```
+
+---
+
+# TASK-44.07 Mobile: upgrade Expo SDK to 58
+
+## Status
+
+TODO
+
+## Context
+
+The app is on Expo SDK 57. Expo SDK 58 is now stable. All `expo-*` packages, React, React Native, and React DOM must be upgraded together — Expo manages a compatibility matrix for these.
+
+Key packages that need version alignment: `expo`, `expo-router`, `expo-*` modules, `react`, `react-dom`, `react-native`, `babel-preset-expo`.
+
+## Goal
+
+Upgrade Expo SDK from 57 to 58 following the official Expo upgrade process. Verify the app builds and works on Android, iOS, and Web.
+
+## Files to Modify
+
+```txt
+apps/mobile/package.json
+```
+
+## Requirements
+
+```txt
+1. Run: npx expo install expo@^58 --fix
+2. Run: npx expo-doctor to identify remaining compatibility issues.
+3. Resolve all issues reported by expo-doctor.
+4. Verify React, React Native, and React DOM versions match the Expo 58 compatibility matrix.
+5. Check compatibility of: Tamagui, Reanimated, Worklets, Nitro Modules, Google Sign-In.
+6. Run pnpm mobile:typecheck — fix any type errors introduced by the upgrade.
+7. Test web build: pnpm build:web.
+```
+
+## Acceptance Criteria
+
+```txt
+- expo --version reports SDK 58.
+- expo-doctor reports no compatibility issues.
+- pnpm mobile:typecheck passes.
+- pnpm build:web passes.
+- App starts on Android, iOS, and Web without errors.
+```
+
+## Commands to Run
+
+```bash
+npx expo install expo@^58 --fix
+npx expo-doctor
+pnpm mobile:typecheck
+pnpm build:web
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not manually update individual expo-* packages — use expo install --fix.
+- Do not change app logic or UI.
+- Do not upgrade Tamagui in this task — that is covered by TASK-44.08.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.07 Mobile: upgrade Expo SDK to 58
+```
+
+---
+
+# TASK-44.08 Mobile: evaluate Tamagui 3 migration
+
+## Status
+
+TODO
+
+## Context
+
+The app uses Tamagui 2.7.7 for UI components, theming, and styling. Tamagui 3 is a major release with breaking changes. After upgrading to Expo SDK 58 in TASK-44.07, it is necessary to verify whether Tamagui 2 remains compatible or requires migration.
+
+## Goal
+
+Evaluate the feasibility and necessity of migrating from Tamagui 2 to Tamagui 3. Document the decision and its technical justification.
+
+Three acceptable outcomes:
+
+- **Migrate** — migration is justified and compatibility with Expo SDK 58 is confirmed.
+- **Keep current** — Tamagui 2 is compatible with Expo SDK 58; no migration needed.
+- **Defer** — migration is necessary or beneficial but requires a separate epic due to scope.
+
+Any of the three outcomes allows setting this task to DONE. The absence of migration does not block closing EPIC-44 if Tamagui 2 is safe and compatible.
+
+## Requirements
+
+```txt
+1. Verify Tamagui 2.7.7 compatibility with Expo SDK 58 (check official Tamagui docs and release notes).
+2. Review Tamagui 3 breaking changes (migration guide, changelog).
+3. Estimate migration effort: number of files affected, component API changes, theme/token changes, compiler config changes.
+4. Assess risks: build stability, visual regressions, testing effort.
+5. Document the chosen outcome and its justification in this task.
+6. If outcome is Migrate: apply the migration in this task.
+7. If outcome is Defer: create a new epic doc and reference it here.
+```
+
+## Acceptance Criteria
+
+```txt
+- Tamagui 2 compatibility with Expo SDK 58 is verified.
+- Tamagui 3 breaking changes are analyzed.
+- Migration effort and risks are assessed.
+- Decision (Migrate / Keep current / Defer) is documented with technical justification.
+- If migrated: pnpm mobile:typecheck and pnpm build:web pass with no visual regressions.
+- If kept: no Tamagui-related errors after Expo SDK 58 upgrade.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm build:web
+pnpm format:check
+pnpm lint
+```
+
+## Do Not Do
+
+```txt
+- Do not migrate if Tamagui 2 is compatible with Expo SDK 58 and there is no technical justification to upgrade.
+- Do not change app logic or non-Tamagui UI code.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.08 Mobile: evaluate Tamagui 3 migration
+```
+
+---
+
+# TASK-44.09 QA: validate dependency upgrades
+
+## Status
+
+TODO
+
+## Context
+
+After completing TASK-44.01 through TASK-44.08, this task performs a final validation sweep across all workspaces to confirm the dependency upgrade is complete, stable, and consistent.
+
+## Goal
+
+Run a full audit and build check across all workspaces. Document the final state of dependencies. Confirm all acceptance criteria of EPIC-44 are met.
+
+## Requirements
+
+```txt
+1. Run pnpm audit — confirm no unaddressed critical/high vulnerabilities.
+2. Run pnpm outdated across all workspaces — document any intentionally pinned packages.
+3. Verify @types/node version matches the actual Node.js version in use.
+4. Verify ESLint, TypeScript, Jest, and Vitest versions are consistent across workspaces.
+5. Run the full test suite: pnpm test.
+6. Run pnpm check (format + lint + typecheck + test).
+7. Verify pnpm install --frozen-lockfile passes from clean state.
+8. Run expo-doctor — confirm no compatibility issues.
+9. Update EPIC-44 status to DONE.
+```
+
+## Acceptance Criteria
+
+```txt
+- pnpm audit shows no unaddressed critical/high vulnerabilities.
+- pnpm install --frozen-lockfile passes.
+- pnpm check passes (format, lint, typecheck, all tests).
+- pnpm build:web passes.
+- expo-doctor reports no issues.
+- All EPIC-44 acceptance criteria are met.
+- Epic doc is updated to DONE.
+```
+
+## Commands to Run
+
+```bash
+pnpm audit
+pnpm outdated
+pnpm install --frozen-lockfile
+pnpm check
+pnpm build:web
+npx expo-doctor
+```
+
+## Do Not Do
+
+```txt
+- Do not introduce new dependency updates not covered by previous tasks.
+- Do not change business logic.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.09 QA: validate dependency upgrades
+```
