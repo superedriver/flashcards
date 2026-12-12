@@ -161,17 +161,42 @@ TASK-44.01 Infra: upgrade pnpm to 10.34.10
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
-After TASK-44.01, `pnpm audit` output is available. This task acts on the confirmed vulnerabilities found in that audit.
+After TASK-44.01, `pnpm audit` found 157 vulnerabilities. This task acts on the ones fixable without major version bumps or breaking changes.
 
-Known candidates from static analysis: `@xmldom/xmldom` (versions 0.8.13 and 0.9.10 have known CVEs) and `glob` (outdated transitive dependency).
+The majority of vulnerabilities are in dev-only transitive dependencies (jest, eslint, graphql-codegen). They do not affect the production runtime.
 
 ## Goal
 
 Fix confirmed high and critical vulnerabilities. Update parent packages where possible instead of forcing transitive dependency versions. Document vulnerabilities that cannot be fixed without breaking compatibility.
+
+## Changes Made
+
+- `eslint` upgraded to `^10.17.0` in root and `apps/api/package.json` — fixes `cross-spawn` and `brace-expansion` CVEs
+- `ts-jest` upgraded to `^29.4.15` in `apps/api/package.json`
+- Added `handlebars: ">=4.7.10"` pnpm override — fixes two critical CVEs in `ts-jest` transitive dependency
+
+## Documented — Cannot Fix Without Major Update
+
+| Vulnerability             | Path                                  | Reason deferred                                                 |
+| ------------------------- | ------------------------------------- | --------------------------------------------------------------- |
+| `proxy-addr` (critical)   | `@as-integrations/express5 > express` | Requires `@as-integrations/express5@2.0.0` (major) — TASK-44.05 |
+| `shell-quote` (critical)  | `@graphql-codegen/cli`                | Requires `@graphql-codegen/cli@8.0.0` (major) — TASK-44.05      |
+| `xmldom` (high, multiple) | `@graphql-codegen/cli`                | Dev-only codegen tool; fix via TASK-44.05                       |
+| `deepmerge-ts` (high)     | `prisma > @prisma/config`             | Fixes with Prisma version alignment — TASK-44.03                |
+| `undici` (high, multiple) | `jest`, `expo-server-sdk`             | Dev tools + server SDK; monitor for parent updates              |
+| `browserslist` (high)     | `jest > istanbul`                     | Dev-only; no parent update available yet                        |
+| `forge` (high, multiple)  | Deep transitive via codegen           | Dev-only codegen; no direct fix available                       |
+
+## Pre-existing Issues (not caused by this task)
+
+- 80 of 116 API test suites fail with ESM import error — pre-existing in `jest@30` with ESM-only packages
+- `eslint` reports `No tsconfigRootDir` error — pre-existing configuration issue
+
+Vulnerabilities after this task: **148** (down from 157).
 
 ## Requirements
 
