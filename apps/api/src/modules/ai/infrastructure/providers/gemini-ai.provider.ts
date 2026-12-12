@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApplicationError, ErrorCodes } from '../../../../common/errors';
@@ -36,10 +36,12 @@ export class GeminiAiProvider implements AiProviderPort {
     const prompt = buildGeminiPrompt(input);
 
     try {
-      const client = new GoogleGenerativeAI(apiKey);
-      const model = client.getGenerativeModel({ model: 'gemini-2.0-flash' });
-      const response = await model.generateContent(prompt);
-      const rawText = response.response.text().trim();
+      const client = new GoogleGenAI({ apiKey });
+      const response = await client.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: prompt,
+      });
+      const rawText = (response.text ?? '').trim();
       const examples = parseExamples(rawText, input);
 
       return {
@@ -69,10 +71,12 @@ export class GeminiAiProvider implements AiProviderPort {
     const prompt = buildTranslateCardBackPrompt(input);
 
     try {
-      const client = new GoogleGenerativeAI(apiKey);
-      const model = client.getGenerativeModel({ model: 'gemini-2.0-flash' });
-      const response = await model.generateContent(prompt);
-      const rawText = response.response.text().trim();
+      const client = new GoogleGenAI({ apiKey });
+      const response = await client.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: prompt,
+      });
+      const rawText = (response.text ?? '').trim();
 
       return {
         back: rawText,
@@ -101,10 +105,12 @@ export class GeminiAiProvider implements AiProviderPort {
     const prompt = buildPreviewExamplePrompt(input);
 
     try {
-      const client = new GoogleGenerativeAI(apiKey);
-      const model = client.getGenerativeModel({ model: 'gemini-2.0-flash' });
-      const response = await model.generateContent(prompt);
-      const rawText = response.response.text().trim();
+      const client = new GoogleGenAI({ apiKey });
+      const response = await client.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: prompt,
+      });
+      const rawText = (response.text ?? '').trim();
       const example = parseSingleExample(rawText, input.front);
 
       return {

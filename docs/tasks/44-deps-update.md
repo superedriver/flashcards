@@ -478,7 +478,7 @@ TASK-44.05 GraphQL: resolve peer dependency conflicts
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
