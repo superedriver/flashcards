@@ -642,7 +642,46 @@ TASK-44.07 Mobile: upgrade Expo SDK to 58
 
 ## Status
 
-TODO
+DONE
+
+## Decision
+
+**Migrate** — Tamagui 2 is incompatible with Expo SDK 58 (Babel 8). Migration to Tamagui 3.3.3 was performed in this task.
+
+## Changes Made
+
+- `apps/mobile/package.json`:
+  - Removed `@tamagui/babel-plugin: ^2.7.7` (no longer exists in v3)
+  - Removed `@tamagui/metro-plugin: ^2.7.7` (replaced by `@tamagui/cli/metro`; not used — see below)
+  - `@tamagui/config`, `@tamagui/core`, `tamagui` upgraded from `^2.7.7` to `^3.3.3`
+  - `react-native-reanimated` upgraded from `4.7.1` to `4.8.1` (required worklets 0.14.x)
+  - `react-native-worklets` upgraded from `0.13.0` to `0.14.1` (required by reanimated 4.8.1)
+- `apps/mobile/babel.config.js`: removed `@tamagui/babel-plugin` plugin block (not needed in Tamagui v3)
+- `apps/mobile/metro.config.js`: removed `withTamagui` wrapper — `@tamagui/metro-plugin@3.3.3` requires Metro `>=0.84.4 <0.88.0` but Expo 58 ships Metro 0.88.2; Tamagui v3 works without the plugin
+- `apps/mobile/tamagui.config.ts`: changed config import from `@tamagui/config/v4` to `@tamagui/config/v5`
+
+## Tamagui 3 Breaking Changes (applied)
+
+| Change                                               | Action taken                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| `@tamagui/babel-plugin` removed in v3                | Removed from babel.config.js                                |
+| `@tamagui/metro-plugin` incompatible with Metro 0.88 | Removed withTamagui wrapper entirely                        |
+| `@tamagui/config/v4` path removed                    | Changed to `@tamagui/config/v5`                             |
+| Component APIs (`Button`, `Card`, `Input`, `Text`)   | No changes needed — API is backward-compatible in v5 config |
+
+## Known Issue — Web Build (deferred)
+
+`pnpm build:web` still fails after this migration:
+
+```txt
+Error: [BABEL] useToastAnimations.mjs: Requires Babel "^7.0.0-0", but was loaded with "8.1.7"
+```
+
+Root cause: `react-native-worklets@0.14.1` plugin calls `workletTransformSync` using `@babel/preset-typescript@7.x`. That preset calls `api.assertVersion("^7.0.0-0")` which fails under Babel 8. This is an upstream issue in `react-native-worklets` — not fixable by version bumps within the current reanimated 4.x ecosystem.
+
+This issue is unrelated to Tamagui and predates this migration (it was hidden behind the Tamagui Babel 7 error in TASK-44.07). Web builds for the app depend on resolving the `react-native-worklets` / Babel 8 incompatibility. Tracked as a known issue for the next epic.
+
+`pnpm mobile:typecheck` passes without errors.
 
 ## Context
 
