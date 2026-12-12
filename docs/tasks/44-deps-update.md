@@ -324,7 +324,7 @@ TASK-44.03 Backend: align Prisma versions to 7.10.1
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
