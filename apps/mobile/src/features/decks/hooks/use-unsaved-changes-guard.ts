@@ -34,18 +34,22 @@ export function useUnsavedChangesGuard(
   }
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener('beforeRemove', (event: NavigationLeaveEvent) => {
-      if (skipRef.current || !shouldBlockRef.current) {
-        return
-      }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const unsubscribe = (navigation as any).addListener(
+      'beforeRemove',
+      (event: NavigationLeaveEvent) => {
+        if (skipRef.current || !shouldBlockRef.current) {
+          return
+        }
 
-      event.preventDefault()
-      confirmAction(title, message, () => {
-        skipRef.current = true
-        onLeaveConfirmedRef.current?.()
-        navigation.dispatch(event.data.action as never)
-      })
-    })
+        event.preventDefault()
+        confirmAction(title, message, () => {
+          skipRef.current = true
+          onLeaveConfirmedRef.current?.()
+          navigation.dispatch(event.data.action as never)
+        })
+      },
+    )
 
     return unsubscribe
   }, [message, navigation, title])

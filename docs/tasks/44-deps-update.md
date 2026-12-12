@@ -553,7 +553,25 @@ TASK-44.06 Backend: migrate Gemini SDK from @google/generative-ai to @google/gen
 
 ## Status
 
-TODO
+DONE
+
+## Changes Made
+
+- All `expo-*` packages upgraded to SDK 58 via `npx expo install expo@^58 --fix`
+- `react` and `react-dom` → 19.3.0
+- `react-native` → 0.88.2
+- `expo-font` added (required peer dep of `@expo/vector-icons`)
+- `@expo/dom-webview` updated to SDK 58 version
+- `app.json`: removed deprecated `newArchEnabled` and `jsEngine` top-level fields (both are defaults in Expo 58)
+- `use-unsaved-changes-guard.ts`: cast navigation to `any` for `beforeRemove` listener — `beforeRemove` event still works at runtime but is no longer in the typed event map in expo-router 58
+
+## expo-doctor Result
+
+19/20 checks pass. 1 remaining warning: native folders (`android/`, `ios/`) present alongside `app.json` prebuild config — informational only, not a compatibility issue.
+
+## Known Issue (addressed in TASK-44.08)
+
+`pnpm build:web` fails with: Tamagui 2.7.7 requires `@babel/core@^7.0.0` but Expo 58 ships `@babel/core@8.x`. Tamagui 2 is incompatible with Expo SDK 58 for web builds. Migration to Tamagui 3 is required — see TASK-44.08.
 
 ## Context
 
