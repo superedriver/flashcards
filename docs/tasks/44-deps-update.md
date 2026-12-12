@@ -388,7 +388,23 @@ TASK-44.04 Backend: update NestJS to 12.6.3
 
 ## Status
 
-TODO
+DONE
+
+## Changes Made
+
+- `graphql` upgraded to `^17.1.0` in both `apps/api` and `apps/mobile` — required by Apollo Server 6
+- `@graphql-codegen/cli` upgraded to `^8.0.0`
+- `@graphql-codegen/typescript` upgraded to `^7.0.1`
+- `@graphql-codegen/typescript-operations` upgraded to `^7.0.4`
+- `@graphql-codegen/typescript-react-apollo` upgraded to `^6.0.1` — now supports graphql 17
+
+## Deferred
+
+`@apollo/server` stays at `^5.5.1` — `@nestjs/apollo@14.2.2` requires `^5.0.0` and does not yet support Apollo Server 6. Will be revisited when NestJS adds support.
+
+## Result
+
+`pnpm install` reports zero unmet peer dependency warnings.
 
 ## Context
 

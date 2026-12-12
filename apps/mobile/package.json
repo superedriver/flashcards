@@ -35,7 +35,7 @@
     "expo-speech": "~57.0.3",
     "expo-status-bar": "~57.0.1",
     "expo-web-browser": "^57.0.3",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "i18next": "^26.4.2",
     "pretty-format": "29.7.0",
     "react": "19.2.3",
@@ -55,10 +55,10 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^7.4.3",
-    "@graphql-codegen/typescript": "^6.1.0",
-    "@graphql-codegen/typescript-operations": "^6.1.9",
-    "@graphql-codegen/typescript-react-apollo": "^5.0.0",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typescript": "^7.0.1",
+    "@graphql-codegen/typescript-operations": "^7.0.4",
+    "@graphql-codegen/typescript-react-apollo": "^6.0.1",
     "@types/node": "^22.20.4",
     "@types/react": "~19.2.18",
     "babel-preset-expo": "~57.0.13",
