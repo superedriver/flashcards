@@ -669,17 +669,12 @@ DONE
 | `@tamagui/config/v4` path removed                    | Changed to `@tamagui/config/v5`                             |
 | Component APIs (`Button`, `Card`, `Input`, `Text`)   | No changes needed — API is backward-compatible in v5 config |
 
-## Known Issue — Web Build (deferred)
+## Web Build — Resolved in TASK-44.09
 
-`pnpm build:web` still fails after this migration:
-
-```txt
-Error: [BABEL] useToastAnimations.mjs: Requires Babel "^7.0.0-0", but was loaded with "8.1.7"
-```
-
-Root cause: `react-native-worklets@0.14.1` plugin calls `workletTransformSync` using `@babel/preset-typescript@7.x`. That preset calls `api.assertVersion("^7.0.0-0")` which fails under Babel 8. This is an upstream issue in `react-native-worklets` — not fixable by version bumps within the current reanimated 4.x ecosystem.
-
-This issue is unrelated to Tamagui and predates this migration (it was hidden behind the Tamagui Babel 7 error in TASK-44.07). Web builds for the app depend on resolving the `react-native-worklets` / Babel 8 incompatibility. Tracked as a known issue for the next epic.
+The initial `pnpm build:web` failure after this task was caused by `react-native-worklets/plugin`
+calling `@babel/preset-typescript@7.x` which calls `assertVersion("^7.0.0-0")` and fails under
+Babel 8. Additionally, `react-native-reanimated@4.8.1` and `react-native-worklets@0.14.1` were
+downgraded back to `4.7.1` / `0.13.2` (Expo 58 matrix versions). Fixed in TASK-44.09.
 
 `pnpm mobile:typecheck` passes without errors.
 
@@ -795,10 +790,9 @@ Passes. All files match Prettier code style.
 
 ### expo-doctor
 
-19/20 checks pass. 2 warnings:
+19/20 checks pass. 1 warning:
 
 1. Native folders (`android/`, `ios/`) alongside `app.json` prebuild config — informational only.
-2. `react-native-reanimated@4.8.1` and `react-native-worklets@0.14.1` — versions above Expo 58 matrix (`4.7.1` / `0.13.0`). These are latest stable versions, upgraded in TASK-44.08 as required by Tamagui 3. Added to `expo.install.exclude` is an option for next epic.
 
 ### pnpm outdated (root workspace)
 
@@ -818,9 +812,16 @@ All outdated packages are dev tooling. No production dependencies are outdated w
 - `apps/mobile`: `@types/node@^22.20.4` matches Node 22.23.2 ✓
 - `apps/api`: `@types/node@^24.0.0` — ahead of runtime Node 22, acceptable for API typings
 
-### Known Issues (deferred to next epic)
+### pnpm build:web
 
-- `pnpm build:web` fails: `react-native-worklets@0.14.1` incompatible with Babel 8. Upstream issue in `react-native-worklets`. Not fixable within current reanimated 4.x ecosystem.
+Passes. Fixed in this task: downgraded `react-native-reanimated` to `4.7.1` and
+`react-native-worklets` to `0.13.2` (Expo 58 matrix versions). Configured `babel.config.js`
+to skip `react-native-worklets/plugin` for web builds — the plugin uses
+`@babel/preset-typescript@7.x` which calls `assertVersion("^7.0.0-0")` and fails under
+Babel 8. Worklets are not needed on web.
+
+### Known Issues (pre-existing, not caused by this epic)
+
 - 80/116 API test suites fail: pre-existing ESM issue with jest@30.
 
 ## Context
