@@ -249,7 +249,7 @@ TASK-44.02 Security: fix vulnerable dependencies
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

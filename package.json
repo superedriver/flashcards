@@ -40,7 +40,13 @@
       "esbuild": "0.27.7",
       "@react-native/metro-config": "0.86.3",
       "handlebars": ">=4.7.10"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "@prisma/engines",
+      "argon2",
+      "esbuild",
+      "prisma"
+    ]
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
