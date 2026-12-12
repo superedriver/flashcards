@@ -33,7 +33,7 @@
     "api:db:generate": "pnpm --filter @flashcards/api db:generate",
     "api:db:migrate:deploy": "pnpm --filter @flashcards/api db:migrate:deploy"
   },
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@10.34.10",
   "pnpm": {
     "overrides": {
       "pretty-format": "29.7.0",

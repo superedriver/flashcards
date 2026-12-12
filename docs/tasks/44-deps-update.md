@@ -7,7 +7,7 @@ Audit and update project dependencies to eliminate security vulnerabilities, res
 ## Scope
 
 ```txt
-- Upgrade pnpm from 9 to 10
+- Upgrade pnpm from 9.0.0 to 10.34.10
 - Run security audit and fix confirmed vulnerabilities
 - Align Prisma package versions (prisma, @prisma/client, @prisma/adapter-pg)
 - Update NestJS from 12.1.1 to 12.6.3
@@ -24,7 +24,7 @@ Audit and update project dependencies to eliminate security vulnerabilities, res
 - New features or UI/UX changes
 - Changes to Learning Steps algorithm
 - Migration to Prisma 8
-- Upgrading pnpm beyond major version 10
+- Upgrading pnpm beyond 10.34.10
 - Refactoring unrelated to dependency updates
 ```
 
@@ -63,19 +63,43 @@ TASK-44.00 Docs: create EPIC-44 dependency audit and update
 
 ---
 
-# TASK-44.01 Infra: upgrade pnpm to v10
+# TASK-44.01 Infra: upgrade pnpm to 10.34.10
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
-The project uses pnpm 9.0.0 declared in `package.json` `packageManager` field and in `.github/workflows/ci.yml`. On macOS ARM, pnpm 9.0.0 crashes during `pnpm audit` with a V8 segfault, making security auditing impossible. pnpm 10 is the current stable major version.
+The project uses pnpm 9.0.0 declared in `package.json` `packageManager` field and in `.github/workflows/ci.yml`. On macOS ARM, pnpm 9.0.0 crashes during `pnpm audit` with a V8 segfault, making security auditing impossible. pnpm 10.34.10 is the current latest stable version.
 
 ## Goal
 
-Upgrade pnpm from 9 to 10. Run a full security audit and record the results.
+Upgrade pnpm from 9.0.0 to 10.34.10. Run a full security audit and record the results.
+
+## Audit Results
+
+`pnpm audit` now runs successfully. Found **157 vulnerabilities** — all in transitive dependencies. Addressed in TASK-44.02.
+
+Key findings:
+
+- `proxy-addr` (critical) — via `@as-integrations/express5 > express`
+- `shell-quote` (critical) — via `@graphql-codegen/cli`
+- `handlebars` (critical x2) — via `ts-jest`
+- `cross-spawn` (critical) — multiple paths
+- `deepmerge-ts` (high) — via `prisma > @prisma/config`
+- `browserslist` (high) — via `jest > istanbul-lib-instrument`
+- `brace-expansion` (high x2) — via `eslint > minimatch`
+
+## Overrides Review
+
+Current overrides in root `package.json`:
+
+| Override                             | Reason                                | Status               |
+| ------------------------------------ | ------------------------------------- | -------------------- |
+| `pretty-format: 29.7.0`              | Needs investigation                   | Review in TASK-44.02 |
+| `esbuild: 0.27.7`                    | Prevents two esbuild versions in tree | Keep                 |
+| `@react-native/metro-config: 0.86.3` | Pinned to RN version                  | Keep                 |
 
 ## Files to Modify
 
@@ -87,7 +111,7 @@ package.json
 ## Requirements
 
 ```txt
-1. Update "packageManager" field in package.json to pnpm@10.x.x (latest stable).
+1. Update "packageManager" field in package.json to pnpm@10.34.10.
 2. Verify CI/CD config reads pnpm version from package.json (not hardcoded).
 3. Run `pnpm install` — verify lock file regenerates without errors.
 4. Run `pnpm audit` — record output in this task.
@@ -128,7 +152,7 @@ pnpm mobile:typecheck
 ## Expected Commit Message
 
 ```txt
-TASK-44.01 Infra: upgrade pnpm to v10
+TASK-44.01 Infra: upgrade pnpm to 10.34.10
 ```
 
 ---
