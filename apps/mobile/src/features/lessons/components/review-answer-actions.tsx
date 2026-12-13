@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { ReviewAnswer } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -21,6 +22,7 @@ export function ReviewAnswerActions({
   showSwipeHint = false,
 }: ReviewAnswerActionsProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const isDisabled = disabled || isSubmitting || !isRevealed
   const dontKnowLabel = t('lessons.reviewActions.dontKnow')
   const knowLabel = t('lessons.reviewActions.know')
@@ -28,7 +30,7 @@ export function ReviewAnswerActions({
   return (
     <View style={{ gap: 10 }}>
       {isRevealed && showSwipeHint ? (
-        <AppText style={{ color: '#98a2b3', fontSize: 12, textAlign: 'center' }}>
+        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12, textAlign: 'center' }}>
           {t('lessons.reviewActions.swipeHint')}
         </AppText>
       ) : null}
@@ -40,7 +42,7 @@ export function ReviewAnswerActions({
           onPress={() => onAnswer(ReviewAnswer.DontKnow)}
           style={{
             alignItems: 'center',
-            borderColor: '#c62828',
+            borderColor: theme.appError.get(),
             borderRadius: 10,
             borderWidth: 1,
             flex: 1,
@@ -49,7 +51,7 @@ export function ReviewAnswerActions({
             paddingVertical: 10,
           }}
         >
-          <AppText style={{ color: '#c62828', fontSize: 14, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appError.get(), fontSize: 14, fontWeight: '600' }}>
             {`← ${dontKnowLabel}`}
           </AppText>
         </Pressable>
@@ -59,7 +61,7 @@ export function ReviewAnswerActions({
           onPress={() => onAnswer(ReviewAnswer.Know)}
           style={{
             alignItems: 'center',
-            borderColor: '#2e7d32',
+            borderColor: theme.appSuccess.get(),
             borderRadius: 10,
             borderWidth: 1,
             flex: 1,
@@ -68,7 +70,7 @@ export function ReviewAnswerActions({
             paddingVertical: 10,
           }}
         >
-          <AppText style={{ color: '#2e7d32', fontSize: 14, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appSuccess.get(), fontSize: 14, fontWeight: '600' }}>
             {`${knowLabel} →`}
           </AppText>
         </Pressable>

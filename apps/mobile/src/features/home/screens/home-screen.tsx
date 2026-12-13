@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { HomeLearningCounters } from '@/features/home/components/home-learning-counters'
@@ -16,6 +17,7 @@ import { buttonA11yProps } from '@/ui/utils/accessibility'
 
 export function HomeScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { setActiveLesson } = useActiveLesson()
   const [startHomeLesson] = useStartHomeLessonMutation()
@@ -119,7 +121,7 @@ export function HomeScreen() {
                 </AppText>
                 <AppText
                   style={{
-                    color: '#666666',
+                    color: theme.appTextMuted.get(),
                     fontSize: 15,
                     marginBottom: 24,
                     textAlign: 'center',
@@ -132,7 +134,7 @@ export function HomeScreen() {
                   onPress={() => router.push('/(tabs)/decks')}
                   style={({ pressed }) => ({
                     alignItems: 'center',
-                    backgroundColor: '#1a56db',
+                    backgroundColor: theme.appPrimary.get(),
                     borderRadius: 10,
                     height: 48,
                     justifyContent: 'center',
@@ -140,7 +142,9 @@ export function HomeScreen() {
                     width: '100%',
                   })}
                 >
-                  <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '600' }}>
+                  <AppText
+                    style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '600' }}
+                  >
                     {t('home.addCards.action')}
                   </AppText>
                 </Pressable>
@@ -160,7 +164,7 @@ export function HomeScreen() {
                     disabled={isStarting}
                     style={{
                       alignItems: 'center',
-                      backgroundColor: '#1a56db',
+                      backgroundColor: theme.appPrimary.get(),
                       borderRadius: 8,
                       flexDirection: 'row',
                       gap: 6,
@@ -171,11 +175,17 @@ export function HomeScreen() {
                     }}
                     onPress={() => void handleStart()}
                   >
-                    <AppText style={{ color: '#ffffff', fontSize: 16, fontWeight: '700' }}>
+                    <AppText
+                      style={{ color: theme.appPrimaryText.get(), fontSize: 16, fontWeight: '700' }}
+                    >
                       {isStarting ? t('home.starting') : t('home.start')}
                     </AppText>
                     {isStarting ? null : (
-                      <Ionicons color="#ffffff" name="chevron-forward" size={18} />
+                      <Ionicons
+                        color={theme.appPrimaryText.get()}
+                        name="chevron-forward"
+                        size={18}
+                      />
                     )}
                   </Pressable>
                 ) : null}

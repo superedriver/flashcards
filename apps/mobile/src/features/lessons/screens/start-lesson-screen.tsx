@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { deckNeedsLanguageAssignment } from '@/features/decks/utils/deck-language-gate'
@@ -21,6 +22,7 @@ const EMPTY_MAX_WIDTH = 480
 
 export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { setActiveLesson } = useActiveLesson()
   const [startLesson] = useStartLessonMutation()
@@ -124,7 +126,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
       <Screen>
         <View style={{ alignSelf: 'center', maxWidth: EMPTY_MAX_WIDTH, width: '100%' }}>
           <View style={{ alignItems: 'center', marginBottom: 36, marginTop: 28 }}>
-            <Ionicons color="#b42318" name="alert-circle" size={40} />
+            <Ionicons color={theme.appError.get()} name="alert-circle" size={40} />
             <AppText
               accessibilityRole="header"
               style={{
@@ -138,7 +140,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
             </AppText>
             <AppText
               style={{
-                color: '#667085',
+                color: theme.appTextSecondary.get(),
                 fontSize: 15,
                 marginTop: 6,
                 textAlign: 'center',
@@ -152,12 +154,12 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
             onPress={() => router.replace('/(tabs)/decks')}
             style={{
               alignItems: 'center',
-              backgroundColor: '#1a56db',
+              backgroundColor: theme.appPrimary.get(),
               borderRadius: 10,
               paddingVertical: 12,
             }}
           >
-            <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+            <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
               {t('lessons.start.allDecks')}
             </AppText>
           </Pressable>
@@ -171,7 +173,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
       <Screen>
         <View style={{ alignSelf: 'center', maxWidth: EMPTY_MAX_WIDTH, width: '100%' }}>
           <View style={{ alignItems: 'center', marginBottom: 36, marginTop: 28 }}>
-            <Ionicons color="#166534" name="checkmark-circle" size={40} />
+            <Ionicons color={theme.appSuccess.get()} name="checkmark-circle" size={40} />
             <AppText
               accessibilityRole="header"
               style={{
@@ -185,7 +187,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
             </AppText>
             <AppText
               style={{
-                color: '#667085',
+                color: theme.appTextSecondary.get(),
                 fontSize: 15,
                 marginTop: 6,
                 textAlign: 'center',
@@ -195,7 +197,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
             </AppText>
             <AppText
               style={{
-                color: '#98a2b3',
+                color: theme.appTextMuted.get(),
                 fontSize: 13,
                 marginTop: 14,
                 textAlign: 'center',
@@ -210,12 +212,14 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
               onPress={() => router.replace(`/decks/${deckId}`)}
               style={{
                 alignItems: 'center',
-                backgroundColor: '#1a56db',
+                backgroundColor: theme.appPrimary.get(),
                 borderRadius: 10,
                 paddingVertical: 12,
               }}
             >
-              <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+              <AppText
+                style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}
+              >
                 {t('lessons.start.backToDeck')}
               </AppText>
             </Pressable>
@@ -224,7 +228,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
               onPress={() => router.replace('/(tabs)/decks')}
               style={{ alignItems: 'center', paddingVertical: 6 }}
             >
-              <AppText style={{ color: '#667085', fontSize: 14 }}>
+              <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
                 {t('lessons.start.allDecks')}
               </AppText>
             </Pressable>
@@ -239,7 +243,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
       <Screen>
         <View style={{ alignSelf: 'center', maxWidth: EMPTY_MAX_WIDTH, width: '100%' }}>
           <View style={{ alignItems: 'center', marginBottom: 36, marginTop: 28 }}>
-            <Ionicons color="#b42318" name="alert-circle" size={40} />
+            <Ionicons color={theme.appError.get()} name="alert-circle" size={40} />
             <AppText
               accessibilityRole="header"
               style={{
@@ -253,7 +257,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
             </AppText>
             <AppText
               style={{
-                color: '#667085',
+                color: theme.appTextSecondary.get(),
                 fontSize: 15,
                 marginTop: 6,
                 textAlign: 'center',
@@ -268,12 +272,14 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
               onPress={handleRetry}
               style={{
                 alignItems: 'center',
-                backgroundColor: '#1a56db',
+                backgroundColor: theme.appPrimary.get(),
                 borderRadius: 10,
                 paddingVertical: 12,
               }}
             >
-              <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+              <AppText
+                style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}
+              >
                 {t('common.retry')}
               </AppText>
             </Pressable>
@@ -282,7 +288,7 @@ export function StartLessonScreen({ deckId }: StartLessonScreenProps) {
               onPress={() => router.replace(`/decks/${deckId}`)}
               style={{ alignItems: 'center', paddingVertical: 6 }}
             >
-              <AppText style={{ color: '#667085', fontSize: 14 }}>
+              <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
                 {t('lessons.start.backToDeck')}
               </AppText>
             </Pressable>

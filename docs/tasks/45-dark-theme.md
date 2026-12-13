@@ -664,7 +664,7 @@ TASK-45.07 Frontend: migrate Settings and Profile features to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

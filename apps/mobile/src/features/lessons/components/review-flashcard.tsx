@@ -9,6 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { ReviewAnswer } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -64,6 +65,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
     ref,
   ) {
     const { t } = useTranslation()
+    const theme = useTheme()
     const { width } = useWindowDimensions()
     const containerStyle = getLessonCardContainerStyle(width)
     const cardHeight = getReviewCardHeight(getReviewCardWidth(width))
@@ -229,8 +231,8 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
         <Animated.View
           {...panResponder.panHandlers}
           style={{
-            backgroundColor: '#ffffff',
-            borderColor: '#e4e7ec',
+            backgroundColor: theme.appCard.get(),
+            borderColor: theme.appBorder.get(),
             borderRadius: 16,
             borderWidth: 1,
             height: cardHeight,
@@ -262,7 +264,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
             <Animated.View
               pointerEvents="none"
               style={{
-                backgroundColor: '#2e7d32',
+                backgroundColor: theme.appSuccess.get(),
                 borderRadius: 16,
                 bottom: 0,
                 left: 0,
@@ -275,7 +277,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
             <Animated.View
               pointerEvents="none"
               style={{
-                backgroundColor: '#c62828',
+                backgroundColor: theme.appError.get(),
                 borderRadius: 16,
                 bottom: 0,
                 left: 0,
@@ -287,7 +289,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
             />
             <View style={{ alignItems: 'center', gap: 12 }}>
               {!isRevealed && showAudioOnlyPrompt ? (
-                <Ionicons color="#1a56db" name="volume-high" size={72} />
+                <Ionicons color={theme.appPrimary.get()} name="volume-high" size={72} />
               ) : (
                 <AppText
                   style={{ fontSize: 32, fontWeight: '700', lineHeight: 40, textAlign: 'center' }}
@@ -296,12 +298,16 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
                 </AppText>
               )}
               {isRevealed && example ? (
-                <AppText style={{ color: '#667085', fontSize: 16, textAlign: 'center' }}>
+                <AppText
+                  style={{ color: theme.appTextSecondary.get(), fontSize: 16, textAlign: 'center' }}
+                >
                   {t('lessons.flashcard.example', { text: example })}
                 </AppText>
               ) : null}
               {isRevealed && notes ? (
-                <AppText style={{ color: '#667085', fontSize: 14, textAlign: 'center' }}>
+                <AppText
+                  style={{ color: theme.appTextSecondary.get(), fontSize: 14, textAlign: 'center' }}
+                >
                   {t('lessons.flashcard.notes', { text: notes })}
                 </AppText>
               ) : null}
@@ -310,7 +316,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
               <AppText
                 style={{
                   bottom: 20,
-                  color: '#98a2b3',
+                  color: theme.appTextMuted.get(),
                   fontSize: 13,
                   left: 24,
                   position: 'absolute',

@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useUnsavedChangesGuard } from '@/features/decks/hooks/use-unsaved-changes-guard'
 import {
@@ -38,6 +39,7 @@ const OUTCOME_MAX_WIDTH = 480
 
 export function LessonReviewScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { deckId, sessionId } = useLocalSearchParams<{ deckId?: string; sessionId?: string }>()
   const {
@@ -294,7 +296,9 @@ export function LessonReviewScreen() {
             onPress={handleLeaveLesson}
             style={{ opacity: isSubmitting ? 0.4 : 1, paddingVertical: 4 }}
           >
-            <AppText style={{ color: '#667085', fontSize: 14, fontWeight: '600' }}>
+            <AppText
+              style={{ color: theme.appTextSecondary.get(), fontSize: 14, fontWeight: '600' }}
+            >
               {t('lessons.review.leaveLesson')}
             </AppText>
           </Pressable>
@@ -325,7 +329,9 @@ export function LessonReviewScreen() {
             onPress={() => void handleCantListen()}
             style={{ opacity: isSubmitting ? 0.4 : 1, paddingVertical: 4 }}
           >
-            <AppText style={{ color: '#667085', fontSize: 14, textAlign: 'center' }}>
+            <AppText
+              style={{ color: theme.appTextSecondary.get(), fontSize: 14, textAlign: 'center' }}
+            >
               {t('lessons.review.cantListen')}
             </AppText>
           </Pressable>
@@ -353,6 +359,7 @@ function ReviewUnavailableScreen({
   title: string
 }) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const isDeckReview = Boolean(deckId)
 
@@ -360,7 +367,7 @@ function ReviewUnavailableScreen({
     <Screen>
       <View style={{ alignSelf: 'center', maxWidth: OUTCOME_MAX_WIDTH, width: '100%' }}>
         <View style={{ alignItems: 'center', marginBottom: 36, marginTop: 28 }}>
-          <Ionicons color="#b42318" name="alert-circle" size={40} />
+          <Ionicons color={theme.appError.get()} name="alert-circle" size={40} />
           <AppText
             accessibilityRole="header"
             style={{
@@ -374,7 +381,7 @@ function ReviewUnavailableScreen({
           </AppText>
           <AppText
             style={{
-              color: '#667085',
+              color: theme.appTextSecondary.get(),
               fontSize: 15,
               marginTop: 6,
               textAlign: 'center',
@@ -390,12 +397,14 @@ function ReviewUnavailableScreen({
               onPress={() => router.replace(`/lessons/start?deckId=${deckId}`)}
               style={{
                 alignItems: 'center',
-                backgroundColor: '#1a56db',
+                backgroundColor: theme.appPrimary.get(),
                 borderRadius: 10,
                 paddingVertical: 12,
               }}
             >
-              <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+              <AppText
+                style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}
+              >
                 {t('lessons.review.startAgain')}
               </AppText>
             </Pressable>
@@ -405,12 +414,14 @@ function ReviewUnavailableScreen({
               onPress={() => router.replace('/(tabs)')}
               style={{
                 alignItems: 'center',
-                backgroundColor: '#1a56db',
+                backgroundColor: theme.appPrimary.get(),
                 borderRadius: 10,
                 paddingVertical: 12,
               }}
             >
-              <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+              <AppText
+                style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}
+              >
                 {t('common.tabs.home')}
               </AppText>
             </Pressable>
@@ -421,7 +432,7 @@ function ReviewUnavailableScreen({
               onPress={() => router.replace(`/decks/${deckId}`)}
               style={{ alignItems: 'center', paddingVertical: 10 }}
             >
-              <AppText style={{ color: '#344054', fontSize: 15, fontWeight: '600' }}>
+              <AppText style={{ color: theme.appText.get(), fontSize: 15, fontWeight: '600' }}>
                 {t('lessons.review.backToDeck')}
               </AppText>
             </Pressable>
@@ -431,7 +442,7 @@ function ReviewUnavailableScreen({
             onPress={() => router.replace('/(tabs)/decks')}
             style={{ alignItems: 'center', paddingVertical: 6 }}
           >
-            <AppText style={{ color: '#667085', fontSize: 14 }}>
+            <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
               {t('lessons.start.allDecks')}
             </AppText>
           </Pressable>
