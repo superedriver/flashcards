@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Platform, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { applyAuthPayload } from '@/features/auth/services/auth-session'
 import { isAppleAuthAvailable, signInWithApple } from '@/features/auth/services/apple-auth.service'
@@ -67,6 +68,7 @@ type AppleAuthPayload = {
 export function OAuthButtons() {
   const { t } = useTranslation()
   const router = useRouter()
+  const theme = useTheme()
   const { signIn: signInGoogle, isConfigured: isGoogleConfigured } = useGoogleAuth()
   const [googleAuth] = useMutation<GoogleAuthPayload>(GOOGLE_AUTH_MUTATION)
   const [appleAuth] = useMutation<AppleAuthPayload>(APPLE_AUTH_MUTATION)
@@ -150,7 +152,9 @@ export function OAuthButtons() {
       ) : null}
 
       {error ? (
-        <AppText style={{ color: '#b00020', fontSize: 13, textAlign: 'center' }}>{error}</AppText>
+        <AppText style={{ color: theme.appError.get(), fontSize: 13, textAlign: 'center' }}>
+          {error}
+        </AppText>
       ) : null}
     </View>
   )
@@ -165,14 +169,16 @@ function OAuthProviderButton({
   disabled: boolean
   onPress: () => void
 }) {
+  const theme = useTheme()
+
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
       style={({ pressed }) => ({
         alignItems: 'center',
-        backgroundColor: pressed ? '#f9fafb' : '#ffffff',
-        borderColor: '#d0d5dd',
+        backgroundColor: pressed ? theme.appSubtle.get() : theme.appBackground.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 8,
         borderWidth: 1,
         justifyContent: 'center',
@@ -183,7 +189,9 @@ function OAuthProviderButton({
       })}
       onPress={onPress}
     >
-      <AppText style={{ color: '#344054', fontSize: 15, fontWeight: '500' }}>{label}</AppText>
+      <AppText style={{ color: theme.appText.get(), fontSize: 15, fontWeight: '500' }}>
+        {label}
+      </AppText>
     </Pressable>
   )
 }

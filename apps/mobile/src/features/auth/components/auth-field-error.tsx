@@ -1,3 +1,5 @@
+import { useTheme } from 'tamagui'
+
 import { AppText } from '@/ui/primitives'
 
 type AuthFieldErrorProps = {
@@ -5,6 +7,8 @@ type AuthFieldErrorProps = {
 }
 
 export function AuthFieldError({ message }: AuthFieldErrorProps) {
+  const theme = useTheme()
+
   if (!message) {
     return null
   }
@@ -13,7 +17,7 @@ export function AuthFieldError({ message }: AuthFieldErrorProps) {
     <AppText
       accessibilityLiveRegion="polite"
       accessibilityRole="alert"
-      style={{ color: '#c0392b', fontSize: 14 }}
+      style={{ color: theme.appError.get(), fontSize: 14 }}
     >
       {message}
     </AppText>

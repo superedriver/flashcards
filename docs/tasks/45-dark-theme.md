@@ -560,7 +560,7 @@ TASK-45.05 Frontend: migrate UI primitives and shared components to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

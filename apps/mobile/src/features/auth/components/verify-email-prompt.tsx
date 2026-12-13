@@ -2,6 +2,7 @@ import { Redirect, useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { useResendVerificationEmailMutation } from '@/graphql/generated'
@@ -13,6 +14,7 @@ const COOLDOWN_SECONDS = 45
 export function VerifyEmailPrompt() {
   const { t } = useTranslation()
   const router = useRouter()
+  const theme = useTheme()
   const { isAuthenticated, user } = useAuth()
   const [resendVerificationEmail] = useResendVerificationEmailMutation()
   const [feedback, setFeedback] = useState<string | null>(null)
@@ -94,12 +96,19 @@ export function VerifyEmailPrompt() {
           {t('auth.verifyEmail.promptTitle')}
         </AppText>
 
-        <AppText style={{ color: '#666666', fontSize: 15, marginBottom: 4, textAlign: 'center' }}>
+        <AppText
+          style={{
+            color: theme.appTextMuted.get(),
+            fontSize: 15,
+            marginBottom: 4,
+            textAlign: 'center',
+          }}
+        >
           {t('auth.verifyEmail.promptBody')}
         </AppText>
         <AppText
           style={{
-            color: '#111111',
+            color: theme.appText.get(),
             fontSize: 15,
             fontWeight: '600',
             marginBottom: 28,
@@ -111,7 +120,12 @@ export function VerifyEmailPrompt() {
 
         {feedback ? (
           <AppText
-            style={{ color: '#2e7d32', fontSize: 14, marginBottom: 16, textAlign: 'center' }}
+            style={{
+              color: theme.appSuccess.get(),
+              fontSize: 14,
+              marginBottom: 16,
+              textAlign: 'center',
+            }}
           >
             {feedback}
           </AppText>
@@ -119,7 +133,12 @@ export function VerifyEmailPrompt() {
 
         {error ? (
           <AppText
-            style={{ color: '#c62828', fontSize: 14, marginBottom: 16, textAlign: 'center' }}
+            style={{
+              color: theme.appError.get(),
+              fontSize: 14,
+              marginBottom: 16,
+              textAlign: 'center',
+            }}
           >
             {error}
           </AppText>
@@ -131,7 +150,7 @@ export function VerifyEmailPrompt() {
           onPress={() => void handleResend()}
           style={({ pressed }) => ({
             alignItems: 'center',
-            borderColor: resendDisabled ? '#cccccc' : '#1976d2',
+            borderColor: resendDisabled ? theme.appTextMuted.get() : theme.appLink.get(),
             borderRadius: 10,
             borderWidth: 1.5,
             height: 48,
@@ -143,7 +162,7 @@ export function VerifyEmailPrompt() {
         >
           <AppText
             style={{
-              color: resendDisabled ? '#aaaaaa' : '#1976d2',
+              color: resendDisabled ? theme.appTextMuted.get() : theme.appLink.get(),
               fontSize: 15,
               fontWeight: '600',
             }}
@@ -157,7 +176,7 @@ export function VerifyEmailPrompt() {
           onPress={() => router.replace('/(tabs)')}
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1, paddingVertical: 10 })}
         >
-          <AppText style={{ color: '#888888', fontSize: 14 }}>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
             {t('auth.verifyEmail.continueToApp')}
           </AppText>
         </Pressable>

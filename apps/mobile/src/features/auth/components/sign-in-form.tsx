@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AuthFieldError } from '@/features/auth/components/auth-field-error'
 import { applyAuthPayload } from '@/features/auth/services/auth-session'
@@ -24,6 +25,7 @@ import { OrDivider } from './or-divider'
 export function SignInForm() {
   const { t } = useTranslation()
   const router = useRouter()
+  const theme = useTheme()
   const { setError, setLoading, isLoading, error } = useAuth()
   const [loginMutation] = useLoginMutation()
   const isSubmittingRef = useRef(false)
@@ -91,7 +93,9 @@ export function SignInForm() {
         <AppText style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.5 }}>
           {t('auth.signIn.welcomeBack')}
         </AppText>
-        <AppText style={{ color: '#667085', fontSize: 15 }}>{t('auth.signIn.subtitle')}</AppText>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15 }}>
+          {t('auth.signIn.subtitle')}
+        </AppText>
       </View>
 
       {/* OAuth */}
@@ -134,7 +138,7 @@ export function SignInForm() {
           >
             <AppText style={{ fontSize: 14, fontWeight: '500' }}>{t('auth.password')}</AppText>
             <Link href="/(auth)/forgot-password">
-              <AppText style={{ color: '#2563eb', fontSize: 13 }}>
+              <AppText style={{ color: theme.appLink.get(), fontSize: 13 }}>
                 {t('auth.signIn.forgotPassword')}
               </AppText>
             </Link>
@@ -181,13 +185,18 @@ export function SignInForm() {
 
       {/* Submit error */}
       {error ? (
-        <AppText style={{ color: '#b00020', fontSize: 14, textAlign: 'center' }}>{error}</AppText>
+        <AppText style={{ color: theme.appError.get(), fontSize: 14, textAlign: 'center' }}>
+          {error}
+        </AppText>
       ) : null}
 
       {/* Primary action */}
       <AppButton
-        style={{ backgroundColor: '#2563eb', opacity: isLoading ? 0.6 : 1 }}
-        color="#ffffff"
+        style={{
+          backgroundColor: theme.appPrimary.get(),
+          color: theme.appPrimaryText.get(),
+          opacity: isLoading ? 0.6 : 1,
+        }}
         disabled={isLoading}
         onPress={() => void onSubmit()}
       >
@@ -198,9 +207,11 @@ export function SignInForm() {
       <View
         style={{ alignItems: 'center', flexDirection: 'row', gap: 4, justifyContent: 'center' }}
       >
-        <AppText style={{ color: '#667085', fontSize: 14 }}>{t('auth.signIn.newHere')}</AppText>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
+          {t('auth.signIn.newHere')}
+        </AppText>
         <Link href="/(auth)/sign-up">
-          <AppText style={{ color: '#2563eb', fontSize: 14, fontWeight: '500' }}>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 14, fontWeight: '500' }}>
             {t('auth.signIn.createAccount')}
           </AppText>
         </Link>

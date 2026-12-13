@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AuthFieldError } from '@/features/auth/components/auth-field-error'
 import { PasswordMatchIndicator } from '@/features/auth/components/password-match-indicator'
@@ -29,6 +30,7 @@ import { OrDivider } from './or-divider'
 export function SignUpForm() {
   const { t } = useTranslation()
   const router = useRouter()
+  const theme = useTheme()
   const { setError, setLoading, isLoading, error } = useAuth()
   const [registerMutation] = useRegisterMutation()
   const isSubmittingRef = useRef(false)
@@ -105,7 +107,9 @@ export function SignUpForm() {
         <AppText style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.5 }}>
           {t('auth.signUp.welcomeTitle')}
         </AppText>
-        <AppText style={{ color: '#667085', fontSize: 15 }}>{t('auth.signUp.subtitle')}</AppText>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15 }}>
+          {t('auth.signUp.subtitle')}
+        </AppText>
       </View>
 
       {/* OAuth */}
@@ -240,16 +244,18 @@ export function SignUpForm() {
 
       {/* Submit error */}
       {error ? (
-        <AppText style={{ color: '#b00020', fontSize: 14, textAlign: 'center' }}>{error}</AppText>
+        <AppText style={{ color: theme.appError.get(), fontSize: 14, textAlign: 'center' }}>
+          {error}
+        </AppText>
       ) : null}
 
       {/* Primary action */}
       <AppButton
         style={{
-          backgroundColor: '#2563eb',
+          backgroundColor: theme.appPrimary.get(),
+          color: theme.appPrimaryText.get(),
           opacity: isLoading || !allRulesMet || !passwordsMatch ? 0.6 : 1,
         }}
-        color="#ffffff"
         disabled={isLoading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >
@@ -260,9 +266,11 @@ export function SignUpForm() {
       <View
         style={{ alignItems: 'center', flexDirection: 'row', gap: 4, justifyContent: 'center' }}
       >
-        <AppText style={{ color: '#667085', fontSize: 14 }}>{t('auth.signUp.hasAccount')}</AppText>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
+          {t('auth.signUp.hasAccount')}
+        </AppText>
         <Link href="/(auth)/sign-in">
-          <AppText style={{ color: '#2563eb', fontSize: 14, fontWeight: '500' }}>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 14, fontWeight: '500' }}>
             {t('auth.signUp.signIn')}
           </AppText>
         </Link>

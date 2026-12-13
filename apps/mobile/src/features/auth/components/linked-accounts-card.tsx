@@ -1,14 +1,13 @@
 import { gql } from '@apollo/client'
 import { useMutation } from '@apollo/client/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Platform, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useGoogleAuth } from '@/features/auth/services/google-auth.service'
 import { signInWithApple, isAppleAuthAvailable } from '@/features/auth/services/apple-auth.service'
-import { AppText } from '@/ui/primitives'
-import { AppButton } from '@/ui/primitives'
-import { useEffect } from 'react'
+import { AppButton, AppText } from '@/ui/primitives'
 
 const LINK_OAUTH_MUTATION = gql`
   mutation LinkOAuthAccount($input: LinkOAuthAccountInput!) {
@@ -18,6 +17,7 @@ const LINK_OAUTH_MUTATION = gql`
 
 export function LinkedAccountsCard() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [linkOAuthAccount] = useMutation(LINK_OAUTH_MUTATION)
   const { signIn: signInGoogle, isConfigured: isGoogleConfigured } = useGoogleAuth()
   const [isAppleAvailable, setIsAppleAvailable] = useState(false)
@@ -87,7 +87,7 @@ export function LinkedAccountsCard() {
 
       {showGoogle ? (
         successProvider === 'google' ? (
-          <AppText style={{ color: '#2e7d32', fontSize: 14 }}>
+          <AppText style={{ color: theme.appSuccess.get(), fontSize: 14 }}>
             {t('profile.linkedAccounts.googleLinked')}
           </AppText>
         ) : (
@@ -104,7 +104,7 @@ export function LinkedAccountsCard() {
 
       {showApple ? (
         successProvider === 'apple' ? (
-          <AppText style={{ color: '#2e7d32', fontSize: 14 }}>
+          <AppText style={{ color: theme.appSuccess.get(), fontSize: 14 }}>
             {t('profile.linkedAccounts.appleLinked')}
           </AppText>
         ) : (
@@ -116,7 +116,9 @@ export function LinkedAccountsCard() {
         )
       ) : null}
 
-      {error ? <AppText style={{ color: '#b00020', fontSize: 14 }}>{error}</AppText> : null}
+      {error ? (
+        <AppText style={{ color: theme.appError.get(), fontSize: 14 }}>{error}</AppText>
+      ) : null}
     </View>
   )
 }
