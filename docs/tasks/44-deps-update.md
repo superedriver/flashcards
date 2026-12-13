@@ -881,3 +881,27 @@ npx expo-doctor
 ```txt
 TASK-44.09 QA: validate dependency upgrades
 ```
+
+---
+
+# TASK-44.10 Docs: update README
+
+## Status
+
+DONE
+
+## Goal
+
+Add a short project description and local development startup instructions to README.md.
+
+## Changes Made
+
+- Added one-line project description (vocabulary learning app with SRS, iOS/Android/Web).
+- Added monorepo structure overview (api, mobile, srs).
+- Added startup instructions: `pnpm dev:api` then `pnpm mobile:web`.
+
+## Expected Commit Message
+
+```txt
+TASK-44.10 Docs: update README
+```

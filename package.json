@@ -10,6 +10,8 @@
     "build:web": "pnpm --filter @flashcards/mobile build:web",
     "mobile:build:web": "pnpm --filter @flashcards/mobile build:web",
     "mobile:start": "pnpm --filter @flashcards/mobile start",
+    "mobile:android": "pnpm --filter @flashcards/mobile android",
+    "mobile:ios": "pnpm --filter @flashcards/mobile ios",
     "mobile:web": "pnpm --filter @flashcards/mobile web",
     "mobile:typecheck": "pnpm --filter @flashcards/mobile typecheck",
     "docs:lint": "markdownlint \"docs/**/*.md\"",
