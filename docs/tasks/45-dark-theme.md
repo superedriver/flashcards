@@ -138,7 +138,7 @@ TASK-45.00 Docs: open EPIC-45 Dark Theme
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
