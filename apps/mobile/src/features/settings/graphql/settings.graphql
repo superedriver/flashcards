@@ -8,6 +8,7 @@ query MySettings {
       reminderTime
       timezone
       nativeLanguage
+      themePreference
       createdAt
       updatedAt
     }
@@ -23,6 +24,7 @@ mutation UpdateMySettings($input: UpdateSettingsInput!) {
     reminderTime
     timezone
     nativeLanguage
+    themePreference
     createdAt
     updatedAt
   }

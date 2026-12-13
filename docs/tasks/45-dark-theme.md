@@ -236,7 +236,7 @@ TASK-45.01 Frontend: extend Tamagui config with custom semantic tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

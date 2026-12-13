@@ -1,16 +1,16 @@
 /* eslint-disable */
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] }
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> =
-  T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never }
 import type * as SchemaTypes from './schema'
 
 import { gql } from '@apollo/client'
 import * as Apollo from '@apollo/client'
 import * as ApolloReactHooks from '@apollo/client/react'
 const defaultOptions = {} as const
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] }
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> =
+  T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never }
 export type AdminDashboardStatsQueryVariables = Exact<{ [key: string]: never }>
 
 export type AdminDashboardStatsQuery = {
@@ -214,6 +214,52 @@ export type SaveGeneratedCardExampleMutation = {
     }
   }
 }
+
+export type AppleAuthMutationVariables = Exact<{
+  input: SchemaTypes.AppleOAuthInput
+}>
+
+export type AppleAuthMutation = {
+  appleAuth: {
+    accessToken: string
+    refreshToken: string | null
+    user: {
+      id: string
+      email: string
+      role: SchemaTypes.UserRole
+      emailVerifiedAt: string | null
+      blockedAt: string | null
+      createdAt: string
+      updatedAt: string
+    }
+  }
+}
+
+export type GoogleAuthMutationVariables = Exact<{
+  input: SchemaTypes.GoogleOAuthInput
+}>
+
+export type GoogleAuthMutation = {
+  googleAuth: {
+    accessToken: string
+    refreshToken: string | null
+    user: {
+      id: string
+      email: string
+      role: SchemaTypes.UserRole
+      emailVerifiedAt: string | null
+      blockedAt: string | null
+      createdAt: string
+      updatedAt: string
+    }
+  }
+}
+
+export type LinkOAuthAccountMutationVariables = Exact<{
+  input: SchemaTypes.LinkOAuthAccountInput
+}>
+
+export type LinkOAuthAccountMutation = { linkOAuthAccount: boolean }
 
 export type RegisterMutationVariables = Exact<{
   input: SchemaTypes.RegisterInput
@@ -1069,9 +1115,7 @@ export type ProfileMeQuery = {
 
 export type ProfileAccountQueryVariables = Exact<{ [key: string]: never }>
 
-export type ProfileAccountQuery = {
-  myAccount: { hasPassword: boolean }
-}
+export type ProfileAccountQuery = { myAccount: { hasPassword: boolean } }
 
 export type DeleteAccountMutationVariables = Exact<{ [key: string]: never }>
 
@@ -1190,6 +1234,7 @@ export type MySettingsQuery = {
       reminderTime: string
       timezone: string
       nativeLanguage: string
+      themePreference: SchemaTypes.ThemePreference
       createdAt: string
       updatedAt: string
     }
@@ -1209,6 +1254,7 @@ export type UpdateMySettingsMutation = {
     reminderTime: string
     timezone: string
     nativeLanguage: string
+    themePreference: SchemaTypes.ThemePreference
     createdAt: string
     updatedAt: string
   }
@@ -2295,6 +2341,162 @@ export type SaveGeneratedCardExampleMutationResult =
 export type SaveGeneratedCardExampleMutationOptions = Apollo.BaseMutationOptions<
   SaveGeneratedCardExampleMutation,
   SaveGeneratedCardExampleMutationVariables
+>
+export const AppleAuthDocument = gql`
+  mutation AppleAuth($input: AppleOAuthInput!) {
+    appleAuth(input: $input) {
+      accessToken
+      refreshToken
+      user {
+        id
+        email
+        role
+        emailVerifiedAt
+        blockedAt
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`
+export type AppleAuthMutationFn = Apollo.MutationFunction<
+  AppleAuthMutation,
+  AppleAuthMutationVariables
+>
+
+/**
+ * __useAppleAuthMutation__
+ *
+ * To run a mutation, you first call `useAppleAuthMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAppleAuthMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [appleAuthMutation, { data, loading, error }] = useAppleAuthMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useAppleAuthMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<AppleAuthMutation, AppleAuthMutationVariables>,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useMutation<AppleAuthMutation, AppleAuthMutationVariables>(
+    AppleAuthDocument,
+    options,
+  )
+}
+export type AppleAuthMutationHookResult = ReturnType<typeof useAppleAuthMutation>
+export type AppleAuthMutationResult = Apollo.MutationResult<AppleAuthMutation>
+export type AppleAuthMutationOptions = Apollo.BaseMutationOptions<
+  AppleAuthMutation,
+  AppleAuthMutationVariables
+>
+export const GoogleAuthDocument = gql`
+  mutation GoogleAuth($input: GoogleOAuthInput!) {
+    googleAuth(input: $input) {
+      accessToken
+      refreshToken
+      user {
+        id
+        email
+        role
+        emailVerifiedAt
+        blockedAt
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`
+export type GoogleAuthMutationFn = Apollo.MutationFunction<
+  GoogleAuthMutation,
+  GoogleAuthMutationVariables
+>
+
+/**
+ * __useGoogleAuthMutation__
+ *
+ * To run a mutation, you first call `useGoogleAuthMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGoogleAuthMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [googleAuthMutation, { data, loading, error }] = useGoogleAuthMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useGoogleAuthMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    GoogleAuthMutation,
+    GoogleAuthMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useMutation<GoogleAuthMutation, GoogleAuthMutationVariables>(
+    GoogleAuthDocument,
+    options,
+  )
+}
+export type GoogleAuthMutationHookResult = ReturnType<typeof useGoogleAuthMutation>
+export type GoogleAuthMutationResult = Apollo.MutationResult<GoogleAuthMutation>
+export type GoogleAuthMutationOptions = Apollo.BaseMutationOptions<
+  GoogleAuthMutation,
+  GoogleAuthMutationVariables
+>
+export const LinkOAuthAccountDocument = gql`
+  mutation LinkOAuthAccount($input: LinkOAuthAccountInput!) {
+    linkOAuthAccount(input: $input)
+  }
+`
+export type LinkOAuthAccountMutationFn = Apollo.MutationFunction<
+  LinkOAuthAccountMutation,
+  LinkOAuthAccountMutationVariables
+>
+
+/**
+ * __useLinkOAuthAccountMutation__
+ *
+ * To run a mutation, you first call `useLinkOAuthAccountMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useLinkOAuthAccountMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [linkOAuthAccountMutation, { data, loading, error }] = useLinkOAuthAccountMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useLinkOAuthAccountMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    LinkOAuthAccountMutation,
+    LinkOAuthAccountMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useMutation<LinkOAuthAccountMutation, LinkOAuthAccountMutationVariables>(
+    LinkOAuthAccountDocument,
+    options,
+  )
+}
+export type LinkOAuthAccountMutationHookResult = ReturnType<typeof useLinkOAuthAccountMutation>
+export type LinkOAuthAccountMutationResult = Apollo.MutationResult<LinkOAuthAccountMutation>
+export type LinkOAuthAccountMutationOptions = Apollo.BaseMutationOptions<
+  LinkOAuthAccountMutation,
+  LinkOAuthAccountMutationVariables
 >
 export const RegisterDocument = gql`
   mutation Register($input: RegisterInput!) {
@@ -5172,7 +5374,50 @@ export function useProfileAccountQuery(
     options,
   )
 }
+export function useProfileAccountLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    ProfileAccountQuery,
+    ProfileAccountQueryVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useLazyQuery<ProfileAccountQuery, ProfileAccountQueryVariables>(
+    ProfileAccountDocument,
+    options,
+  )
+}
+// @ts-ignore
+export function useProfileAccountSuspenseQuery(
+  baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<
+    ProfileAccountQuery,
+    ProfileAccountQueryVariables
+  >,
+): ApolloReactHooks.UseSuspenseQueryResult<ProfileAccountQuery, ProfileAccountQueryVariables>
+export function useProfileAccountSuspenseQuery(
+  baseOptions?:
+    | ApolloReactHooks.SkipToken
+    | ApolloReactHooks.SuspenseQueryHookOptions<ProfileAccountQuery, ProfileAccountQueryVariables>,
+): ApolloReactHooks.UseSuspenseQueryResult<
+  ProfileAccountQuery | undefined,
+  ProfileAccountQueryVariables
+>
+export function useProfileAccountSuspenseQuery(
+  baseOptions?:
+    | ApolloReactHooks.SkipToken
+    | ApolloReactHooks.SuspenseQueryHookOptions<ProfileAccountQuery, ProfileAccountQueryVariables>,
+) {
+  const options =
+    baseOptions === ApolloReactHooks.skipToken ? baseOptions : { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useSuspenseQuery<ProfileAccountQuery, ProfileAccountQueryVariables>(
+    ProfileAccountDocument,
+    options,
+  )
+}
 export type ProfileAccountQueryHookResult = ReturnType<typeof useProfileAccountQuery>
+export type ProfileAccountLazyQueryHookResult = ReturnType<typeof useProfileAccountLazyQuery>
+export type ProfileAccountSuspenseQueryHookResult = ReturnType<
+  typeof useProfileAccountSuspenseQuery
+>
 export type ProfileAccountQueryResult = Apollo.QueryResult<
   ProfileAccountQuery,
   ProfileAccountQueryVariables
@@ -5611,6 +5856,7 @@ export const MySettingsDocument = gql`
         reminderTime
         timezone
         nativeLanguage
+        themePreference
         createdAt
         updatedAt
       }
@@ -5689,6 +5935,7 @@ export const UpdateMySettingsDocument = gql`
       reminderTime
       timezone
       nativeLanguage
+      themePreference
       createdAt
       updatedAt
     }
