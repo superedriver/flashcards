@@ -2,6 +2,7 @@ import type { Control, FieldErrors } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { SettingsFormValues } from '@/features/settings/validation/settings-form.schema'
 import type { AppLocale } from '@/i18n'
@@ -15,6 +16,7 @@ type InterfaceLocaleFieldProps = {
 
 export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const localeOptions: Array<{ value: AppLocale; label: string }> = [
     { value: 'en', label: t('settings.fields.interfaceLocale.optionEn') },
     { value: 'uk', label: t('settings.fields.interfaceLocale.optionUk') },
@@ -22,7 +24,7 @@ export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleField
 
   return (
     <View style={{ gap: 8 }}>
-      <AppText style={{ color: '#344054', fontSize: 14, fontWeight: '600' }}>
+      <AppText style={{ color: theme.appText.get(), fontSize: 14, fontWeight: '600' }}>
         {t('settings.fields.interfaceLocale.label')}
       </AppText>
       <Controller
@@ -46,8 +48,8 @@ export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleField
                     onCommit?.(option.value)
                   }}
                   style={{
-                    backgroundColor: isSelected ? '#e8f0fe' : '#ffffff',
-                    borderColor: isSelected ? '#1a56db' : '#e4e7ec',
+                    backgroundColor: isSelected ? theme.appInfoBg.get() : theme.appCard.get(),
+                    borderColor: isSelected ? theme.appPrimary.get() : theme.appBorder.get(),
                     borderRadius: 8,
                     borderWidth: 1,
                     flex: 1,
@@ -57,7 +59,7 @@ export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleField
                 >
                   <AppText
                     style={{
-                      color: isSelected ? '#1a56db' : '#344054',
+                      color: isSelected ? theme.appPrimary.get() : theme.appText.get(),
                       fontWeight: isSelected ? '700' : '500',
                       textAlign: 'center',
                     }}

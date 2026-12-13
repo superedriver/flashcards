@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons'
 import { Pressable } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
@@ -11,6 +12,8 @@ type SettingsNavRowProps = {
 }
 
 export function SettingsNavRow({ disabled = false, label, onPress }: SettingsNavRowProps) {
+  const theme = useTheme()
+
   return (
     <Pressable
       {...buttonA11yProps(label)}
@@ -19,8 +22,8 @@ export function SettingsNavRow({ disabled = false, label, onPress }: SettingsNav
       onPress={onPress}
       style={{
         alignItems: 'center',
-        backgroundColor: '#ffffff',
-        borderColor: '#e4e7ec',
+        backgroundColor: theme.appCard.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 12,
         borderWidth: 1,
         flexDirection: 'row',
@@ -36,7 +39,7 @@ export function SettingsNavRow({ disabled = false, label, onPress }: SettingsNav
       <AppText numberOfLines={1} style={{ flex: 1, fontSize: 14, fontWeight: '600' }}>
         {label}
       </AppText>
-      <Ionicons color="#98a2b3" name="chevron-forward" size={16} />
+      <Ionicons color={theme.appTextMuted.get()} name="chevron-forward" size={16} />
     </Pressable>
   )
 }

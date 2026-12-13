@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { useLogout } from '@/features/auth/hooks/use-logout'
@@ -19,6 +20,7 @@ const PROFILE_GROUPS_ENABLED = false
 
 export function ProfileScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const logout = useLogout()
   const {
@@ -106,8 +108,8 @@ export function ProfileScreen() {
               accessibilityRole="button"
               style={({ pressed }) => ({
                 alignItems: 'center',
-                backgroundColor: pressed ? '#f5f5f5' : '#fff',
-                borderColor: '#e0e0e0',
+                backgroundColor: pressed ? theme.appSubtle.get() : theme.appBackground.get(),
+                borderColor: theme.appBorder.get(),
                 borderRadius: 8,
                 borderWidth: 1,
                 justifyContent: 'center',
@@ -116,15 +118,17 @@ export function ProfileScreen() {
               })}
               onPress={() => void logout()}
             >
-              <AppText style={{ color: '#667085', fontSize: 16, fontWeight: '600' }}>
+              <AppText
+                style={{ color: theme.appTextSecondary.get(), fontSize: 16, fontWeight: '600' }}
+              >
                 {t('profile.logOut')}
               </AppText>
             </Pressable>
             <View
               style={{
                 alignItems: 'center',
-                backgroundColor: '#fdecea',
-                borderColor: '#f5c2c7',
+                backgroundColor: theme.appErrorBg.get(),
+                borderColor: theme.appError.get(),
                 borderRadius: 8,
                 borderWidth: 1,
                 flexDirection: 'row',
@@ -135,7 +139,7 @@ export function ProfileScreen() {
             >
               <AppText
                 style={{
-                  color: '#b00020',
+                  color: theme.appError.get(),
                   flex: 1,
                   fontSize: 14,
                   fontWeight: '600',
@@ -149,7 +153,7 @@ export function ProfileScreen() {
                 disabled={isDeletingAccount}
                 style={{
                   alignItems: 'center',
-                  backgroundColor: '#b00020',
+                  backgroundColor: theme.appError.get(),
                   borderRadius: 8,
                   opacity: isDeletingAccount ? 0.6 : 1,
                   paddingHorizontal: 12,
@@ -157,7 +161,9 @@ export function ProfileScreen() {
                 }}
                 onPress={() => void requestDelete()}
               >
-                <AppText style={{ color: '#ffffff', fontSize: 14, fontWeight: '600' }}>
+                <AppText
+                  style={{ color: theme.appPrimaryText.get(), fontSize: 14, fontWeight: '600' }}
+                >
                   {isDeletingAccount ? t('profile.deletingAccount') : t('profile.deleteAccount')}
                 </AppText>
               </Pressable>

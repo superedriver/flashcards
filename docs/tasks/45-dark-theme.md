@@ -615,7 +615,7 @@ TASK-45.06 Frontend: migrate Auth feature to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
@@ -9,6 +10,8 @@ type SettingsLabeledRowProps = {
 }
 
 export function SettingsLabeledRow({ label, trailing }: SettingsLabeledRowProps) {
+  const theme = useTheme()
+
   return (
     <View
       style={{
@@ -19,7 +22,9 @@ export function SettingsLabeledRow({ label, trailing }: SettingsLabeledRowProps)
         minHeight: 36,
       }}
     >
-      <AppText style={{ color: '#344054', flexShrink: 1, fontSize: 14, fontWeight: '600' }}>
+      <AppText
+        style={{ color: theme.appText.get(), flexShrink: 1, fontSize: 14, fontWeight: '600' }}
+      >
         {label}
       </AppText>
       {trailing}

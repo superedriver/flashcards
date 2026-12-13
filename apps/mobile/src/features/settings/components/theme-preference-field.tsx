@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { ThemePreference } from '@/graphql/generated'
 import { useThemePreference } from '@/ui/tamagui-provider'
@@ -12,6 +13,7 @@ type ThemePreferenceFieldProps = {
 
 export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { setThemePreference } = useThemePreference()
 
   const options: Array<{ value: ThemePreference; label: string }> = [
@@ -22,7 +24,7 @@ export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldPr
 
   return (
     <View style={{ gap: 8 }}>
-      <AppText style={{ color: '#344054', fontSize: 14, fontWeight: '600' }}>
+      <AppText style={{ color: theme.appText.get(), fontSize: 14, fontWeight: '600' }}>
         {t('settings.fields.themePreference.label')}
       </AppText>
       <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -39,8 +41,8 @@ export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldPr
                 onCommit(option.value)
               }}
               style={{
-                backgroundColor: isSelected ? '#1a56db' : '#ffffff',
-                borderColor: isSelected ? '#1a56db' : '#e4e7ec',
+                backgroundColor: isSelected ? theme.appPrimary.get() : theme.appCard.get(),
+                borderColor: isSelected ? theme.appPrimary.get() : theme.appBorder.get(),
                 borderRadius: 8,
                 borderWidth: 1,
                 flex: 1,
@@ -50,7 +52,7 @@ export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldPr
             >
               <AppText
                 style={{
-                  color: isSelected ? '#ffffff' : '#344054',
+                  color: isSelected ? theme.appPrimaryText.get() : theme.appText.get(),
                   fontWeight: isSelected ? '700' : '500',
                   textAlign: 'center',
                 }}
