@@ -978,3 +978,38 @@ apps/mobile/src/features/auth/services/auth-session.ts
 ```txt
 TASK-44.12 Mobile: fix require cycle in auth-session
 ```
+
+---
+
+# TASK-44.13 Mobile: fix expo-notifications web warning
+
+## Status
+
+DONE
+
+## Goal
+
+Remove the runtime warning "expo-notifications is not supported on web" that appeared on every web startup.
+
+## Root Cause
+
+`notification-permission.service.ts` had a static `import * as Notifications from 'expo-notifications'`.
+The module initializes at load time on web, triggering the warning even though all functions had `Platform.OS === 'web'` guards.
+
+## Fix
+
+- Changed to `import type` for types only (zero runtime cost).
+- Added `const Notifications = await import('expo-notifications')` inside each function, after the `Platform.OS === 'web'` guard.
+- Passed `Notifications.IosAuthorizationStatus` as a parameter to `isNotificationPermissionGranted` to avoid referencing the enum at module level.
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/notifications/services/notification-permission.service.ts
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.13 Mobile: fix expo-notifications web warning
+```
