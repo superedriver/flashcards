@@ -55,23 +55,23 @@ All custom semantic tokens added in TASK-45.01. Used by all subsequent migration
 
 | Token            | Light   | Dark    | Usage                              |
 | ---------------- | ------- | ------- | ---------------------------------- |
-| appBackground    | #ffffff | #111827 | Screen / page background           |
-| appText          | #111111 | #f9fafb | Primary text                       |
-| appPrimary       | #1a56db | #2563eb | Primary action color               |
+| appBackground    | #f8fafc | #0f172a | Screen / page background           |
+| appText          | #0f172a | #f1f5f9 | Primary text                       |
+| appPrimary       | #2563eb | #2563eb | Primary action color               |
 | appPrimaryText   | #ffffff | #ffffff | Text on primary buttons            |
-| appTextSecondary | #667085 | #9ba8ba | Secondary / label text             |
-| appTextMuted     | #6b7280 | #9ca3af | Muted / hint text (≥4.5:1 WCAG AA) |
-| appError         | #b00020 | #f87171 | Error text and icons               |
-| appSuccess       | #2e7d32 | #4ade80 | Success text and icons             |
-| appWarning       | #b54708 | #fbbf24 | Warning text and icons             |
-| appCard          | #ffffff | #1f2937 | Card / surface background          |
-| appSubtle        | #f2f4f7 | #374151 | Subtle background, pressed states  |
-| appBorder        | #e4e7ec | #374151 | Borders and dividers               |
-| appErrorBg       | #fef3f2 | #450a0a | Error badge / alert background     |
-| appSuccessBg     | #dcfce7 | #14532d | Success badge / alert background   |
-| appWarningBg     | #fef3c7 | #451a03 | Warning badge / alert background   |
-| appInfoBg        | #e8f0fe | #1e3a5f | Info badge / alert background      |
-| appInfoText      | #1565c0 | #60a5fa | Info text color                    |
+| appTextSecondary | #475569 | #cbd5e1 | Secondary / label text             |
+| appTextMuted     | #64748b | #94a3b8 | Muted / hint text (≥4.5:1 WCAG AA) |
+| appError         | #b91c1c | #f87171 | Error text and icons               |
+| appSuccess       | #15803d | #4ade80 | Success text and icons             |
+| appWarning       | #92400e | #fbbf24 | Warning text and icons             |
+| appCard          | #ffffff | #1e293b | Card / surface background          |
+| appSubtle        | #f1f5f9 | #334155 | Subtle background, pressed states  |
+| appBorder        | #cbd5e1 | #475569 | Borders and dividers               |
+| appErrorBg       | #fef2f2 | #450a0a | Error badge / alert background     |
+| appSuccessBg     | #f0fdf4 | #14532d | Success badge / alert background   |
+| appWarningBg     | #fffbeb | #451a03 | Warning badge / alert background   |
+| appInfoBg        | #eff6ff | #172554 | Info badge / alert background      |
+| appInfoText      | #1d4ed8 | #93c5fd | Info text color                    |
 | appLink          | #2563eb | #60a5fa | Link / interactive text            |
 
 ## Theme Switching Rules
@@ -1334,6 +1334,38 @@ apps/mobile/src/features/settings/components/user-settings-form.tsx
 
 ```txt
 TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retry on Settings mount
+```
+
+---
+
+# TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
+
+## Status
+
+DONE
+
+## Context
+
+The existing color tokens were an initial approximation. The recommended palette aligns all tokens to the Tailwind Slate + Blue scale for better contrast and consistency between light and dark themes.
+
+## Files to Modify
+
+```txt
+apps/mobile/tamagui.config.ts
+docs/tasks/45-dark-theme.md (Color Token Reference table)
+```
+
+## Requirements
+
+```txt
+- Replace all token values in tamagui.config.ts with the recommended Slate + Blue palette.
+- Update the Color Token Reference table to match.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
 ```
 
 ---
