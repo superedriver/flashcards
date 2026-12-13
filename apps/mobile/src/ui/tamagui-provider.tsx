@@ -1,3 +1,4 @@
+import { StatusBar } from 'expo-status-bar'
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 import { Theme, TamaguiProvider } from 'tamagui'
 
@@ -42,7 +43,10 @@ export function TamaguiAppProvider({ children }: { children: ReactNode }) {
       value={{ resolvedTheme, themePreference, setThemePreference, resetThemePreference }}
     >
       <TamaguiProvider config={config} defaultTheme="light">
-        <Theme name={resolvedTheme}>{children}</Theme>
+        <Theme name={resolvedTheme}>
+          <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} />
+          {children}
+        </Theme>
       </TamaguiProvider>
     </ThemeContext.Provider>
   )

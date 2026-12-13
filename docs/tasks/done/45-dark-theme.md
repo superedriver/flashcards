@@ -26,7 +26,7 @@ Add full dark theme support to the mobile app. Users can choose Light, Dark, or 
 
 ## Epic Status
 
-IN PROGRESS
+DONE
 
 ## Related Documents
 
@@ -1341,7 +1341,7 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
-# TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+# TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
 
 ## Status
 
@@ -1349,23 +1349,27 @@ DONE
 
 ## Context
 
-Disabled button in study-language-onboarding-screen used appBorder as background fill. appBorder is for borders and dividers, not fills. appSubtle is the correct token for subtle surface backgrounds.
+SplashScreen integration and automated tests for the theme subsystem were identified as out-of-scope for EPIC-45 and deferred as tech debt.
 
-## Files to Modify
+## Goal
+
+Create `docs/tasks/tech-debt.md` to track these items for future epics.
+
+## Files to Create
 
 ```txt
-apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+docs/tasks/tech-debt.md
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
 ```
 
 ---
 
-# TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
+# TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
 
 ## Status
 
@@ -1373,69 +1377,31 @@ DONE
 
 ## Context
 
-appPrimary (#2563eb) has contrast ratio 3.45:1 on dark background — fails WCAG AA.
-appLink (#60a5fa in dark) has 7.02:1 — passes. All interactive text and icon colors must use appLink.
-
-## Files to Modify
-
-```txt
-apps/mobile/src/features/home/components/home-learning-counters.tsx
-apps/mobile/src/features/settings/components/interface-locale-field.tsx
-apps/mobile/src/features/settings/components/reminder-time-field.tsx
-apps/mobile/src/features/groups/components/group-action-card.tsx
-apps/mobile/src/features/groups/components/group-invitation-list-item.tsx
-apps/mobile/src/features/decks/screens/my-decks-screen.tsx
-apps/mobile/src/features/decks/components/card-list.tsx
-apps/mobile/src/features/ai-examples/components/ai-example-generator.tsx
-apps/mobile/src/features/decks/components/deck-list-item.tsx
-apps/mobile/src/features/ai-examples/components/generated-example-list-item.tsx
-apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
-apps/mobile/src/features/study-languages/screens/deck-preview-session-screen.tsx
-apps/mobile/src/features/study-languages/components/study-languages-list-modal.tsx
-apps/mobile/src/features/lessons/components/review-flashcard.tsx
-```
-
-## Expected Commit Message
-
-```txt
-TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
-```
-
----
-
-# TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
-
-## Status
-
-DONE
-
-## Context
-
-In dark theme, success/error/warning colors (appSuccess, appError, appWarning) are light (#4ade80, #f87171, #fbbf24). White text on these fills fails WCAG AA contrast. New tokens provide the correct text color for each semantic fill in both themes.
+The existing color tokens were an initial approximation. The recommended palette aligns all tokens to the Tailwind Slate + Blue scale for better contrast and consistency between light and dark themes.
 
 ## Files to Modify
 
 ```txt
 apps/mobile/tamagui.config.ts
-docs/tasks/45-dark-theme.md (Color Token Reference)
+docs/tasks/45-dark-theme.md (Color Token Reference table)
 ```
 
 ## Requirements
 
 ```txt
-- light: appSuccessText=#ffffff, appErrorText=#ffffff, appWarningText=#ffffff
-- dark:  appSuccessText=#0f172a, appErrorText=#0f172a, appWarningText=#0f172a
+- Replace all token values in tamagui.config.ts with the recommended Slate + Blue palette.
+- Update the Color Token Reference table to match.
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
+TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
 ```
 
 ---
 
-# TASK-45.24 Frontend: fix tab bar active color and border in dark theme
+# TASK-45.22 Frontend: redesign theme preference segmented control with icons
 
 ## Status
 
@@ -1443,29 +1409,27 @@ DONE
 
 ## Context
 
-Tab bar had two issues:
-
-1. Active tab used appPrimary (#2563eb) — not visible enough on dark background. appLink (#60a5fa in dark) is more readable.
-2. Top border color was not set — browser/OS default was used instead of appBorder.
+The theme preference field showed three plain text buttons with a solid blue active state. The new design uses icon + label cards where the active option is highlighted by a subtle background and primary-colored icon — no bright blue fill.
 
 ## Files to Modify
 
 ```txt
-apps/mobile/app/(tabs)/_layout.tsx
+apps/mobile/src/features/settings/components/theme-preference-field.tsx
 ```
 
 ## Requirements
 
 ```txt
-- tabBarActiveTintColor: theme.appLink.get() (was appPrimary).
-- TabBarIcon: use appLink for focused color (was appPrimary).
-- tabBarStyle: add borderTopColor: theme.appBorder.get().
+- Each option: Ionicons icon (desktop-outline / sunny-outline / moon-outline) above label text.
+- Active: appInfoBg background, appLink border (2px), appLink icon and label (600).
+- Inactive: appCard background, appBorder border (1px), appTextMuted icon and label (400).
+- Press feedback via opacity.
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.24 Frontend: fix tab bar active color and border in dark theme
+TASK-45.22 Frontend: redesign theme preference segmented control with icons
 ```
 
 ---
@@ -1508,7 +1472,7 @@ TASK-45.23 Frontend: fix AppText default color on web and auth header theme
 
 ---
 
-# TASK-45.22 Frontend: redesign theme preference segmented control with icons
+# TASK-45.24 Frontend: fix tab bar active color and border in dark theme
 
 ## Status
 
@@ -1516,32 +1480,34 @@ DONE
 
 ## Context
 
-The theme preference field showed three plain text buttons with a solid blue active state. The new design uses icon + label cards where the active option is highlighted by a subtle background and primary-colored icon — no bright blue fill.
+Tab bar had two issues:
+
+1. Active tab used appPrimary (#2563eb) — not visible enough on dark background. appLink (#60a5fa in dark) is more readable.
+2. Top border color was not set — browser/OS default was used instead of appBorder.
 
 ## Files to Modify
 
 ```txt
-apps/mobile/src/features/settings/components/theme-preference-field.tsx
+apps/mobile/app/(tabs)/_layout.tsx
 ```
 
 ## Requirements
 
 ```txt
-- Each option: Ionicons icon (desktop-outline / sunny-outline / moon-outline) above label text.
-- Active: appInfoBg background, appLink border (2px), appLink icon and label (600).
-- Inactive: appCard background, appBorder border (1px), appTextMuted icon and label (400).
-- Press feedback via opacity.
+- tabBarActiveTintColor: theme.appLink.get() (was appPrimary).
+- TabBarIcon: use appLink for focused color (was appPrimary).
+- tabBarStyle: add borderTopColor: theme.appBorder.get().
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.22 Frontend: redesign theme preference segmented control with icons
+TASK-45.24 Frontend: fix tab bar active color and border in dark theme
 ```
 
 ---
 
-# TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
+# TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
 
 ## Status
 
@@ -1549,31 +1515,31 @@ DONE
 
 ## Context
 
-The existing color tokens were an initial approximation. The recommended palette aligns all tokens to the Tailwind Slate + Blue scale for better contrast and consistency between light and dark themes.
+In dark theme, success/error/warning colors (appSuccess, appError, appWarning) are light (#4ade80, #f87171, #fbbf24). White text on these fills fails WCAG AA contrast. New tokens provide the correct text color for each semantic fill in both themes.
 
 ## Files to Modify
 
 ```txt
 apps/mobile/tamagui.config.ts
-docs/tasks/45-dark-theme.md (Color Token Reference table)
+docs/tasks/45-dark-theme.md (Color Token Reference)
 ```
 
 ## Requirements
 
 ```txt
-- Replace all token values in tamagui.config.ts with the recommended Slate + Blue palette.
-- Update the Color Token Reference table to match.
+- light: appSuccessText=#ffffff, appErrorText=#ffffff, appWarningText=#ffffff
+- dark:  appSuccessText=#0f172a, appErrorText=#0f172a, appWarningText=#0f172a
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
+TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
 ```
 
 ---
 
-# TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
+# TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
 
 ## Status
 
@@ -1581,20 +1547,86 @@ DONE
 
 ## Context
 
-SplashScreen integration and automated tests for the theme subsystem were identified as out-of-scope for EPIC-45 and deferred as tech debt.
+appPrimary (#2563eb) has contrast ratio 3.45:1 on dark background — fails WCAG AA.
+appLink (#60a5fa in dark) has 7.02:1 — passes. All interactive text and icon colors must use appLink.
 
-## Goal
-
-Create `docs/tasks/tech-debt.md` to track these items for future epics.
-
-## Files to Create
+## Files to Modify
 
 ```txt
-docs/tasks/tech-debt.md
+apps/mobile/src/features/home/components/home-learning-counters.tsx
+apps/mobile/src/features/settings/components/interface-locale-field.tsx
+apps/mobile/src/features/settings/components/reminder-time-field.tsx
+apps/mobile/src/features/groups/components/group-action-card.tsx
+apps/mobile/src/features/groups/components/group-invitation-list-item.tsx
+apps/mobile/src/features/decks/screens/my-decks-screen.tsx
+apps/mobile/src/features/decks/components/card-list.tsx
+apps/mobile/src/features/ai-examples/components/ai-example-generator.tsx
+apps/mobile/src/features/decks/components/deck-list-item.tsx
+apps/mobile/src/features/ai-examples/components/generated-example-list-item.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+apps/mobile/src/features/study-languages/screens/deck-preview-session-screen.tsx
+apps/mobile/src/features/study-languages/components/study-languages-list-modal.tsx
+apps/mobile/src/features/lessons/components/review-flashcard.tsx
 ```
 
 ## Expected Commit Message
 
 ```txt
-TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
+TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
+```
+
+---
+
+# TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+
+## Status
+
+DONE
+
+## Context
+
+Disabled button in study-language-onboarding-screen used appBorder as background fill. appBorder is for borders and dividers, not fills. appSubtle is the correct token for subtle surface backgrounds.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+```
+
+---
+
+# TASK-45.28 Frontend: move StatusBar to global TamaguiAppProvider
+
+## Status
+
+DONE
+
+## Context
+
+StatusBar was set only in (tabs)/_layout.tsx — auth, admin, and onboarding screens had no StatusBar control. Moving it to TamaguiAppProvider ensures correct icon color (light on dark, dark on light) across all screens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/ui/tamagui-provider.tsx
+apps/mobile/app/(tabs)/_layout.tsx
+```
+
+## Requirements
+
+```txt
+1. tamagui-provider.tsx: import StatusBar from expo-status-bar, render inside Theme wrapper.
+2. (tabs)/_layout.tsx: remove StatusBar import, useThemePreference, resolvedTheme, and the Fragment wrapper.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.28 Frontend: move StatusBar to global TamaguiAppProvider
 ```
