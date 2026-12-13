@@ -1075,3 +1075,40 @@ Add missing CI steps: unit tests and web build verification.
 ```txt
 TASK-44.15 CI: add tests and web build
 ```
+
+---
+
+# TASK-44.16 CI: fix lint failures — db:generate order, tsconfigRootDir, unused var
+
+## Status
+
+DONE
+
+## Goal
+
+Fix three CI lint failures introduced after adding `pnpm lint` to CI.
+
+## Root Causes and Fixes
+
+1. **`db:generate` after `lint`** — ESLint uses type-aware rules that require the generated Prisma client. Moved `db:validate` and `db:generate` steps before `format:check` and `lint` in `ci.yml`.
+
+2. **`tsconfigRootDir` missing for `.js` files** — `babel.config.js` and `metro.config.js` are CommonJS files parsed by ESLint without a tsconfig. Added `tsconfigRootDir: import.meta.dirname` to their ESLint config block.
+
+3. **`onCreateDeck` unused var** — `DecksPageSections` received `onCreateDeck` prop but never used it. Renamed to `_onCreateDeck` to match `argsIgnorePattern: /^_/`.
+
+4. **CLAUDE.md updated** — Added rule: always run `pnpm db:generate` before `pnpm lint`.
+
+## Files Modified
+
+```txt
+.github/workflows/ci.yml
+eslint.config.mjs
+apps/mobile/src/features/decks/components/decks-page-sections.tsx
+CLAUDE.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.16 CI: fix lint failures — db:generate order, tsconfigRootDir, unused var
+```

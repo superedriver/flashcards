@@ -54,7 +54,11 @@ type DecksPageSectionsProps = {
   page: DecksPageQuery['decksPage']
 }
 
-export function DecksPageSections({ listHeader, onCreateDeck, page }: DecksPageSectionsProps) {
+export function DecksPageSections({
+  listHeader,
+  onCreateDeck: _onCreateDeck,
+  page,
+}: DecksPageSectionsProps) {
   const { t } = useTranslation()
 
   return (

@@ -27,17 +27,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Format check
-        run: pnpm format:check
-
-      - name: Lint
-        run: pnpm lint
-
       - name: Validate Prisma schema
         run: pnpm --filter @flashcards/api db:validate
 
       - name: Generate Prisma client
         run: pnpm --filter @flashcards/api db:generate
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Build API
         run: pnpm --filter @flashcards/api build

@@ -43,6 +43,10 @@ export default [
     files: ['**/babel.config.js', '**/metro.config.js'],
     languageOptions: {
       sourceType: 'commonjs',
+      parserOptions: {
+        project: false,
+        tsconfigRootDir: import.meta.dirname,
+      },
       globals: {
         module: 'writable',
         require: 'readonly',
