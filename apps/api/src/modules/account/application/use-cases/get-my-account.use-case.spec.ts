@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { UserWithPassword } from '../../../auth/application/ports/user-repository.port';
 import { UserProfile, UserSettings } from '../../domain/types';

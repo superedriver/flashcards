@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../../auth/domain/types';
 import { TranslateCardBackUseCase } from './translate-card-back.use-case';

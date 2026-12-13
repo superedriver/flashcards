@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { UserStudyLanguageListItem } from '../../domain/types';
 import { SetActiveTargetLanguageUseCase } from './set-active-target-language.use-case';
 

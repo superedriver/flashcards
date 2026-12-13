@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { RequestPasswordResetUseCase } from './request-password-reset.use-case';
 
 const appWebUrl = 'http://localhost:8081';

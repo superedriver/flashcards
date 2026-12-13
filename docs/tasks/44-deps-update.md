@@ -1172,3 +1172,107 @@ Added `Build SRS package` step (`pnpm --filter @flashcards/srs build`) in `.gith
 ```txt
 TASK-44.18 CI: build SRS package before lint
 ```
+
+---
+
+# TASK-44.19 API: configure Jest for ESM
+
+## Status
+
+DONE
+
+## Goal
+
+Fix all 116 API test suites that crashed with "Must use import to load ES Module" after upgrading
+`@nestjs/common` to 12.6.3 — which is pure ESM (`"type": "module"`). Jest was running in
+CommonJS mode and could not load ESM packages.
+
+## Root Cause
+
+`@nestjs/common@12` ships with `"type": "module"` in its `package.json`. Jest 30 in CJS mode
+calls `require()` to load modules, which throws for ESM-only packages.
+
+## Changes Made
+
+### `apps/api/tsconfig.test.json` (new file)
+
+Extended `tsconfig.json` with `"module": "ESNext"` and `"moduleResolution": "bundler"`. Used
+only by ts-jest during tests — production `tsconfig.json` remains `"module": "commonjs"`.
+
+### `apps/api/package.json`
+
+- Added `NODE_OPTIONS=--experimental-vm-modules` to all test scripts.
+- Configured Jest: `extensionsToTreatAsEsm: [".ts"]`, ts-jest transform with `useESM: true`.
+- Added `@jest/globals@30.5.2` as devDependency — required for explicit `jest` import in ESM files.
+
+### All `*.spec.ts` files
+
+Added `import { jest } from '@jest/globals'` to all spec files that use `jest.xxx()` directly.
+In ESM mode `jest` is not a global — it must be imported.
+
+Removed the import from 38 spec files that only use `describe/it/expect` (globals from
+`globals.jest` in ESLint config) — avoids `'jest' is defined but never used` ESLint errors.
+
+### `jest.fn` generics — Jest 30 API
+
+Updated 7 spec files from the deprecated Jest 27 syntax to the Jest 30 syntax:
+
+```ts
+// Before (Jest 27 — produces `any` for `input` in mockImplementation)
+jest.fn<Promise<T>, [InputType]>()
+
+// After (Jest 30 — TypeScript infers `input` type correctly)
+jest.fn<(input: InputType) => Promise<T>>()
+```
+
+Affected files: `update-profile`, `confirm-csv-import`, `preview-csv-import`,
+`copy-public-deck`, `create-card`, `create-deck`, `update-card`, `update-deck`.
+
+### `jest.unstable_mockModule` factories — sync vs async
+
+Removed `async` keyword from two `unstable_mockModule` factories that had no `await` inside.
+The `moduleFactory` signature is `() => T | Promise<T>` — sync factories are valid.
+
+Removed the `eslint-disable-next-line require-await` comments that were added to suppress
+the false `require-await` ESLint errors caused by the unnecessary `async`.
+
+Affected files: `submit-review.use-case.spec.ts`, `expo-push-notification.provider.spec.ts`.
+
+### `apps/api/eslint.config.mjs`
+
+Added `projectService: { defaultProject: './tsconfig.json' }` so ESLint can resolve types in
+spec files via the test tsconfig. Added `sourceType: 'commonjs'` for production files (unchanged
+from before); spec files are ESM and parsed via their `import` statements.
+
+## Pre-existing Test Failures Fixed
+
+4 tests in 2 suites had stale test data from TASK-41.01 (password policy change). They were
+hidden before this task because all 116 suites crashed on ESM import before running any tests.
+Fixed in this task:
+
+- `register-user.use-case.spec.ts` (3 tests): updated passwords from `'password123'` to
+  `'Password123'` to satisfy the uppercase requirement. Updated `hash` assertion accordingly.
+- `reset-password.use-case.spec.ts` (1 test): updated `hashPassword` assertion from
+  `'newpassword123'` to `'Newpassword1'` to match the actual `newPassword` passed to the use case.
+
+## Test Results
+
+```txt
+Test Suites: 116 passed, 116 total
+Tests:       668 passed, 668 total
+```
+
+## Files Modified
+
+```txt
+apps/api/tsconfig.test.json (new)
+apps/api/package.json
+apps/api/eslint.config.mjs
+apps/api/src/**/*.spec.ts (116 files — jest import, fn<> generics, unstable_mockModule factories)
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.19 API: configure Jest for ESM
+```

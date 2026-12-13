@@ -1,4 +1,6 @@
-import { calculateNextLearningState } from '@flashcards/srs';
+import { jest } from '@jest/globals';
+import { createRequire } from 'module';
+import type { calculateNextLearningState as CalcFn } from '@flashcards/srs';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser, SafeUser } from '../../../auth/domain/types';
 import { Card, Deck } from '../../../decks/domain/types';
@@ -13,23 +15,21 @@ import {
   StudySession,
 } from '../../domain/types';
 import { UpdateStudySessionInput } from '../ports/study-session-repository.port';
-import { SubmitReviewUseCase } from './submit-review.use-case';
 
-jest.mock('@flashcards/srs', () => {
-  const actual: typeof import('@flashcards/srs') =
-    jest.requireActual('@flashcards/srs');
+const mockCalculateNextLearningState = jest.fn<typeof CalcFn>();
+const mockLearningGroupForStep = jest.fn().mockReturnValue('TO_LEARN');
 
+jest.unstable_mockModule('@flashcards/srs', () => {
+  const require = createRequire(import.meta.url);
+  const actual = require('@flashcards/srs') as typeof import('@flashcards/srs');
   return {
     ...actual,
-    calculateNextLearningState: jest.fn(),
-    learningGroupForStep: jest.fn().mockReturnValue('TO_LEARN'),
+    calculateNextLearningState: mockCalculateNextLearningState,
+    learningGroupForStep: mockLearningGroupForStep,
   };
 });
 
-const mockedCalculateNextLearningState =
-  calculateNextLearningState as jest.MockedFunction<
-    typeof calculateNextLearningState
-  >;
+const { SubmitReviewUseCase } = await import('./submit-review.use-case');
 
 const authUser: AuthUser = {
   id: 'owner-1',
@@ -310,7 +310,7 @@ function createUseCase(options?: {
 
 describe('SubmitReviewUseCase', () => {
   beforeEach(() => {
-    mockedCalculateNextLearningState.mockReturnValue(nextLearningState);
+    mockCalculateNextLearningState.mockReturnValue(nextLearningState);
   });
 
   afterEach(() => {
@@ -438,7 +438,7 @@ describe('SubmitReviewUseCase', () => {
       answer: 'KNOW',
     });
 
-    expect(mockedCalculateNextLearningState).toHaveBeenCalledWith(
+    expect(mockCalculateNextLearningState).toHaveBeenCalledWith(
       expect.objectContaining({
         answer: 'KNOW',
         previousLearningStep: 0,

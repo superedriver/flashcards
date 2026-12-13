@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ExecutionContext } from '@nestjs/common';
 import { GqlExecutionContext } from '@nestjs/graphql';
 import { ErrorCodes } from '../../../../../common/errors';

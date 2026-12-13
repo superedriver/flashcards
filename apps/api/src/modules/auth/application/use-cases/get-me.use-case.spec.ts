@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser, SafeUser } from '../../domain/types';
 import { GetMeUseCase } from './get-me.use-case';

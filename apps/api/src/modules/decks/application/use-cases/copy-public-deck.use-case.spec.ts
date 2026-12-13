@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser, SafeUser } from '../../../auth/domain/types';
 import { Card, Deck } from '../../domain/types';
@@ -86,7 +87,7 @@ function createUseCase(options?: {
   };
 
   const createCopiedDeck = jest
-    .fn<Promise<Deck>, [CreateCopiedDeckInput]>()
+    .fn<(input: CreateCopiedDeckInput) => Promise<Deck>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...copiedDeck,

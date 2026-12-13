@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { CreateEmailVerificationTokenUseCase } from './create-email-verification-token.use-case';
 
 const appWebUrl = 'http://localhost:8081';

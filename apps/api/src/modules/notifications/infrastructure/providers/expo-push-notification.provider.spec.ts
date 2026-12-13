@@ -1,12 +1,19 @@
+import { jest } from '@jest/globals';
 import { PushMessage } from '../../domain/types';
 
 const mockIsExpoPushToken = jest.fn();
 const mockChunkPushNotifications = jest.fn();
 const mockSendPushNotificationsAsync = jest.fn();
 
-jest.mock('expo-server-sdk', () => ({
-  __esModule: true,
+jest.unstable_mockModule('expo-server-sdk', () => ({
   default: class MockExpo {
+    static isExpoPushToken = mockIsExpoPushToken;
+
+    chunkPushNotifications = mockChunkPushNotifications;
+
+    sendPushNotificationsAsync = mockSendPushNotificationsAsync;
+  },
+  Expo: class MockExpo {
     static isExpoPushToken = mockIsExpoPushToken;
 
     chunkPushNotifications = mockChunkPushNotifications;
@@ -15,7 +22,8 @@ jest.mock('expo-server-sdk', () => ({
   },
 }));
 
-import { ExpoPushNotificationProvider } from './expo-push-notification.provider';
+const { ExpoPushNotificationProvider } =
+  await import('./expo-push-notification.provider');
 
 describe('ExpoPushNotificationProvider', () => {
   const provider = new ExpoPushNotificationProvider();
