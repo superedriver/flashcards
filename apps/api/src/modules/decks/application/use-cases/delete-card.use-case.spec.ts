@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser } from '../../../auth/domain/types';
 import { Card, Deck } from '../../domain/types';

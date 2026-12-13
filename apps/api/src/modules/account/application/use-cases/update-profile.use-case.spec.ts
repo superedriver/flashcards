@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../../auth/domain/types';
 import { UserProfile } from '../../domain/types';
@@ -37,7 +38,7 @@ function createUseCase(options?: {
     );
   const createForUser = jest.fn().mockResolvedValue(profile);
   const update = jest
-    .fn<Promise<UserProfile>, [UpdateUserProfileInput]>()
+    .fn<(input: UpdateUserProfileInput) => Promise<UserProfile>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...profile,

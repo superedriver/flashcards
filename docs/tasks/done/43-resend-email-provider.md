@@ -22,7 +22,7 @@ Connect Resend as the production email provider so the app can send real transac
 
 ## Epic Status
 
-IN PROGRESS
+DONE
 
 ## Related Documents
 

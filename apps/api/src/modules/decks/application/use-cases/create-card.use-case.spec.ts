@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser } from '../../../auth/domain/types';
 import { Card, Deck } from '../../domain/types';
@@ -60,7 +61,7 @@ function createUseCase(
     .fn()
     .mockResolvedValue(options?.liveDuplicates ?? []);
   const create = jest
-    .fn<Promise<Card>, [CreateCardInput]>()
+    .fn<(input: CreateCardInput) => Promise<Card>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...card,

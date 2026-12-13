@@ -13,11 +13,11 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/src/main.js",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:cov": "jest --coverage",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:cov": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:e2e": "NODE_OPTIONS=--experimental-vm-modules jest --config ./test/jest-e2e.json",
     "db:generate": "pnpm exec prisma generate",
     "db:validate": "pnpm exec prisma validate",
     "db:migrate:deploy": "pnpm exec prisma migrate deploy",
@@ -33,27 +33,27 @@
     "@apollo/server": "^5.5.1",
     "@as-integrations/express5": "^1.1.2",
     "@flashcards/srs": "workspace:*",
-    "@google/generative-ai": "^0.24.1",
-    "@nestjs/apollo": "^14.0.3",
-    "@nestjs/cli": "^12.0.8",
-    "@nestjs/common": "^12.1.1",
-    "@nestjs/config": "^12.0.1",
-    "@nestjs/core": "^12.1.1",
-    "@nestjs/graphql": "^14.0.3",
-    "@nestjs/jwt": "^12.0.2",
-    "@nestjs/platform-express": "^12.1.1",
-    "@nestjs/throttler": "^6.7.1",
-    "@prisma/adapter-pg": "^7.10.0",
-    "@prisma/client": "^7.10.0",
+    "@google/genai": "^3.9.0",
+    "@nestjs/apollo": "^14.2.2",
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/graphql": "^14.2.2",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/throttler": "^6.8.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "apple-signin-auth": "^2.1.0",
     "argon2": "^0.44.0",
     "csv-parse": "^7.0.3",
     "expo-server-sdk": "^7.2.0",
     "google-auth-library": "^11.1.0",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "graphql-depth-limit": "^1.1.0",
     "pg": "^8.23.0",
-    "prisma": "^7.8.0",
+    "prisma": "7.10.1",
     "reflect-metadata": "^0.2.2",
     "resend": "^6.42.0",
     "rxjs": "^7.8.1"
@@ -61,8 +61,9 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^9.39.5",
-    "@nestjs/schematics": "^12.0.6",
-    "@nestjs/testing": "^12.1.1",
+    "@jest/globals": "30.5.2",
+    "@nestjs/schematics": "^12.0.17",
+    "@nestjs/testing": "^12.6.3",
     "@types/express": "^5.0.0",
     "@types/graphql-depth-limit": "^1.1.6",
     "@types/jest": "^30.0.0",
@@ -70,7 +71,7 @@
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "dotenv": "^18.0.4",
-    "eslint": "^9.18.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.0.1",
     "globals": "^17.12.0",
     "jest": "^30.5.2",
@@ -78,7 +79,7 @@
     "prettier": "^3.9.9",
     "source-map-support": "^0.5.21",
     "supertest": "^7.3.0",
-    "ts-jest": "^29.4.14",
+    "ts-jest": "^29.4.15",
     "ts-loader": "^9.6.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
@@ -87,6 +88,9 @@
     "typescript-eslint": "^8.71.0"
   },
   "jest": {
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
     "moduleFileExtensions": [
       "js",
       "json",
@@ -95,7 +99,13 @@
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.m?tsx?$": [
+        "ts-jest",
+        {
+          "useESM": true,
+          "tsconfig": "tsconfig.test.json"
+        }
+      ]
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s"

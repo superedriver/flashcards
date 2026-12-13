@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser, SafeUser } from '../../../auth/domain/types';
 import { Deck } from '../../../decks/domain/types';
@@ -76,7 +77,7 @@ function createUseCase(options?: {
     .fn()
     .mockResolvedValue(options?.deck === undefined ? deck : options.deck);
   const create = jest
-    .fn<Promise<CsvImport>, [CreateCsvImportInput]>()
+    .fn<(input: CreateCsvImportInput) => Promise<CsvImport>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...csvImport,

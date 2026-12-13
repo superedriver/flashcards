@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../../auth/domain/types';
 import { CompleteStudyLanguageOnboardingUseCase } from './complete-study-language-onboarding.use-case';

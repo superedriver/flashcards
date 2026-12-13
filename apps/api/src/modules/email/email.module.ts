@@ -8,14 +8,12 @@ import { ResendEmailProvider } from './infrastructure/resend-email.provider';
 @Module({
   providers: [
     DevEmailProvider,
-    ResendEmailProvider,
     {
       provide: EMAIL_PROVIDER,
-      inject: [ConfigService, DevEmailProvider, ResendEmailProvider],
+      inject: [ConfigService, DevEmailProvider],
       useFactory: (
         config: ConfigService,
         devEmailProvider: DevEmailProvider,
-        resendEmailProvider: ResendEmailProvider,
       ) => {
         const provider = config.get<string>('email.provider') ?? 'dev';
 
@@ -24,7 +22,10 @@ import { ResendEmailProvider } from './infrastructure/resend-email.provider';
         }
 
         if (provider === 'resend') {
-          return new ObservabilityEmailProvider(resendEmailProvider, 'resend');
+          return new ObservabilityEmailProvider(
+            new ResendEmailProvider(config),
+            'resend',
+          );
         }
 
         throw new Error(`Unsupported email provider: ${provider}`);

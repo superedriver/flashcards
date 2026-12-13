@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { ResetPasswordUseCase } from './reset-password.use-case';
 
@@ -137,7 +138,7 @@ describe('ResetPasswordUseCase', () => {
       newPassword: 'Newpassword1',
     });
 
-    expect(hashPassword).toHaveBeenCalledWith('newpassword123');
+    expect(hashPassword).toHaveBeenCalledWith('Newpassword1');
     expect(updatePasswordHash).toHaveBeenCalledWith(
       'user-1',
       'new-password-hash',

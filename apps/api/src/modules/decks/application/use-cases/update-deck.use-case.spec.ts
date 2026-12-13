@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser } from '../../../auth/domain/types';
 import { Deck } from '../../domain/types';
@@ -37,7 +38,7 @@ function createDeck(overrides: Partial<Deck> = {}): Deck {
 
 function createUseCase(deck: Deck | null) {
   const update = jest
-    .fn<Promise<Deck>, [UpdateDeckInput]>()
+    .fn<(input: UpdateDeckInput) => Promise<Deck>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...createDeck(),

@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { CleanupExpiredDeckPreviewSessionsUseCase } from '../../application/use-cases/cleanup-expired-deck-preview-sessions.use-case';
 
 function createUseCase(deletedCount = 0) {

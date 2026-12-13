@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { Deck } from '../../domain/types';
 import { PublicDecksUseCase } from './public-decks.use-case';
 

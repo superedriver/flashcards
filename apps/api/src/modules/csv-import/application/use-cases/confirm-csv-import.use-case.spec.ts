@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser, SafeUser } from '../../../auth/domain/types';
 import { CreateManyCardsInput } from '../../../decks/application/ports/card-repository.port';
@@ -121,7 +122,7 @@ function createUseCase(options?: {
     .fn()
     .mockResolvedValue(options?.existingCardCount ?? 3);
   const createMany = jest
-    .fn<Promise<Card[]>, [CreateManyCardsInput]>()
+    .fn<(input: CreateManyCardsInput) => Promise<Card[]>>()
     .mockImplementation((input) =>
       Promise.resolve(
         input.cards.map((card, index) => ({

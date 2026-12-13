@@ -10,6 +10,8 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://user:password@localhost:5432/flashcards
 
     steps:
       - name: Checkout
@@ -27,20 +29,29 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Format check
-        run: pnpm format:check
-
-      - name: Lint
-        run: pnpm lint
-
       - name: Validate Prisma schema
         run: pnpm --filter @flashcards/api db:validate
 
       - name: Generate Prisma client
         run: pnpm --filter @flashcards/api db:generate
 
+      - name: Build SRS package
+        run: pnpm --filter @flashcards/srs build
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
       - name: Build API
         run: pnpm --filter @flashcards/api build
 
       - name: Typecheck mobile app
         run: pnpm --filter @flashcards/mobile typecheck
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build web
+        run: pnpm build:web

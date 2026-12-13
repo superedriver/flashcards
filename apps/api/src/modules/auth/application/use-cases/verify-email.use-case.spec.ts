@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../domain/types';
 import { VerifyEmailUseCase } from './verify-email.use-case';

@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { UserSettings } from '../../../account/domain/types';
 import { SafeUser } from '../../../auth/domain/types';
 import { PushToken } from '../../domain/types';

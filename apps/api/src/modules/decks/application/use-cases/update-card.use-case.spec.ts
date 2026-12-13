@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { AuthUser } from '../../../auth/domain/types';
 import { Card, Deck } from '../../domain/types';
@@ -56,7 +57,7 @@ function createUseCase(options?: { card?: Card | null; deck?: Deck | null }) {
   const deck = options?.deck === undefined ? createDeck() : options.deck;
 
   const update = jest
-    .fn<Promise<Card>, [UpdateCardInput]>()
+    .fn<(input: UpdateCardInput) => Promise<Card>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...createCard(),

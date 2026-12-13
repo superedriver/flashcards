@@ -1,5 +1,5 @@
 import Constants from 'expo-constants'
-import * as Notifications from 'expo-notifications'
+import type { IosAuthorizationStatus, NotificationPermissionsStatus } from 'expo-notifications'
 import { Platform } from 'react-native'
 
 export type NotificationPermissionResult = {
@@ -7,21 +7,22 @@ export type NotificationPermissionResult = {
   status: string
 }
 
-type NotificationPermissionSettings = Notifications.NotificationPermissionsStatus & {
+type NotificationPermissionSettings = NotificationPermissionsStatus & {
   granted?: boolean
   status?: string
 }
 
 function isNotificationPermissionGranted(
-  permission: Notifications.NotificationPermissionsStatus,
+  permission: NotificationPermissionsStatus,
+  iosAuthorizationStatus: typeof IosAuthorizationStatus,
 ): boolean {
   const settings = permission as NotificationPermissionSettings
 
   return (
     settings.granted === true ||
     settings.status === 'granted' ||
-    permission.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL ||
-    permission.ios?.status === Notifications.IosAuthorizationStatus.AUTHORIZED
+    permission.ios?.status === iosAuthorizationStatus.PROVISIONAL ||
+    permission.ios?.status === iosAuthorizationStatus.AUTHORIZED
   )
 }
 
@@ -30,15 +31,15 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
     return { granted: false, status: 'unsupported' }
   }
 
+  const Notifications = await import('expo-notifications')
   const existing = await Notifications.getPermissionsAsync()
 
-  if (isNotificationPermissionGranted(existing)) {
+  if (isNotificationPermissionGranted(existing, Notifications.IosAuthorizationStatus)) {
     return { granted: true, status: 'granted' }
   }
 
   const requested = await Notifications.requestPermissionsAsync()
-
-  const granted = isNotificationPermissionGranted(requested)
+  const granted = isNotificationPermissionGranted(requested, Notifications.IosAuthorizationStatus)
 
   return {
     granted,
@@ -51,9 +52,10 @@ export async function getExpoPushToken(): Promise<string | null> {
     return null
   }
 
+  const Notifications = await import('expo-notifications')
   const permission = await Notifications.getPermissionsAsync()
 
-  if (!isNotificationPermissionGranted(permission)) {
+  if (!isNotificationPermissionGranted(permission, Notifications.IosAuthorizationStatus)) {
     return null
   }
 
@@ -74,6 +76,9 @@ export async function getNotificationPermissionStatus(): Promise<string> {
     return 'unsupported'
   }
 
+  const Notifications = await import('expo-notifications')
   const permission = await Notifications.getPermissionsAsync()
-  return isNotificationPermissionGranted(permission) ? 'granted' : 'denied'
+  return isNotificationPermissionGranted(permission, Notifications.IosAuthorizationStatus)
+    ? 'granted'
+    : 'denied'
 }

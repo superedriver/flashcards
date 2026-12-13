@@ -108,15 +108,9 @@ Active epic: `docs/tasks/43-resend-email-provider.md`. Completed epics: `docs/ta
 
 ---
 
-## Pre-commit Checks by Task Type
+## Pre-commit Checks
 
-**Backend task:** `pnpm build:api && pnpm format:check && pnpm lint`
-
-**Backend + Prisma change:** add `pnpm db:validate && pnpm db:generate` before the build
-
-**Frontend task:** `pnpm mobile:typecheck && pnpm format:check && pnpm lint`
-
-**Release / deployment task:** all of the above + `pnpm build:web`
+Before every commit — read `.github/workflows/ci.yml` and run every step in the exact order listed there. Do not use a memorized list — always read the file.
 
 ---
 

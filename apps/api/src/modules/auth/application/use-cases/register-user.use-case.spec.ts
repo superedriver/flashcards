@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../domain/types';
 import { CreateEmailVerificationTokenUseCase } from './create-email-verification-token.use-case';
@@ -104,7 +105,7 @@ describe('RegisterUserUseCase', () => {
 
     expect(findByEmail).toHaveBeenCalledWith('test@example.com');
     expect(existsByEmail).toHaveBeenCalledWith('test@example.com');
-    expect(hash).toHaveBeenCalledWith('password123');
+    expect(hash).toHaveBeenCalledWith('Password123');
     expect(create).toHaveBeenCalledWith({
       email: 'test@example.com',
       passwordHash: 'hashed-password',
@@ -172,7 +173,7 @@ describe('RegisterUserUseCase', () => {
     const { useCase, create } = createUseCase({ existingUser: true });
 
     await expect(
-      useCase.execute({ email: 'test@example.com', password: 'password123' }),
+      useCase.execute({ email: 'test@example.com', password: 'Password123' }),
     ).rejects.toMatchObject({
       code: ErrorCodes.USER_ALREADY_EXISTS,
       message: 'User with this email already exists',
@@ -184,7 +185,7 @@ describe('RegisterUserUseCase', () => {
     const { useCase, create } = createUseCase({ bannedEmail: true });
 
     await expect(
-      useCase.execute({ email: 'test@example.com', password: 'password123' }),
+      useCase.execute({ email: 'test@example.com', password: 'Password123' }),
     ).rejects.toMatchObject({
       code: ErrorCodes.USER_ALREADY_EXISTS,
       message: 'User with this email already exists',

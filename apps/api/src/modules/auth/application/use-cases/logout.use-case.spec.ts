@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { LogoutUseCase } from './logout.use-case';
 
 const activeToken = {

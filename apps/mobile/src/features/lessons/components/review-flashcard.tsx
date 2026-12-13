@@ -1,7 +1,14 @@
 import { Ionicons } from '@expo/vector-icons'
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Animated, PanResponder, Pressable, View, useWindowDimensions } from 'react-native'
+import {
+  Animated,
+  Platform,
+  PanResponder,
+  Pressable,
+  View,
+  useWindowDimensions,
+} from 'react-native'
 
 import { ReviewAnswer } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -96,7 +103,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
         Animated.timing(translateX, {
           duration: EXIT_MS,
           toValue: 0,
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }).start()
       }
 
@@ -117,7 +124,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
         Animated.timing(translateX, {
           duration: EXIT_MS,
           toValue: destination,
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }).start(({ finished }) => {
           if (finished) {
             onAnswerRef.current(nextAnswer)
@@ -142,7 +149,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
       Animated.timing(scaleX, {
         duration: FLIP_MS / 2,
         toValue: 0.02,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }).start(({ finished }) => {
         if (!finished) {
           isFlippingRef.current = false
@@ -154,7 +161,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
         Animated.timing(scaleX, {
           duration: FLIP_MS / 2,
           toValue: 1,
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }).start(() => {
           isFlippingRef.current = false
         })
@@ -195,7 +202,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
             Animated.spring(translateX, {
               friction: 7,
               toValue: 0,
-              useNativeDriver: true,
+              useNativeDriver: Platform.OS !== 'web',
             }).start()
           },
         }),

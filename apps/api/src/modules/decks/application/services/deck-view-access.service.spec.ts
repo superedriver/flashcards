@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { AuthUser } from '../../../auth/domain/types';
 import { DeckPermissionService } from '../../domain/services/deck-permission.service';
 import { Deck } from '../../domain/types';

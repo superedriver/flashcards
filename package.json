@@ -10,6 +10,8 @@
     "build:web": "pnpm --filter @flashcards/mobile build:web",
     "mobile:build:web": "pnpm --filter @flashcards/mobile build:web",
     "mobile:start": "pnpm --filter @flashcards/mobile start",
+    "mobile:android": "pnpm --filter @flashcards/mobile android",
+    "mobile:ios": "pnpm --filter @flashcards/mobile ios",
     "mobile:web": "pnpm --filter @flashcards/mobile web",
     "mobile:typecheck": "pnpm --filter @flashcards/mobile typecheck",
     "docs:lint": "markdownlint \"docs/**/*.md\"",
@@ -33,13 +35,20 @@
     "api:db:generate": "pnpm --filter @flashcards/api db:generate",
     "api:db:migrate:deploy": "pnpm --filter @flashcards/api db:migrate:deploy"
   },
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@10.34.10",
   "pnpm": {
     "overrides": {
       "pretty-format": "29.7.0",
       "esbuild": "0.27.7",
-      "@react-native/metro-config": "0.86.3"
-    }
+      "@react-native/metro-config": "0.86.3",
+      "handlebars": ">=4.7.10"
+    },
+    "onlyBuiltDependencies": [
+      "@prisma/engines",
+      "argon2",
+      "esbuild",
+      "prisma"
+    ]
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -55,7 +64,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.11.0",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "markdownlint-cli": "^0.49.1",

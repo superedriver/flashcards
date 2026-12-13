@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
 import { SafeUser } from '../../../auth/domain/types';
 import { UserSettings } from '../../../account/domain/types';
@@ -55,7 +56,7 @@ function createUseCase(options?: {
     .fn()
     .mockResolvedValue(options?.user === undefined ? safeUser : options.user);
   const create = jest
-    .fn<Promise<Deck>, [CreateDeckInput]>()
+    .fn<(input: CreateDeckInput) => Promise<Deck>>()
     .mockImplementation((input) =>
       Promise.resolve({
         ...deck,
