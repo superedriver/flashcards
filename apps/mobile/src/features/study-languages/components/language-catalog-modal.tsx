@@ -11,6 +11,7 @@ import {
   useWindowDimensions,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { LanguageListRow } from '@/features/study-languages/components/language-list-row'
@@ -45,6 +46,7 @@ export function LanguageCatalogModal({
   visible,
 }: LanguageCatalogModalProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { height } = useWindowDimensions()
   const [search, setSearch] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -104,7 +106,7 @@ export function LanguageCatalogModal({
         <SafeAreaView
           edges={['bottom']}
           style={{
-            backgroundColor: '#ffffff',
+            backgroundColor: theme.appCard.get(),
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
             maxHeight: height * 0.9,
@@ -114,7 +116,7 @@ export function LanguageCatalogModal({
           <View
             style={{
               alignItems: 'center',
-              borderBottomColor: '#eeeeee',
+              borderBottomColor: theme.appBorder.get(),
               borderBottomWidth: 1,
               flexDirection: 'row',
               justifyContent: 'space-between',
@@ -131,7 +133,7 @@ export function LanguageCatalogModal({
               hitSlop={8}
               onPress={onClose}
             >
-              <Ionicons color="#666666" name="close" size={24} />
+              <Ionicons color={theme.appTextMuted.get()} name="close" size={24} />
             </Pressable>
           </View>
 
@@ -142,7 +144,7 @@ export function LanguageCatalogModal({
             onChangeText={setSearch}
             placeholder={t('studyLanguages.catalog.searchPlaceholder')}
             style={{
-              borderColor: '#cccccc',
+              borderColor: theme.appBorder.get(),
               borderRadius: 8,
               borderWidth: 1,
               margin: 16,
@@ -153,7 +155,7 @@ export function LanguageCatalogModal({
           />
 
           {errorMessage ? (
-            <AppText style={{ color: '#c62828', marginHorizontal: 16, marginBottom: 8 }}>
+            <AppText style={{ color: theme.appError.get(), marginHorizontal: 16, marginBottom: 8 }}>
               {errorMessage}
             </AppText>
           ) : null}
@@ -161,7 +163,7 @@ export function LanguageCatalogModal({
           {loading ? (
             <ActivityIndicator style={{ marginTop: 24 }} />
           ) : languages.length === 0 ? (
-            <AppText style={{ color: '#666666', padding: 16 }}>
+            <AppText style={{ color: theme.appTextMuted.get(), padding: 16 }}>
               {t('studyLanguages.catalog.empty')}
             </AppText>
           ) : (
@@ -180,8 +182,8 @@ export function LanguageCatalogModal({
                   return (
                     <AppText
                       style={{
-                        backgroundColor: '#f5f5f5',
-                        color: '#666666',
+                        backgroundColor: theme.appSubtle.get(),
+                        color: theme.appTextMuted.get(),
                         fontSize: 13,
                         fontWeight: '700',
                         paddingHorizontal: 16,
@@ -213,7 +215,7 @@ export function LanguageCatalogModal({
                     onPress={alreadyAdded ? undefined : () => void handleAdd(item.language.code)}
                     rightAccessory={
                       alreadyAdded ? (
-                        <AppText style={{ color: '#888888', fontSize: 12 }}>
+                        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12 }}>
                           {t('studyLanguages.catalog.alreadyAdded')}
                         </AppText>
                       ) : null

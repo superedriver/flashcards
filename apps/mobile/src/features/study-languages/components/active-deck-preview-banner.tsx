@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
 import { useActiveDeckPreviewQuery, useCancelDeckPreviewMutation } from '@/graphql/generated'
@@ -8,6 +9,7 @@ import { AppButton, AppText } from '@/ui/primitives'
 
 export function ActiveDeckPreviewBanner() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { data, loading, refetch } = useActiveDeckPreviewQuery({
     fetchPolicy: 'network-only',
@@ -28,8 +30,8 @@ export function ActiveDeckPreviewBanner() {
   return (
     <View
       style={{
-        backgroundColor: '#fff8e1',
-        borderColor: '#ffe082',
+        backgroundColor: theme.appSubtle.get(),
+        borderColor: theme.appWarning.get(),
         borderRadius: 8,
         borderWidth: 1,
         gap: 8,
@@ -38,7 +40,7 @@ export function ActiveDeckPreviewBanner() {
       }}
     >
       <AppText style={{ fontWeight: '700' }}>{t('studyLanguages.preview.resumeTitle')}</AppText>
-      <AppText style={{ color: '#666666' }}>
+      <AppText style={{ color: theme.appTextMuted.get() }}>
         {t('studyLanguages.preview.resumeMessage', {
           ready: readyCount,
           total: session.cards.length,

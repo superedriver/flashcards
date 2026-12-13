@@ -2,6 +2,7 @@ import type { PublicDeckQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DeckLanguageFlags } from '@/features/decks/components/deck-language-flags'
 
@@ -12,6 +13,7 @@ type PublicDeckHeaderProps = {
 
 export function PublicDeckHeader({ cardCount, deck }: PublicDeckHeaderProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   if (!deck) {
     return null
@@ -26,10 +28,14 @@ export function PublicDeckHeader({ cardCount, deck }: PublicDeckHeaderProps) {
         targetLanguage={deck.targetLanguage}
       />
       {deck.isOfficial ? (
-        <AppText style={{ color: '#1565c0' }}>{t('publicDecks.header.officialDeck')}</AppText>
+        <AppText style={{ color: theme.appLink.get() }}>
+          {t('publicDecks.header.officialDeck')}
+        </AppText>
       ) : null}
-      {deck.description ? <AppText style={{ color: '#666666' }}>{deck.description}</AppText> : null}
-      <AppText style={{ color: '#666666' }}>
+      {deck.description ? (
+        <AppText style={{ color: theme.appTextMuted.get() }}>{deck.description}</AppText>
+      ) : null}
+      <AppText style={{ color: theme.appTextMuted.get() }}>
         {t('publicDecks.header.cardCount', { count: cardCount })}
       </AppText>
     </View>

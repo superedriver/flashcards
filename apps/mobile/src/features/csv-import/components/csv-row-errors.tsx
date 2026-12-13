@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
@@ -9,6 +10,7 @@ type CsvRowErrorsProps = {
 
 export function CsvRowErrors({ errors }: CsvRowErrorsProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   if (errors.length === 0) {
     return null
@@ -19,7 +21,7 @@ export function CsvRowErrors({ errors }: CsvRowErrorsProps) {
       {errors.map((error, index) => (
         <AppText
           key={`${error.rowNumber}-${error.field ?? 'field'}-${index}`}
-          style={{ color: '#b00020' }}
+          style={{ color: theme.appError.get() }}
         >
           {t('csvImport.rowError', {
             row: error.rowNumber,

@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useTheme } from 'tamagui'
 
 import { confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
@@ -27,6 +28,7 @@ type StudyLanguagesListModalProps = {
 
 export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesListModalProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { height } = useWindowDimensions()
   const { studyLanguages, setActiveTargetLanguage, settingActive, refetch } =
     useStudyLanguageContext()
@@ -105,7 +107,7 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
         <SafeAreaView
           edges={['bottom']}
           style={{
-            backgroundColor: '#ffffff',
+            backgroundColor: theme.appCard.get(),
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
             maxHeight: height * 0.75,
@@ -115,7 +117,7 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
           <View
             style={{
               alignItems: 'center',
-              borderBottomColor: '#eeeeee',
+              borderBottomColor: theme.appBorder.get(),
               borderBottomWidth: 1,
               flexDirection: 'row',
               justifyContent: 'space-between',
@@ -132,18 +134,18 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
               hitSlop={8}
               onPress={onClose}
             >
-              <Ionicons color="#666666" name="close" size={24} />
+              <Ionicons color={theme.appTextMuted.get()} name="close" size={24} />
             </Pressable>
           </View>
 
           {errorMessage ? (
-            <AppText style={{ color: '#c62828', marginHorizontal: 16, marginTop: 12 }}>
+            <AppText style={{ color: theme.appError.get(), marginHorizontal: 16, marginTop: 12 }}>
               {errorMessage}
             </AppText>
           ) : null}
 
           {ordered.length === 0 ? (
-            <AppText style={{ color: '#666666', padding: 16 }}>
+            <AppText style={{ color: theme.appTextMuted.get(), padding: 16 }}>
               {t('studyLanguages.studyList.empty')}
             </AppText>
           ) : (
@@ -157,8 +159,8 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
                   <View
                     style={{
                       alignItems: 'center',
-                      backgroundColor: item.isActive ? '#e3f2fd' : '#ffffff',
-                      borderBottomColor: '#eeeeee',
+                      backgroundColor: item.isActive ? theme.appInfoBg.get() : theme.appCard.get(),
+                      borderBottomColor: theme.appBorder.get(),
                       borderBottomWidth: 1,
                       flexDirection: 'row',
                       opacity: isDisabled ? 0.5 : 1,
@@ -183,12 +185,14 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
                         <AppText style={{ fontSize: 16, fontWeight: '600' }}>
                           {item.language.nativeName}
                         </AppText>
-                        <AppText style={{ color: '#666666', fontSize: 14 }}>
+                        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
                           {item.language.englishName}
                         </AppText>
                       </View>
                       {item.isActive ? (
-                        <AppText style={{ color: '#1976d2', fontSize: 12, fontWeight: '700' }}>
+                        <AppText
+                          style={{ color: theme.appPrimary.get(), fontSize: 12, fontWeight: '700' }}
+                        >
                           {t('studyLanguages.studyList.active')}
                         </AppText>
                       ) : null}
@@ -203,7 +207,9 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
                       {removingCode === item.languageCode ? (
                         <ActivityIndicator size="small" />
                       ) : (
-                        <AppText style={{ color: '#c62828', fontSize: 13, fontWeight: '600' }}>
+                        <AppText
+                          style={{ color: theme.appError.get(), fontSize: 13, fontWeight: '600' }}
+                        >
                           {t('studyLanguages.studyList.remove')}
                         </AppText>
                       )}

@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DeckLanguageFlags } from '@/features/decks/components/deck-language-flags'
 import type { PublicDecksQuery } from '@/graphql/generated'
@@ -12,6 +13,7 @@ type PublicDeckListItemProps = {
 
 export function PublicDeckListItem({ deck }: PublicDeckListItemProps) {
   const router = useRouter()
+  const theme = useTheme()
 
   return (
     <Pressable onPress={() => router.push(`/public/${deck.id}`)}>
@@ -32,9 +34,9 @@ export function PublicDeckListItem({ deck }: PublicDeckListItemProps) {
           />
         </View>
         {deck.isOfficial ? (
-          <AppText style={{ color: '#1565c0', fontSize: 12 }}>Official</AppText>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 12 }}>Official</AppText>
         ) : null}
-        <AppText style={{ color: '#888888', fontSize: 12 }}>
+        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12 }}>
           Updated {formatDate(deck.updatedAt)}
         </AppText>
       </AppCard>

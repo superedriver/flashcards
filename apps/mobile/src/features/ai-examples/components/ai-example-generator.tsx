@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { getCurrentLocale } from '@/i18n'
@@ -29,6 +30,7 @@ export function AiExampleGenerator({
   onExampleSelected,
 }: AiExampleGeneratorProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [examples, setExamples] = useState<string[]>([])
   const [selectedExample, setSelectedExample] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -92,8 +94,8 @@ export function AiExampleGenerator({
         paddingVertical: 2,
       }}
     >
-      <Ionicons color="#1a56db" name="sparkles-outline" size={16} />
-      <AppText style={{ color: '#1a56db', fontSize: 14, fontWeight: '600' }}>
+      <Ionicons color={theme.appPrimary.get()} name="sparkles-outline" size={16} />
+      <AppText style={{ color: theme.appPrimary.get(), fontSize: 14, fontWeight: '600' }}>
         {isGenerating ? t('aiExamples.generating') : t('aiExamples.generate')}
       </AppText>
     </Pressable>

@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { PublicDeckActions } from '@/features/public-decks/components/public-deck-actions'
 import { PublicDeckHeader } from '@/features/public-decks/components/public-deck-header'
@@ -9,6 +10,7 @@ import { EmptyState, ErrorState, LoadingState, PageTitle, Screen } from '@/ui/co
 
 export function PublicDeckDetailScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { deckId } = useLocalSearchParams<{ deckId: string }>()
 
   const deckQuery = usePublicDeckQuery({
@@ -51,11 +53,13 @@ export function PublicDeckDetailScreen() {
           )}
           {cards.map((card) => (
             <AppCard key={card.id} style={{ gap: 6, marginBottom: 12, padding: 16 }}>
-              <AppText style={{ color: '#888888', fontSize: 12 }}>#{card.position + 1}</AppText>
+              <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12 }}>
+                #{card.position + 1}
+              </AppText>
               <AppText style={{ fontSize: 16, fontWeight: '600' }}>{card.front}</AppText>
-              <AppText style={{ color: '#444444' }}>{card.back}</AppText>
+              <AppText style={{ color: theme.appText.get() }}>{card.back}</AppText>
               {card.example ? (
-                <AppText style={{ color: '#666666' }}>
+                <AppText style={{ color: theme.appTextMuted.get() }}>
                   {t('publicDecks.detail.example', { text: card.example })}
                 </AppText>
               ) : null}

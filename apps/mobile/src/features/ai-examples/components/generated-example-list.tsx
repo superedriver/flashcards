@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
@@ -20,6 +21,7 @@ export function GeneratedExampleList({
   selectedExample,
 }: GeneratedExampleListProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const canUseSelected = Boolean(selectedExample)
 
   if (examples.length === 0) {
@@ -28,7 +30,7 @@ export function GeneratedExampleList({
 
   return (
     <View style={{ gap: 8 }}>
-      <AppText style={{ color: '#344054', fontSize: 13, fontWeight: '700' }}>
+      <AppText style={{ color: theme.appText.get(), fontSize: 13, fontWeight: '700' }}>
         {t('aiExamples.suggestions')}
       </AppText>
       {examples.map((exampleText) => (
@@ -46,14 +48,14 @@ export function GeneratedExampleList({
         style={{
           alignItems: 'center',
           alignSelf: 'flex-start',
-          backgroundColor: '#1a56db',
+          backgroundColor: theme.appPrimary.get(),
           borderRadius: 8,
           opacity: canUseSelected ? 1 : 0.45,
           paddingHorizontal: 14,
           paddingVertical: 8,
         }}
       >
-        <AppText style={{ color: '#ffffff', fontSize: 14, fontWeight: '700' }}>
+        <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 14, fontWeight: '700' }}>
           {t('aiExamples.useSelected')}
         </AppText>
       </Pressable>

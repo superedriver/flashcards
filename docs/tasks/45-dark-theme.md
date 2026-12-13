@@ -812,7 +812,7 @@ TASK-45.10 Frontend: migrate Groups feature to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

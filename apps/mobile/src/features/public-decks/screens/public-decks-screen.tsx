@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { PublicDeckList } from '@/features/public-decks/components/public-deck-list'
 import { PublicDeckSearch } from '@/features/public-decks/components/public-deck-search'
@@ -10,6 +11,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function PublicDecksScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [searchQuery, setSearchQuery] = useState('')
   const handleSearchChange = useCallback((query: string) => {
     setSearchQuery(query)
@@ -24,7 +26,7 @@ export function PublicDecksScreen() {
   const listHeader = (
     <>
       <PageTitle title={t('publicDecks.title')} />
-      <AppText style={{ color: '#666666', marginBottom: 12 }}>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 12 }}>
         {t('publicDecks.description')}
       </AppText>
       <View style={{ gap: 12, marginBottom: 16 }}>

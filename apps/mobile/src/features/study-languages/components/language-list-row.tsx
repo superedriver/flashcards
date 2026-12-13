@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
@@ -25,12 +26,14 @@ export function LanguageListRow({
   selected = false,
   disabled = false,
 }: LanguageListRowProps) {
+  const theme = useTheme()
+
   const content = (
     <View
       style={{
         alignItems: 'center',
-        backgroundColor: selected ? '#e3f2fd' : '#ffffff',
-        borderBottomColor: '#eeeeee',
+        backgroundColor: selected ? theme.appInfoBg.get() : theme.appCard.get(),
+        borderBottomColor: theme.appBorder.get(),
         borderBottomWidth: 1,
         flexDirection: 'row',
         gap: 12,
@@ -42,7 +45,9 @@ export function LanguageListRow({
       <AppText style={{ fontSize: 28 }}>{language.flag}</AppText>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText style={{ fontSize: 16, fontWeight: '600' }}>{language.nativeName}</AppText>
-        <AppText style={{ color: '#666666', fontSize: 14 }}>{language.englishName}</AppText>
+        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
+          {language.englishName}
+        </AppText>
       </View>
       {rightAccessory}
     </View>
