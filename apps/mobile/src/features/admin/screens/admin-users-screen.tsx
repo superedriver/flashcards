@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
@@ -17,6 +18,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function AdminUsersScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [query, setQuery] = useState('')
   const [feedback, setFeedback] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -98,7 +100,9 @@ export function AdminUsersScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('profile.userManagement')} />
-      <AppText style={{ color: '#666666', marginBottom: 12 }}>{t('admin.users.subtitle')}</AppText>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 12 }}>
+        {t('admin.users.subtitle')}
+      </AppText>
       <View style={{ gap: 12, marginBottom: 16 }}>
         <AdminUserSearch value={query} onQueryChange={handleQueryChange} />
       </View>
@@ -112,7 +116,7 @@ export function AdminUsersScreen() {
       ) : null}
       {errorMessage ? <ErrorState message={errorMessage} /> : null}
       {feedback ? (
-        <AppText style={{ color: '#2e7d32', fontWeight: '600' }}>{feedback}</AppText>
+        <AppText style={{ color: theme.appSuccess.get(), fontWeight: '600' }}>{feedback}</AppText>
       ) : null}
 
       {!loading && !error && data?.adminSearchUsers ? (

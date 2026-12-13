@@ -866,7 +866,7 @@ TASK-45.11 Frontend: migrate Public Decks, CSV Import, AI Examples, Study Langua
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
