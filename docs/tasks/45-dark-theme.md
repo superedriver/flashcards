@@ -73,6 +73,9 @@ All custom semantic tokens added in TASK-45.01. Used by all subsequent migration
 | appInfoBg        | #eff6ff | #172554 | Info badge / alert background      |
 | appInfoText      | #1d4ed8 | #93c5fd | Info text color                    |
 | appLink          | #2563eb | #60a5fa | Link / interactive text            |
+| appSuccessText   | #ffffff | #0f172a | Text on success-colored fill       |
+| appErrorText     | #ffffff | #0f172a | Text on error-colored fill         |
+| appWarningText   | #ffffff | #0f172a | Text on warning-colored fill       |
 
 ## Theme Switching Rules
 
@@ -1334,6 +1337,38 @@ apps/mobile/src/features/settings/components/user-settings-form.tsx
 
 ```txt
 TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retry on Settings mount
+```
+
+---
+
+# TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
+
+## Status
+
+DONE
+
+## Context
+
+In dark theme, success/error/warning colors (appSuccess, appError, appWarning) are light (#4ade80, #f87171, #fbbf24). White text on these fills fails WCAG AA contrast. New tokens provide the correct text color for each semantic fill in both themes.
+
+## Files to Modify
+
+```txt
+apps/mobile/tamagui.config.ts
+docs/tasks/45-dark-theme.md (Color Token Reference)
+```
+
+## Requirements
+
+```txt
+- light: appSuccessText=#ffffff, appErrorText=#ffffff, appWarningText=#ffffff
+- dark:  appSuccessText=#0f172a, appErrorText=#0f172a, appWarningText=#0f172a
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
 ```
 
 ---

@@ -25,6 +25,9 @@ const tamaguiConfig = createTamagui({
       appInfoBg: '#eff6ff',
       appInfoText: '#1d4ed8',
       appLink: '#2563eb',
+      appSuccessText: '#ffffff',
+      appErrorText: '#ffffff',
+      appWarningText: '#ffffff',
     },
     dark: {
       ...defaultConfig.themes.dark,
@@ -46,6 +49,9 @@ const tamaguiConfig = createTamagui({
       appInfoBg: '#172554',
       appInfoText: '#93c5fd',
       appLink: '#60a5fa',
+      appSuccessText: '#0f172a',
+      appErrorText: '#0f172a',
+      appWarningText: '#0f172a',
     },
   },
 })
