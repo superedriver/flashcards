@@ -1341,6 +1341,30 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
+# TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+
+## Status
+
+DONE
+
+## Context
+
+Disabled button in study-language-onboarding-screen used appBorder as background fill. appBorder is for borders and dividers, not fills. appSubtle is the correct token for subtle surface backgrounds.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.27 Frontend: replace appBorder with appSubtle for disabled button background
+```
+
+---
+
 # TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
 
 ## Status

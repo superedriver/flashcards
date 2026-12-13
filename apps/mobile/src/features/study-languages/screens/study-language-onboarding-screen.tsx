@@ -221,7 +221,7 @@ export function StudyLanguageOnboardingScreen() {
             disabled={!bothSelected || loading}
             onPress={() => void handleSubmit()}
             style={{
-              backgroundColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
+              backgroundColor: bothSelected ? theme.appLink.get() : theme.appSubtle.get(),
               borderColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
               borderRadius: 10,
               height: 48,
