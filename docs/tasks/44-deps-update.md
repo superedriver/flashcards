@@ -943,3 +943,38 @@ apps/api/src/modules/email/email.module.ts
 ```txt
 TASK-44.11 Backend: fix ResendEmailProvider eager initialization
 ```
+
+---
+
+# TASK-44.12 Mobile: fix require cycle in auth-session
+
+## Status
+
+DONE
+
+## Goal
+
+Remove the require cycle warning on web:
+`auth-session.ts` → `sync-locale-from-backend.ts` → `apollo-client.ts` → `apollo-auth-links.ts` → `auth-session.ts`
+
+## Root Cause
+
+`auth-session.ts` had a static import of `syncLocaleFromBackend` from `sync-locale-from-backend.ts`.
+That module imports `apolloClient`, which imports `apollo-auth-links.ts`, which imports `auth-session.ts` — closing the cycle.
+
+## Fix
+
+Replaced the static import with a dynamic import inside `applyAuthPayload`, matching the existing
+pattern in `handle-session-expired.ts`.
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/auth/services/auth-session.ts
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.12 Mobile: fix require cycle in auth-session
+```
