@@ -489,7 +489,7 @@ TASK-45.04 Frontend: add ThemePreferenceField to Settings form
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
