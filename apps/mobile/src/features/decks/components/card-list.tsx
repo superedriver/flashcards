@@ -63,7 +63,7 @@ export function CardList({
           onPress={onAddCard}
           style={{ paddingVertical: 4 }}
         >
-          <AppText style={{ color: theme.appPrimary.get(), fontSize: 15, fontWeight: '700' }}>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 15, fontWeight: '700' }}>
             {t('decks.deckDetail.addCardAction')}
           </AppText>
         </Pressable>

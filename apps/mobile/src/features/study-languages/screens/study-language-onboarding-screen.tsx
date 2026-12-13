@@ -203,7 +203,7 @@ export function StudyLanguageOnboardingScreen() {
               }}
             >
               <AppText style={{ fontSize: 22 }}>{nativeLanguage.flag}</AppText>
-              <AppText style={{ color: theme.appPrimary.get(), fontSize: 16, fontWeight: '600' }}>
+              <AppText style={{ color: theme.appLink.get(), fontSize: 16, fontWeight: '600' }}>
                 →
               </AppText>
               <AppText style={{ fontSize: 22 }}>{targetLanguage.flag}</AppText>
@@ -221,8 +221,8 @@ export function StudyLanguageOnboardingScreen() {
             disabled={!bothSelected || loading}
             onPress={() => void handleSubmit()}
             style={{
-              backgroundColor: bothSelected ? theme.appPrimary.get() : theme.appBorder.get(),
-              borderColor: bothSelected ? theme.appPrimary.get() : theme.appBorder.get(),
+              backgroundColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
+              borderColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
               borderRadius: 10,
               height: 48,
             }}

@@ -289,7 +289,7 @@ export const ReviewFlashcard = forwardRef<ReviewFlashcardHandle, ReviewFlashcard
             />
             <View style={{ alignItems: 'center', gap: 12 }}>
               {!isRevealed && showAudioOnlyPrompt ? (
-                <Ionicons color={theme.appPrimary.get()} name="volume-high" size={72} />
+                <Ionicons color={theme.appLink.get()} name="volume-high" size={72} />
               ) : (
                 <AppText
                   style={{ fontSize: 32, fontWeight: '700', lineHeight: 40, textAlign: 'center' }}

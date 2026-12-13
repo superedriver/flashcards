@@ -101,7 +101,7 @@ function OwnFooter({ deckId }: { deckId: string }) {
             paddingVertical: 5,
           }}
         >
-          <AppText style={{ color: theme.appPrimary.get(), fontSize: 11, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 11, fontWeight: '600' }}>
             {t('decks.learningCounters.due', { count: dueCount })}
           </AppText>
         </View>
@@ -118,7 +118,7 @@ function ViewFooter() {
 
   return (
     <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'flex-end' }}>
-      <AppText style={{ color: theme.appPrimary.get(), fontSize: 13, fontWeight: '600' }}>
+      <AppText style={{ color: theme.appLink.get(), fontSize: 13, fontWeight: '600' }}>
         {t('decks.sections.view')}
       </AppText>
     </View>

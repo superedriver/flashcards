@@ -94,8 +94,8 @@ export function AiExampleGenerator({
         paddingVertical: 2,
       }}
     >
-      <Ionicons color={theme.appPrimary.get()} name="sparkles-outline" size={16} />
-      <AppText style={{ color: theme.appPrimary.get(), fontSize: 14, fontWeight: '600' }}>
+      <Ionicons color={theme.appLink.get()} name="sparkles-outline" size={16} />
+      <AppText style={{ color: theme.appLink.get(), fontSize: 14, fontWeight: '600' }}>
         {isGenerating ? t('aiExamples.generating') : t('aiExamples.generate')}
       </AppText>
     </Pressable>

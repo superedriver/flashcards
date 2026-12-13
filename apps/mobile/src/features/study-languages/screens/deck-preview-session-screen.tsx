@@ -285,7 +285,7 @@ export function DeckPreviewSessionScreen() {
                         setEditExample(item.example ?? '')
                       }}
                     >
-                      <AppText style={{ color: theme.appPrimary.get(), fontWeight: '600' }}>
+                      <AppText style={{ color: theme.appLink.get(), fontWeight: '600' }}>
                         {t('studyLanguages.preview.editCard')}
                       </AppText>
                     </Pressable>

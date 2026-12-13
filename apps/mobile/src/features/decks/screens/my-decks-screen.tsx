@@ -39,7 +39,7 @@ export function MyDecksScreen() {
             style={{
               alignItems: 'center',
               backgroundColor: theme.appBackground.get(),
-              borderColor: theme.appPrimary.get(),
+              borderColor: theme.appLink.get(),
               borderRadius: 8,
               borderWidth: 1,
               flexDirection: 'row',
@@ -50,8 +50,8 @@ export function MyDecksScreen() {
             }}
             onPress={goCreateDeck}
           >
-            <Ionicons color={theme.appPrimary.get()} name="add" size={18} />
-            <AppText style={{ color: theme.appPrimary.get(), fontSize: 14, fontWeight: '600' }}>
+            <Ionicons color={theme.appLink.get()} name="add" size={18} />
+            <AppText style={{ color: theme.appLink.get(), fontSize: 14, fontWeight: '600' }}>
               {t('decks.myDecks.createDeck')}
             </AppText>
           </Pressable>

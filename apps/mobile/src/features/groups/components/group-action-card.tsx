@@ -44,7 +44,7 @@ export function GroupActionCard({ icon, label, onPress, subtitle }: GroupActionC
           width: 40,
         }}
       >
-        <Ionicons color={theme.appPrimary.get()} name={icon} size={20} />
+        <Ionicons color={theme.appLink.get()} name={icon} size={20} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <AppText numberOfLines={1} style={{ fontSize: 15, fontWeight: '700' }}>

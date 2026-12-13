@@ -32,7 +32,7 @@ export function GeneratedExampleListItem({
       }}
     >
       <Ionicons
-        color={isSelected ? theme.appPrimary.get() : theme.appTextMuted.get()}
+        color={isSelected ? theme.appLink.get() : theme.appTextMuted.get()}
         name={isSelected ? 'radio-button-on' : 'radio-button-off'}
         size={18}
         style={{ marginTop: 2 }}

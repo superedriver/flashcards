@@ -58,7 +58,7 @@ export function GroupInvitationListItem({
             width: 40,
           }}
         >
-          <Ionicons color={theme.appPrimary.get()} name="people-outline" size={20} />
+          <Ionicons color={theme.appLink.get()} name="people-outline" size={20} />
         </View>
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
           <AppText numberOfLines={1} style={{ fontSize: 16, fontWeight: '700' }}>
@@ -105,7 +105,7 @@ export function GroupInvitationListItem({
             disabled={isSubmitting}
             onPress={() => onAccept(invitation.id)}
             style={{
-              backgroundColor: theme.appPrimary.get(),
+              backgroundColor: theme.appLink.get(),
               borderRadius: 8,
               opacity: isSubmitting ? 0.5 : 1,
               paddingHorizontal: 16,

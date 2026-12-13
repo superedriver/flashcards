@@ -191,7 +191,7 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
                       </View>
                       {item.isActive ? (
                         <AppText
-                          style={{ color: theme.appPrimary.get(), fontSize: 12, fontWeight: '700' }}
+                          style={{ color: theme.appLink.get(), fontSize: 12, fontWeight: '700' }}
                         >
                           {t('studyLanguages.studyList.active')}
                         </AppText>

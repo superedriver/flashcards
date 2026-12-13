@@ -1341,6 +1341,44 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
+# TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
+
+## Status
+
+DONE
+
+## Context
+
+appPrimary (#2563eb) has contrast ratio 3.45:1 on dark background — fails WCAG AA.
+appLink (#60a5fa in dark) has 7.02:1 — passes. All interactive text and icon colors must use appLink.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/home/components/home-learning-counters.tsx
+apps/mobile/src/features/settings/components/interface-locale-field.tsx
+apps/mobile/src/features/settings/components/reminder-time-field.tsx
+apps/mobile/src/features/groups/components/group-action-card.tsx
+apps/mobile/src/features/groups/components/group-invitation-list-item.tsx
+apps/mobile/src/features/decks/screens/my-decks-screen.tsx
+apps/mobile/src/features/decks/components/card-list.tsx
+apps/mobile/src/features/ai-examples/components/ai-example-generator.tsx
+apps/mobile/src/features/decks/components/deck-list-item.tsx
+apps/mobile/src/features/ai-examples/components/generated-example-list-item.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+apps/mobile/src/features/study-languages/screens/deck-preview-session-screen.tsx
+apps/mobile/src/features/study-languages/components/study-languages-list-modal.tsx
+apps/mobile/src/features/lessons/components/review-flashcard.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.26 Frontend: replace appPrimary with appLink for all text and icon colors
+```
+
+---
+
 # TASK-45.25 Frontend: add appSuccessText, appErrorText, appWarningText tokens
 
 ## Status

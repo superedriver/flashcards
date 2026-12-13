@@ -42,7 +42,7 @@ export function ReminderTimeField({ control, errors, onCommit }: ReminderTimeFie
                 }}
                 onChangeText={onChange}
                 style={{
-                  color: theme.appPrimary.get(),
+                  color: theme.appLink.get(),
                   fontSize: 16,
                   fontWeight: '600',
                   minWidth: 64,

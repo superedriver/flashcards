@@ -28,7 +28,7 @@ export function HomeLearningCounters({
       <View style={{ alignItems: 'center', gap: 4 }}>
         <AppText
           accessibilityLabel={t('home.counters.due', { count: dueCount })}
-          style={{ color: theme.appPrimary.get(), fontSize: 48, fontWeight: '700', lineHeight: 56 }}
+          style={{ color: theme.appLink.get(), fontSize: 48, fontWeight: '700', lineHeight: 56 }}
         >
           {dueCount}
         </AppText>

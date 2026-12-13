@@ -49,7 +49,7 @@ export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleField
                   }}
                   style={{
                     backgroundColor: isSelected ? theme.appInfoBg.get() : theme.appCard.get(),
-                    borderColor: isSelected ? theme.appPrimary.get() : theme.appBorder.get(),
+                    borderColor: isSelected ? theme.appLink.get() : theme.appBorder.get(),
                     borderRadius: 8,
                     borderWidth: 1,
                     flex: 1,
@@ -59,7 +59,7 @@ export function InterfaceLocaleField({ control, onCommit }: InterfaceLocaleField
                 >
                   <AppText
                     style={{
-                      color: isSelected ? theme.appPrimary.get() : theme.appText.get(),
+                      color: isSelected ? theme.appLink.get() : theme.appText.get(),
                       fontWeight: isSelected ? '700' : '500',
                       textAlign: 'center',
                     }}
