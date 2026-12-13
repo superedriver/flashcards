@@ -8,7 +8,7 @@ import { AppText } from '@/ui/primitives'
 
 type ThemePreferenceFieldProps = {
   value: ThemePreference
-  onCommit: (value: ThemePreference) => void
+  onCommit: (value: ThemePreference) => void | Promise<void>
 }
 
 export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldProps) {

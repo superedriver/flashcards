@@ -1278,3 +1278,60 @@ apps/mobile/src/features/settings/components/user-settings-form.tsx
 ```txt
 TASK-45.18 Frontend: persist pending theme preference and skip backend override when pending exists
 ```
+
+---
+
+# TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retry on Settings mount
+
+## Status
+
+DONE
+
+## Context
+
+Three bugs remain after TASK-45.18:
+
+1. `clearPendingThemePreference` is called unconditionally after a successful mutation. If the user changed the theme again during the in-flight request, the new pending value is deleted.
+2. `setPendingThemePreference` is called with `void` — the write is not awaited. The mutation can start before AsyncStorage confirms the write.
+3. Retry on Settings screen mount was declared in TASK-45.18 requirements but not implemented.
+
+## Goal
+
+Fix all three issues in `user-settings-form.tsx`.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/components/user-settings-form.tsx
+```
+
+## Requirements
+
+```txt
+1. clearPendingThemePreference guard:
+   - Before clearing, read the current pending value.
+   - Only call clearPendingThemePreference(userId) if the current pending equals input.themePreference.
+
+2. Await setPendingThemePreference:
+   - Make the ThemePreferenceField onCommit callback async.
+   - Await setPendingThemePreference before calling commit.
+
+3. Retry pending on Settings mount:
+   - Add a useEffect that runs once on mount.
+   - Read getPendingThemePreference(userId).
+   - If a pending value exists, add it to pendingInputRef and call flush().
+```
+
+## Acceptance Criteria
+
+```txt
+- User changes theme to Dark, immediately changes to Light — after both mutations complete, pending is not cleared if still set to Light.
+- Closing and reopening Settings — pending theme is retried immediately on mount.
+- Mobile typecheck passes.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retry on Settings mount
+```

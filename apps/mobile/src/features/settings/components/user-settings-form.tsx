@@ -31,6 +31,7 @@ import { ErrorState, LoadingState } from '@/ui/components'
 import { useThemePreference } from '@/ui/tamagui-provider'
 import {
   clearPendingThemePreference,
+  getPendingThemePreference,
   setPendingThemePreference,
 } from '@/features/settings/storage/theme-preference-storage'
 import { useAuthStore } from '@/features/auth/state/auth-store'
@@ -87,6 +88,21 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
     })
   }, [data?.myAccount.settings, reset])
 
+  useEffect(() => {
+    const userId = useAuthStore.getState().user?.id
+
+    if (!userId) {
+      return
+    }
+
+    void getPendingThemePreference(userId).then((pending) => {
+      if (pending) {
+        pendingInputRef.current = { ...pendingInputRef.current, themePreference: pending }
+        void flush()
+      }
+    })
+  }, [])
+
   const flush = async () => {
     if (isSubmittingRef.current) {
       return
@@ -114,7 +130,10 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
 
       const userId = useAuthStore.getState().user?.id
       if (userId && input.themePreference) {
-        await clearPendingThemePreference(userId)
+        const currentPending = await getPendingThemePreference(userId)
+        if (currentPending === input.themePreference) {
+          await clearPendingThemePreference(userId)
+        }
       }
 
       if (input.interfaceLocale) {
@@ -158,11 +177,11 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
             render={({ field: { onChange } }) => (
               <ThemePreferenceField
                 value={themePreference}
-                onCommit={(preference) => {
+                onCommit={async (preference) => {
                   onChange(preference)
                   const userId = useAuthStore.getState().user?.id
                   if (userId) {
-                    void setPendingThemePreference(userId, preference)
+                    await setPendingThemePreference(userId, preference)
                   }
                   void commit({ themePreference: preference })
                 }}
