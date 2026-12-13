@@ -2,13 +2,13 @@ import { Ionicons } from '@expo/vector-icons'
 import { StatusBar } from 'expo-status-bar'
 import { Redirect, Tabs, router } from 'expo-router'
 import { useTranslation } from 'react-i18next'
-import { useColorScheme } from 'react-native'
 import { useTheme } from 'tamagui'
 
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { useAuthGate } from '@/features/auth/hooks/use-auth-gate'
 import { StudyLanguageSelector } from '@/features/study-languages/components/study-language-selector'
 import { useStudyLanguageOnboardingGate } from '@/features/study-languages/hooks/use-study-language-onboarding-gate'
+import { useThemePreference } from '@/ui/tamagui-provider'
 import { LoadingState, Screen } from '@/ui/components'
 
 type TabIconName = keyof typeof Ionicons.glyphMap
@@ -36,7 +36,7 @@ function TabBarIcon({
 export default function TabsLayout() {
   const { t } = useTranslation()
   const theme = useTheme()
-  const colorScheme = useColorScheme()
+  const { resolvedTheme } = useThemePreference()
   const { user } = useAuth()
   const gate = useAuthGate('protected')
   const onboardingGate = useStudyLanguageOnboardingGate('protected')
@@ -60,7 +60,7 @@ export default function TabsLayout() {
 
   return (
     <>
-      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} />
       <Tabs
         screenOptions={{
           headerShown: true,

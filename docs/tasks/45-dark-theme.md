@@ -1033,3 +1033,126 @@ pnpm build:web
 ```txt
 TASK-45.14 Frontend: migrate remaining hardcoded colors to tokens
 ```
+
+---
+
+# TASK-45.15 Frontend: fix theme sync after login, logout reset, and StatusBar
+
+## Status
+
+DONE
+
+## Context
+
+Three runtime bugs existed in the current theme implementation:
+
+1. **No backend sync after login** — `applyAuthPayload` synced locale but not theme. The user's saved `themePreference` from backend settings was never applied on login.
+2. **Incorrect logout reset** — `clearAuthSession` cleared AsyncStorage but the in-memory `themePreference` state in `useResolvedTheme` was not reset. The previous user's theme stayed active until the app restarted.
+3. **StatusBar uses system scheme** — `app/(tabs)/_layout.tsx` read `useColorScheme()` for StatusBar style instead of the app's resolved theme. StatusBar icons showed wrong color when user picked Light while system was Dark.
+
+Note: SplashScreen fix is out of scope — `expo-splash-screen` is not installed.
+
+## Files Created
+
+```txt
+apps/mobile/src/features/settings/registry/theme-setter-registry.ts
+apps/mobile/src/features/settings/sync-theme-from-backend.ts
+```
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/settings/hooks/use-resolved-theme.ts
+apps/mobile/src/ui/tamagui-provider.tsx
+apps/mobile/src/features/auth/services/auth-session.ts
+apps/mobile/app/(tabs)/_layout.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.15 Frontend: fix theme sync after login, logout reset, and StatusBar
+```
+
+---
+
+# TASK-45.16 Frontend: fix offline theme retry, single source of truth, and AsyncStorage error handling
+
+## Status
+
+TODO
+
+## Context
+
+Three reliability issues exist:
+
+1. **No offline retry** — if `updateSettings` mutation fails (network error), the pending theme change is lost. AsyncStorage has the new value but backend does not.
+2. **Two sources of truth** — `ThemePreferenceField` reads value from react-hook-form (populated from backend query). `useThemePreference` context holds a separate local state. They can diverge when the mutation fails or when the form resets.
+3. **No AsyncStorage error handling** — `getPersistedThemePreference` and `persistThemePreference` have no try/catch. A storage error causes unhandled rejection; `isLoading` may never resolve to false.
+
+## Goal
+
+Fix all three issues.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/hooks/use-resolved-theme.ts
+apps/mobile/src/features/settings/storage/theme-preference-storage.ts
+apps/mobile/src/features/settings/components/user-settings-form.tsx
+apps/mobile/src/features/settings/components/theme-preference-field.tsx
+```
+
+## Requirements
+
+```txt
+1. theme-preference-storage.ts — wrap all AsyncStorage calls in try/catch:
+   - getPersistedThemePreference: on error, log to console.warn and return null.
+   - persistThemePreference: on error, log to console.warn (do not rethrow).
+   - clearPersistedThemePreference: on error, log to console.warn (do not rethrow).
+
+2. use-resolved-theme.ts — always resolve isLoading:
+   - The .finally() already runs on error, but confirm getPersistedThemePreference never throws after requirement 1.
+   - No other changes needed here if requirement 1 is done.
+
+3. user-settings-form.tsx — single source of truth for theme display:
+   - ThemePreferenceField must read the displayed value from useThemePreference() context, not from react-hook-form state.
+   - react-hook-form still tracks the value for the mutation input.
+   - On mutation failure for themePreference: revert context state to the last successful backend value.
+
+4. user-settings-form.tsx — retry on reconnect (simple approach):
+   - Track failed mutation inputs in a ref.
+   - On next successful mutation of any field, include the failed themePreference in the input if it is still pending.
+   - Do not add a network listener — piggyback on the next user interaction.
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only.
+- Do not add new dependencies.
+- Keep the optimistic update pattern — local state changes before mutation resolves.
+```
+
+## Acceptance Criteria
+
+```txt
+- AsyncStorage read/write errors do not crash the app or leave isLoading stuck.
+- ThemePreferenceField always shows the same value as the active theme.
+- A failed mutation does not lose the pending change — it retries on next settings interaction.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.16 Frontend: fix offline theme retry, single source of truth, and AsyncStorage error handling
+```
