@@ -87,5 +87,5 @@ export async function applyAuthPayload(payload: {
   const { syncLocaleFromBackend } = await import('@/i18n/sync-locale-from-backend')
   await syncLocaleFromBackend()
   const { syncThemeFromBackend } = await import('@/features/settings/sync-theme-from-backend')
-  await syncThemeFromBackend()
+  await syncThemeFromBackend(payload.user.id)
 }

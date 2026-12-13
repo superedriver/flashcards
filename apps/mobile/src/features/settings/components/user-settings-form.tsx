@@ -29,6 +29,11 @@ import { persistLocale } from '@/i18n/locale-storage'
 import { AppText } from '@/ui/primitives'
 import { ErrorState, LoadingState } from '@/ui/components'
 import { useThemePreference } from '@/ui/tamagui-provider'
+import {
+  clearPendingThemePreference,
+  setPendingThemePreference,
+} from '@/features/settings/storage/theme-preference-storage'
+import { useAuthStore } from '@/features/auth/state/auth-store'
 
 type UserSettingsFormProps = {
   notificationsSlot?: ReactNode
@@ -107,6 +112,11 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
         return
       }
 
+      const userId = useAuthStore.getState().user?.id
+      if (userId && input.themePreference) {
+        await clearPendingThemePreference(userId)
+      }
+
       if (input.interfaceLocale) {
         await setAppLocale(input.interfaceLocale === 'uk' ? 'uk' : 'en')
         await persistLocale(input.interfaceLocale === 'uk' ? 'uk' : 'en')
@@ -150,6 +160,10 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
                 value={themePreference}
                 onCommit={(preference) => {
                   onChange(preference)
+                  const userId = useAuthStore.getState().user?.id
+                  if (userId) {
+                    void setPendingThemePreference(userId, preference)
+                  }
                   void commit({ themePreference: preference })
                 }}
               />

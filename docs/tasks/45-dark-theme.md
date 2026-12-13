@@ -1211,3 +1211,70 @@ apps/mobile/src/features/auth/services/bootstrap-auth.ts
 ```txt
 TASK-45.17 Frontend: simplify theme mutation error handling and sync theme on session bootstrap
 ```
+
+---
+
+# TASK-45.18 Frontend: persist pending theme preference and skip backend override when pending exists
+
+## Status
+
+DONE
+
+## Context
+
+Two bugs exist after TASK-45.17:
+
+1. `syncThemeFromBackend` unconditionally applies the backend value. If the user changed the theme offline, the next bootstrap overwrites it with the stale backend value.
+2. A failed theme mutation is lost when the Settings screen unmounts. `pendingInputRef` lives only in component memory — there is no durable record of the unsent change.
+
+## Goal
+
+Store the pending theme preference in AsyncStorage keyed by userId. Skip the backend override in `syncThemeFromBackend` when a pending value exists. Retry the pending mutation on next bootstrap or Settings open. Clear pending only after the server confirms the change.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/storage/theme-preference-storage.ts
+apps/mobile/src/features/settings/sync-theme-from-backend.ts
+apps/mobile/src/features/settings/components/user-settings-form.tsx
+```
+
+## Requirements
+
+```txt
+1. theme-preference-storage.ts — add three functions:
+   - getPendingThemePreference(userId: string): Promise<ThemePreference | null>
+   - setPendingThemePreference(userId: string, preference: ThemePreference): Promise<void>
+   - clearPendingThemePreference(userId: string): Promise<void>
+   - Key pattern: 'flashcards.pendingTheme.<userId>'
+   - Wrap all three in try/catch with console.warn on error.
+
+2. sync-theme-from-backend.ts — check pending before applying backend value:
+   - Accept userId as a parameter.
+   - Call getPendingThemePreference(userId).
+   - If pending exists: call updateSettings mutation with the pending value, then clearPendingThemePreference(userId) on success.
+   - If pending does not exist: apply backend value as before.
+   - Update all callers (applyAuthPayload in auth-session.ts, bootstrapAuth in bootstrap-auth.ts) to pass userId.
+   - userId is available from useAuthStore.getState().user?.id.
+
+3. user-settings-form.tsx — persist and clear pending:
+   - On theme commit: call setPendingThemePreference(userId, preference) before flush.
+   - On successful mutation that includes themePreference: call clearPendingThemePreference(userId).
+   - userId from useAuthStore.getState().user?.id — guard against null (guest has no pending theme).
+```
+
+## Acceptance Criteria
+
+```txt
+- User changes theme to Dark offline — after restart theme stays Dark, not overwritten by backend.
+- Failed theme mutation persists across Settings close/reopen — retried on next bootstrap.
+- Successful mutation clears the pending entry from AsyncStorage.
+- Switching accounts clears the previous user's pending (each userId has its own key).
+- Mobile typecheck passes.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.18 Frontend: persist pending theme preference and skip backend override when pending exists
+```

@@ -1,9 +1,18 @@
 import { gql } from '@apollo/client'
 
 import { apolloClient } from '@/graphql/apollo-client'
-import { ThemePreference } from '@/graphql/generated'
+import {
+  ThemePreference,
+  UpdateMySettingsDocument,
+  type UpdateMySettingsMutation,
+  type UpdateMySettingsMutationVariables,
+} from '@/graphql/generated'
 
 import { applyThemePreference } from './registry/theme-setter-registry'
+import {
+  clearPendingThemePreference,
+  getPendingThemePreference,
+} from './storage/theme-preference-storage'
 
 const ACCOUNT_THEME_QUERY = gql`
   query AccountTheme {
@@ -23,8 +32,27 @@ type AccountThemeQueryResult = {
   } | null
 }
 
-export async function syncThemeFromBackend(): Promise<void> {
+export async function syncThemeFromBackend(userId: string): Promise<void> {
   try {
+    const pending = await getPendingThemePreference(userId)
+
+    if (pending) {
+      const result = await apolloClient.mutate<
+        UpdateMySettingsMutation,
+        UpdateMySettingsMutationVariables
+      >({
+        mutation: UpdateMySettingsDocument,
+        variables: { input: { themePreference: pending } },
+      })
+
+      if (result.data?.updateSettings) {
+        await clearPendingThemePreference(userId)
+        await applyThemePreference(pending)
+      }
+
+      return
+    }
+
     const result = await apolloClient.query<AccountThemeQueryResult>({
       query: ACCOUNT_THEME_QUERY,
       fetchPolicy: 'network-only',
