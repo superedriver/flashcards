@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Platform, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { confirmAction } from '@/features/decks/utils/confirm-destructive'
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
@@ -21,6 +22,7 @@ type PublicDeckActionsProps = {
 
 export function PublicDeckActions({ deckId }: PublicDeckActionsProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { nativeLanguage } = useStudyLanguageContext()
   const deckQuery = usePublicDeckQuery({ variables: { deckId } })
@@ -172,13 +174,13 @@ export function PublicDeckActions({ deckId }: PublicDeckActionsProps) {
 
   return (
     <View style={{ gap: 8, marginBottom: 16 }}>
-      <AppText style={{ color: '#666666', fontSize: 14 }}>
+      <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
         {t('publicDecks.actions.description')}
       </AppText>
       <AppButton disabled={busy || !deck} onPress={handleCopyWithChoice}>
         {busy ? t('publicDecks.actions.copying') : t('publicDecks.actions.copy')}
       </AppButton>
-      {feedback ? <AppText style={{ color: '#2e7d32' }}>{feedback}</AppText> : null}
+      {feedback ? <AppText style={{ color: theme.appSuccess.get() }}>{feedback}</AppText> : null}
       {errorMessage ? <ErrorState message={errorMessage} /> : null}
     </View>
   )

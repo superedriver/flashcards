@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { CsvImportSummary } from '@/features/csv-import/components/csv-import-summary'
 import { CsvInputForm } from '@/features/csv-import/components/csv-input-form'
@@ -22,6 +23,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function CsvImportScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { deckId } = useLocalSearchParams<{ deckId: string }>()
   const [csvText, setCsvText] = useState('')
@@ -158,7 +160,9 @@ export function CsvImportScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('csvImport.title')} />
-      <AppText style={{ color: '#666666', marginBottom: 12 }}>{t('csvImport.description')}</AppText>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 12 }}>
+        {t('csvImport.description')}
+      </AppText>
 
       {!successMessage ? (
         <CsvInputForm
@@ -181,7 +185,7 @@ export function CsvImportScreen() {
 
       {successMessage ? (
         <View style={{ gap: 12, marginTop: 16 }}>
-          <AppText style={{ color: '#2e7d32', fontSize: 16, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appSuccess.get(), fontSize: 16, fontWeight: '600' }}>
             {successMessage}
           </AppText>
           <AppButton onPress={() => router.replace(`/decks/${deckId}`)}>

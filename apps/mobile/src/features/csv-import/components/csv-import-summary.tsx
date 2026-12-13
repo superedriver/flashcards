@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { PreviewCsvImportMutation } from '@/graphql/generated'
 import { CsvImportStatus } from '@/graphql/generated'
@@ -21,6 +22,7 @@ export function CsvImportSummary({
   onConfirm,
 }: CsvImportSummaryProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const canConfirm =
     importResult.status === CsvImportStatus.Pending &&
     importResult.validRows > 0 &&
@@ -31,14 +33,18 @@ export function CsvImportSummary({
       <AppText style={{ fontSize: 16, fontWeight: '600' }}>{t('csvImport.summary.title')}</AppText>
       <AppCard style={{ gap: 8, padding: 16 }}>
         <AppText>{t('csvImport.summary.totalRows', { count: importResult.totalRows })}</AppText>
-        <AppText style={{ color: '#2e7d32' }}>
+        <AppText style={{ color: theme.appSuccess.get() }}>
           {t('csvImport.summary.validRows', { count: importResult.validRows })}
         </AppText>
-        <AppText style={{ color: importResult.invalidRows > 0 ? '#c62828' : '#666666' }}>
+        <AppText
+          style={{
+            color: importResult.invalidRows > 0 ? theme.appError.get() : theme.appTextMuted.get(),
+          }}
+        >
           {t('csvImport.summary.invalidRows', { count: importResult.invalidRows })}
         </AppText>
         {importResult.invalidRows > 0 ? (
-          <AppText style={{ color: '#666666', fontSize: 14 }}>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
             {t('csvImport.summary.invalidHint')}
           </AppText>
         ) : null}

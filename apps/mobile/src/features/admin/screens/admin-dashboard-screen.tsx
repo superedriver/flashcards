@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { AdminStatsGrid } from '@/features/admin/components/admin-stats-grid'
@@ -9,6 +10,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function AdminDashboardScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { data, error, loading, refetch } = useAdminDashboardStatsQuery()
 
   if (loading) {
@@ -39,7 +41,7 @@ export function AdminDashboardScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('profile.adminDashboard')} />
-      <AppText style={{ color: '#666666', marginBottom: 16 }}>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 16 }}>
         {t('admin.dashboard.subtitle')}
       </AppText>
       {data?.adminDashboardStats ? <AdminStatsGrid stats={data.adminDashboardStats} /> : null}

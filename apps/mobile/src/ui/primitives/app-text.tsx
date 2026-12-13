@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { Platform, Text as RNText, type TextProps, type TextStyle } from 'react-native'
-import { Text } from 'tamagui'
+import { Text, useTheme } from 'tamagui'
 
 type AppTextProps = ComponentProps<typeof Text> &
   Pick<TextProps, 'ellipsizeMode' | 'numberOfLines'> & {
@@ -28,6 +28,8 @@ export function AppText({
   title,
   ...props
 }: AppTextProps) {
+  const theme = useTheme()
+
   if (Platform.OS === 'web') {
     return (
       <RNText
@@ -38,6 +40,7 @@ export function AppText({
           numberOfLines,
           style: [
             numberOfLines != null ? webClampedTextStyle : webTextStyle,
+            { color: theme.appText.get() },
             style as ComponentProps<typeof RNText>['style'],
           ],
           title,

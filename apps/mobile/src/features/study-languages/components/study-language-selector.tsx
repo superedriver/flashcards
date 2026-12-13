@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActivityIndicator, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { LanguageCatalogModal } from '@/features/study-languages/components/language-catalog-modal'
 import { StudyLanguagesListModal } from '@/features/study-languages/components/study-languages-list-modal'
@@ -9,6 +10,7 @@ import { AppText } from '@/ui/primitives'
 
 export function StudyLanguageSelector() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { activeLanguage, loading, studyLanguages } = useStudyLanguageContext()
   const [studyListOpen, setStudyListOpen] = useState(false)
   const [catalogOpen, setCatalogOpen] = useState(false)
@@ -30,7 +32,7 @@ export function StudyLanguageSelector() {
           onPress={() => setStudyListOpen(true)}
           style={{
             alignItems: 'center',
-            borderColor: '#dddddd',
+            borderColor: theme.appBorder.get(),
             borderRadius: 20,
             borderWidth: 1,
             flexDirection: 'row',
@@ -53,7 +55,7 @@ export function StudyLanguageSelector() {
           onPress={() => setCatalogOpen(true)}
           style={{
             alignItems: 'center',
-            borderColor: '#dddddd',
+            borderColor: theme.appBorder.get(),
             borderRadius: 16,
             borderWidth: 1,
             height: 32,

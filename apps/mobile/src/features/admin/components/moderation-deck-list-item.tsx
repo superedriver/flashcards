@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import type { ModerationQueueQuery } from '@/graphql/generated'
 import { useAuth } from '@/features/auth/hooks/use-auth'
@@ -23,18 +24,19 @@ export function ModerationDeckListItem({
   onToggleOfficial,
 }: ModerationDeckListItemProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { user } = useAuth()
   const isAdmin = user?.role === 'ADMIN'
 
   return (
     <AppCard style={{ gap: 8, marginBottom: 12, padding: 16 }}>
       <AppText style={{ fontSize: 18, fontWeight: '600' }}>{deck.title}</AppText>
-      <AppText style={{ color: '#666666' }}>
+      <AppText style={{ color: theme.appTextMuted.get() }}>
         {t('admin.moderation.owner', { email: deck.ownerEmail })}
       </AppText>
       <AppText>{t('admin.moderation.cards', { count: deck.cardCount })}</AppText>
       {deck.isOfficial ? (
-        <AppText style={{ color: '#1565c0', fontWeight: '600' }}>
+        <AppText style={{ color: theme.appLink.get(), fontWeight: '600' }}>
           {t('admin.moderation.officialDeck')}
         </AppText>
       ) : null}
@@ -42,9 +44,8 @@ export function ModerationDeckListItem({
 
       {onApprove ? (
         <AppButton
-          background="#2e7d32"
-          color="white"
           disabled={isSubmitting}
+          style={{ backgroundColor: theme.appSuccess.get(), color: theme.appPrimaryText.get() }}
           onPress={() => onApprove(deck.id)}
         >
           {isSubmitting ? t('admin.moderation.working') : t('admin.moderation.approve')}
@@ -54,9 +55,8 @@ export function ModerationDeckListItem({
         <AppButton
           accessibilityHint={t('admin.moderation.rejectA11yHint')}
           accessibilityLabel={t('admin.moderation.rejectA11yLabel')}
-          background="#c62828"
-          color="white"
           disabled={isSubmitting}
+          style={{ backgroundColor: theme.appError.get(), color: theme.appPrimaryText.get() }}
           onPress={() => onReject(deck.id)}
         >
           {isSubmitting ? t('admin.moderation.working') : t('admin.moderation.reject')}

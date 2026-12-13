@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DeckForm } from '@/features/decks/components/deck-form'
 import { getGraphqlErrorMessage, optionalText } from '@/features/decks/utils/deck-form-utils'
@@ -16,6 +17,7 @@ import { AppText } from '@/ui/primitives'
 
 export function AssignDeckLanguagesScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { deckId } = useLocalSearchParams<{ deckId: string }>()
   const { nativeLanguage, studyLanguages } = useStudyLanguageContext()
@@ -71,7 +73,7 @@ export function AssignDeckLanguagesScreen() {
     <Screen scrollable>
       <View style={{ maxWidth: 640, width: '100%' }}>
         <PageTitle title={t('decks.assignLanguages.title')} />
-        <AppText style={{ color: '#666666', marginBottom: 16 }}>
+        <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 16 }}>
           {t('decks.assignLanguages.description')}
         </AppText>
         <DeckForm

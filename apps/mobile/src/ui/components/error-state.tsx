@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppButton, AppText } from '@/ui/primitives'
 
@@ -11,6 +12,7 @@ type ErrorStateProps = {
 
 export function ErrorState({ message, onRetry, retryLabel }: ErrorStateProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const displayMessage = message ?? t('common.error')
   const displayRetryLabel = retryLabel ?? t('common.retry')
 
@@ -19,7 +21,7 @@ export function ErrorState({ message, onRetry, retryLabel }: ErrorStateProps) {
       <AppText
         accessibilityLiveRegion="polite"
         accessibilityRole="alert"
-        style={{ color: '#c0392b' }}
+        style={{ color: theme.appError.get() }}
       >
         {displayMessage}
       </AppText>

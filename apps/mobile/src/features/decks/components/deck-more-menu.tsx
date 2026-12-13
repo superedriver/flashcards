@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Modal, Platform, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { confirmAction } from '@/features/decks/utils/confirm-destructive'
 import {
@@ -43,6 +44,7 @@ function notify(message: string): void {
 
 export function DeckMoreMenu({ deck }: DeckMoreMenuProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const isPublishingRef = useRef(false)
@@ -218,7 +220,7 @@ export function DeckMoreMenu({ deck }: DeckMoreMenuProps) {
         }}
         onPress={() => setOpen(true)}
       >
-        <Ionicons color="#333333" name="ellipsis-horizontal" size={22} />
+        <Ionicons color={theme.appText.get()} name="ellipsis-horizontal" size={22} />
       </Pressable>
 
       <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>
@@ -233,7 +235,7 @@ export function DeckMoreMenu({ deck }: DeckMoreMenuProps) {
         >
           <Pressable
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: theme.appCard.get(),
               borderRadius: 12,
               overflow: 'hidden',
               paddingVertical: 8,
@@ -255,7 +257,12 @@ export function DeckMoreMenu({ deck }: DeckMoreMenuProps) {
                   item.onPress()
                 }}
               >
-                <AppText style={{ color: item.disabled ? '#999999' : '#111111', fontSize: 16 }}>
+                <AppText
+                  style={{
+                    color: item.disabled ? theme.appTextMuted.get() : theme.appText.get(),
+                    fontSize: 16,
+                  }}
+                >
                   {item.label}
                 </AppText>
               </Pressable>
@@ -265,7 +272,9 @@ export function DeckMoreMenu({ deck }: DeckMoreMenuProps) {
               style={{ paddingHorizontal: 16, paddingVertical: 14 }}
               onPress={() => setOpen(false)}
             >
-              <AppText style={{ color: '#666666', fontSize: 16 }}>{t('common.cancel')}</AppText>
+              <AppText style={{ color: theme.appTextMuted.get(), fontSize: 16 }}>
+                {t('common.cancel')}
+              </AppText>
             </Pressable>
           </Pressable>
         </Pressable>

@@ -1,18 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
-const GREEN = '#16a34a'
-const RED = '#dc2626'
-
 function Rule({ met, label }: { met: boolean; label: string }) {
+  const theme = useTheme()
+  const color = met ? theme.appSuccess.get() : theme.appError.get()
+
   return (
     <View style={{ alignItems: 'center', flexDirection: 'row', gap: 6 }}>
-      <AppText style={{ color: met ? GREEN : RED, fontSize: 12, width: 12 }}>
-        {met ? '✓' : '✗'}
-      </AppText>
-      <AppText style={{ color: met ? GREEN : RED, fontSize: 12 }}>{label}</AppText>
+      <AppText style={{ color, fontSize: 12, width: 12 }}>{met ? '✓' : '✗'}</AppText>
+      <AppText style={{ color, fontSize: 12 }}>{label}</AppText>
     </View>
   )
 }

@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { useActiveLesson } from '@/features/lessons/hooks/use-active-lesson'
@@ -17,6 +18,7 @@ const SUMMARY_MAX_WIDTH = 480
 
 export function LessonSummaryScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { deckId } = useLocalSearchParams<{ deckId?: string }>()
   const { clearCompletion, completion, setActiveLesson } = useActiveLesson()
@@ -99,13 +101,13 @@ export function LessonSummaryScreen() {
         onPress={() => void handleStartAnother()}
         style={{
           alignItems: 'center',
-          backgroundColor: '#1a56db',
+          backgroundColor: theme.appPrimary.get(),
           borderRadius: 10,
           opacity: isStartingAnother ? 0.45 : 1,
           paddingVertical: 12,
         }}
       >
-        <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+        <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
           {isStartingAnother ? t('common.loading') : t('lessons.summary.startAnother')}
         </AppText>
       </Pressable>
@@ -115,7 +117,7 @@ export function LessonSummaryScreen() {
         onPress={isDeckReview ? goToDeck : goHome}
         style={{ alignItems: 'center', paddingVertical: 10 }}
       >
-        <AppText style={{ color: '#344054', fontSize: 15, fontWeight: '600' }}>
+        <AppText style={{ color: theme.appText.get(), fontSize: 15, fontWeight: '600' }}>
           {isDeckReview ? t('lessons.summary.backToDeck') : t('common.tabs.home')}
         </AppText>
       </Pressable>
@@ -125,7 +127,7 @@ export function LessonSummaryScreen() {
         onPress={goToAllDecks}
         style={{ alignItems: 'center', paddingVertical: 6 }}
       >
-        <AppText style={{ color: '#667085', fontSize: 14 }}>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14 }}>
           {t('lessons.summary.allDecks')}
         </AppText>
       </Pressable>
@@ -149,7 +151,7 @@ export function LessonSummaryScreen() {
       <PageTitle title={t('lessons.summary.completeTitle')} />
       <View style={{ alignSelf: 'center', maxWidth: SUMMARY_MAX_WIDTH, width: '100%' }}>
         <View style={{ alignItems: 'center', marginBottom: 36, marginTop: 28 }}>
-          <Ionicons color="#166534" name="checkmark-circle" size={40} />
+          <Ionicons color={theme.appSuccess.get()} name="checkmark-circle" size={40} />
           <AppText
             style={{
               fontSize: 24,
@@ -162,7 +164,7 @@ export function LessonSummaryScreen() {
           </AppText>
           <AppText
             style={{
-              color: '#667085',
+              color: theme.appTextSecondary.get(),
               fontSize: 15,
               marginTop: 6,
               textAlign: 'center',
@@ -172,7 +174,7 @@ export function LessonSummaryScreen() {
           </AppText>
           <AppText
             style={{
-              color: '#98a2b3',
+              color: theme.appTextMuted.get(),
               fontSize: 13,
               marginTop: 14,
               textAlign: 'center',

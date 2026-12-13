@@ -3,6 +3,7 @@ import type { Control, FieldErrors } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Switch, TextInput, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { SettingsLabeledRow } from '@/features/settings/components/settings-labeled-row'
 import {
@@ -20,6 +21,7 @@ type TimezoneFieldProps = {
 
 export function TimezoneField({ control, errors, onCommit }: TimezoneFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const deviceTimezone = getDeviceTimezone()
   const [lockToDevice, setLockToDevice] = useState<boolean | null>(null)
 
@@ -39,7 +41,7 @@ export function TimezoneField({ control, errors, onCommit }: TimezoneFieldProps)
                   usingDevice ? (
                     <AppText
                       numberOfLines={1}
-                      style={{ color: '#667085', flexShrink: 1, fontSize: 14 }}
+                      style={{ color: theme.appTextSecondary.get(), flexShrink: 1, fontSize: 14 }}
                     >
                       {value}
                     </AppText>
@@ -56,7 +58,7 @@ export function TimezoneField({ control, errors, onCommit }: TimezoneFieldProps)
                       }}
                       onChangeText={onChange}
                       style={{
-                        color: '#344054',
+                        color: theme.appText.get(),
                         flexShrink: 1,
                         fontSize: 14,
                         minWidth: 120,

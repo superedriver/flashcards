@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { confirmAction, confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
@@ -19,6 +20,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function ModerationQueueScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [status, setStatus] = useState<DeckModerationStatus | null>(DeckModerationStatus.Pending)
   const [feedback, setFeedback] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -149,7 +151,7 @@ export function ModerationQueueScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('profile.moderationQueue')} />
-      <AppText style={{ color: '#666666', marginBottom: 12 }}>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 12 }}>
         {t('admin.moderation.subtitle')}
       </AppText>
       <ModerationStatusFilter value={status} onChange={setStatus} />
@@ -163,7 +165,7 @@ export function ModerationQueueScreen() {
       ) : null}
       {errorMessage ? <ErrorState message={errorMessage} /> : null}
       {feedback ? (
-        <AppText style={{ color: '#2e7d32', fontWeight: '600' }}>{feedback}</AppText>
+        <AppText style={{ color: theme.appSuccess.get(), fontWeight: '600' }}>{feedback}</AppText>
       ) : null}
 
       {!loading && !error && data?.moderationQueue ? (

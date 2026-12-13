@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ScrollView, View, useWindowDimensions, type ViewProps } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useTheme } from 'tamagui'
 
 import {
   type ScreenVariant,
@@ -23,6 +24,7 @@ export function Screen({
 }: ScreenProps) {
   const { width } = useWindowDimensions()
   const insets = useSafeAreaInsets()
+  const theme = useTheme()
   const padding = getScreenPadding(width)
   const contentContainerStyle = getScreenContentContainerStyle(width, variant)
   const content = <View style={[contentContainerStyle, { flex: 1 }]}>{children}</View>
@@ -31,7 +33,7 @@ export function Screen({
     return (
       <ScrollView
         contentContainerStyle={{ flexGrow: 1, padding, paddingTop: Math.max(padding, insets.top) }}
-        style={[{ flex: 1 }, style]}
+        style={[{ backgroundColor: theme.appBackground.get(), flex: 1 }, style]}
         {...rest}
       >
         {content}
@@ -41,7 +43,15 @@ export function Screen({
 
   return (
     <View
-      style={[{ flex: 1, padding, paddingTop: Math.max(padding, insets.top) }, style]}
+      style={[
+        {
+          backgroundColor: theme.appBackground.get(),
+          flex: 1,
+          padding,
+          paddingTop: Math.max(padding, insets.top),
+        },
+        style,
+      ]}
       {...rest}
     >
       {content}

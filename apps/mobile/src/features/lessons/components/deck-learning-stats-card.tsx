@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { LearningGroupBadge } from '@/features/decks/components/learning-group-badge'
 import {
@@ -26,25 +27,11 @@ type StatCellProps = {
   }
 }
 
-const STAT_CARD = {
-  backgroundColor: '#ffffff',
-  borderColor: '#d0d5dd',
-  borderRadius: 12,
-  borderWidth: 1,
-  marginBottom: 12,
-  padding: 12,
-}
-
-const STAT_DIVIDER = {
-  backgroundColor: '#e4e7ec',
-  marginVertical: 4,
-  width: 1,
-}
-
 function StatCell({ accessibilityLabel, count, emoji, label, tile }: StatCellProps) {
+  const theme = useTheme()
   const labelNode =
     typeof label === 'string' ? (
-      <AppText style={{ color: '#667085', fontSize: 12 }}>{label}</AppText>
+      <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 12 }}>{label}</AppText>
     ) : (
       label
     )
@@ -85,7 +72,7 @@ function StatCell({ accessibilityLabel, count, emoji, label, tile }: StatCellPro
         <View
           style={{
             alignItems: 'center',
-            backgroundColor: '#f2f4f7',
+            backgroundColor: theme.appSubtle.get(),
             borderRadius: 8,
             height: 36,
             justifyContent: 'center',
@@ -105,6 +92,7 @@ function StatCell({ accessibilityLabel, count, emoji, label, tile }: StatCellPro
 
 export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { data, error, loading, refetch } = useDeckLearningStatsQuery({
     variables: { deckId },
   })
@@ -122,9 +110,23 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
   const practiced = LEARNING_GROUP_STYLE[LearningGroup.Practiced]
   const learned = LEARNING_GROUP_STYLE[LearningGroup.Learned]
 
+  const statCard = {
+    backgroundColor: theme.appCard.get(),
+    borderColor: theme.appBorder.get(),
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 12,
+    padding: 12,
+  }
+  const statDivider = {
+    backgroundColor: theme.appBorder.get(),
+    marginVertical: 4,
+    width: 1,
+  }
+
   return (
     <>
-      <View style={STAT_CARD}>
+      <View style={statCard}>
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <StatCell
             accessibilityLabel={t('lessons.stats.totalCards', { count: stats.totalCards })}
@@ -132,7 +134,7 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
             emoji="📚"
             label={t('lessons.stats.totalCardsLabel')}
           />
-          <View style={STAT_DIVIDER} />
+          <View style={statDivider} />
           <StatCell
             accessibilityLabel={t('lessons.stats.dueNow', { count: stats.dueCount })}
             count={stats.dueCount}
@@ -141,7 +143,7 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
           />
         </View>
       </View>
-      <View style={STAT_CARD}>
+      <View style={statCard}>
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <StatCell
             accessibilityLabel={t('lessons.stats.toLearn', { count: stats.toLearnCount })}
@@ -156,7 +158,7 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
             }
             tile={{ background: toLearn.background, color: toLearn.color }}
           />
-          <View style={STAT_DIVIDER} />
+          <View style={statDivider} />
           <StatCell
             accessibilityLabel={t('lessons.stats.practiced', { count: stats.practicedCount })}
             count={stats.practicedCount}
@@ -170,7 +172,7 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
             }
             tile={{ background: practiced.background, color: practiced.color }}
           />
-          <View style={STAT_DIVIDER} />
+          <View style={statDivider} />
           <StatCell
             accessibilityLabel={t('lessons.stats.learned', { count: stats.learnedCount })}
             count={stats.learnedCount}
@@ -187,7 +189,7 @@ export function DeckLearningStatsCard({ deckId }: DeckLearningStatsCardProps) {
         </View>
       </View>
       {stats.dueCount === 0 && stats.totalCards > 0 ? (
-        <AppText style={{ color: '#666666', fontSize: 14, marginBottom: 16 }}>
+        <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14, marginBottom: 16 }}>
           {t('lessons.stats.noneDue')}
         </AppText>
       ) : null}

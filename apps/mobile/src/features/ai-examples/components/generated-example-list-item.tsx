@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons'
 import { Pressable } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
@@ -15,6 +16,8 @@ export function GeneratedExampleListItem({
   isSelected,
   onSelect,
 }: GeneratedExampleListItemProps) {
+  const theme = useTheme()
+
   return (
     <Pressable
       {...buttonA11yProps(exampleText)}
@@ -29,12 +32,12 @@ export function GeneratedExampleListItem({
       }}
     >
       <Ionicons
-        color={isSelected ? '#1a56db' : '#98a2b3'}
+        color={isSelected ? theme.appLink.get() : theme.appTextMuted.get()}
         name={isSelected ? 'radio-button-on' : 'radio-button-off'}
         size={18}
         style={{ marginTop: 2 }}
       />
-      <AppText style={{ color: '#1d2939', flex: 1, fontSize: 14, lineHeight: 20 }}>
+      <AppText style={{ color: theme.appText.get(), flex: 1, fontSize: 14, lineHeight: 20 }}>
         {exampleText}
       </AppText>
     </Pressable>

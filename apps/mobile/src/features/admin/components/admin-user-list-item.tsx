@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import type { AdminSearchUsersQuery } from '@/graphql/generated'
 import { AppButton, AppCard, AppText } from '@/ui/primitives'
@@ -32,6 +33,7 @@ export function AdminUserListItem({
   isSubmitting = false,
 }: AdminUserListItemProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const isBlocked = Boolean(user.blockedAt)
   const isVerified = Boolean(user.emailVerifiedAt)
   const roleKey = getRoleKey(user.role)
@@ -39,20 +41,25 @@ export function AdminUserListItem({
   return (
     <AppCard style={{ gap: 8, marginBottom: 12, padding: 16 }}>
       <AppText style={{ fontSize: 16, fontWeight: '600' }}>{user.email}</AppText>
-      <AppText style={{ color: '#666666' }}>
+      <AppText style={{ color: theme.appTextMuted.get() }}>
         {t('profile.role', { role: t(`profile.roles.${roleKey}`) })}
       </AppText>
-      <AppText style={{ color: isVerified ? '#2e7d32' : '#ef6c00', fontWeight: '600' }}>
+      <AppText
+        style={{
+          color: isVerified ? theme.appSuccess.get() : theme.appWarning.get(),
+          fontWeight: '600',
+        }}
+      >
         {isVerified
           ? t('profile.accountStatus.emailVerified')
           : t('profile.accountStatus.emailNotVerified')}
       </AppText>
       {isBlocked ? (
-        <AppText style={{ color: '#b00020', fontWeight: '600' }}>
+        <AppText style={{ color: theme.appError.get(), fontWeight: '600' }}>
           {t('admin.users.blocked')}
         </AppText>
       ) : (
-        <AppText style={{ color: '#2e7d32' }}>{t('admin.users.active')}</AppText>
+        <AppText style={{ color: theme.appSuccess.get() }}>{t('admin.users.active')}</AppText>
       )}
 
       {isBlocked && onUnblock ? (
@@ -64,9 +71,8 @@ export function AdminUserListItem({
       {!isBlocked && onBlock ? (
         <AppButton
           {...destructiveButtonA11yProps(t('admin.users.blockUser'))}
-          background="#b00020"
-          color="white"
           disabled={isSubmitting}
+          style={{ backgroundColor: theme.appError.get(), color: theme.appPrimaryText.get() }}
           onPress={() => onBlock(user.id)}
         >
           {isSubmitting ? t('admin.users.updating') : t('admin.users.blockUser')}

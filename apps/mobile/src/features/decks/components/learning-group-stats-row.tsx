@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import {
   LEARNING_GROUP_STAT_EMOJI,
@@ -20,14 +21,9 @@ const STAT_LABEL: Record<LearningGroup, 'learn' | 'practiced' | 'learned'> = {
   [LearningGroup.Learned]: 'learned',
 }
 
-const STAT_DIVIDER = {
-  backgroundColor: '#e4e7ec',
-  marginVertical: 6,
-  width: 1,
-}
-
 function GroupColumn({ count, group }: { count: number; group: LearningGroup }) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const style = LEARNING_GROUP_STYLE[group]
   const labelKey = STAT_LABEL[group]
 
@@ -41,7 +37,10 @@ function GroupColumn({ count, group }: { count: number; group: LearningGroup }) 
       <AppText style={{ color: style.color, fontSize: 24, fontWeight: '700', lineHeight: 28 }}>
         {count}
       </AppText>
-      <AppText numberOfLines={1} style={{ color: '#667085', fontSize: 10, fontWeight: '500' }}>
+      <AppText
+        numberOfLines={1}
+        style={{ color: theme.appTextSecondary.get(), fontSize: 10, fontWeight: '500' }}
+      >
         {t(`decks.cardStats.${labelKey}`)}
       </AppText>
     </View>
@@ -65,11 +64,18 @@ export function LearningGroupStatsRow({
   practicedCount,
   toLearnCount,
 }: LearningGroupStatsRowProps) {
+  const theme = useTheme()
+  const statDivider = {
+    backgroundColor: theme.appBorder.get(),
+    marginVertical: 6,
+    width: 1,
+  }
+
   return (
     <View
       style={{
-        backgroundColor: '#f9fafb',
-        borderColor: '#e4e7ec',
+        backgroundColor: theme.appSubtle.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 10,
         borderWidth: 1,
         flexDirection: 'row',
@@ -78,9 +84,9 @@ export function LearningGroupStatsRow({
       }}
     >
       <GroupColumn count={toLearnCount} group={LearningGroup.ToLearn} />
-      <View style={STAT_DIVIDER} />
+      <View style={statDivider} />
       <GroupColumn count={practicedCount} group={LearningGroup.Practiced} />
-      <View style={STAT_DIVIDER} />
+      <View style={statDivider} />
       <GroupColumn count={learnedCount} group={LearningGroup.Learned} />
     </View>
   )

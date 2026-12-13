@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AuthFieldError } from '@/features/auth/components/auth-field-error'
 import { PasswordMatchIndicator } from '@/features/auth/components/password-match-indicator'
@@ -21,6 +22,7 @@ import { AppButton, AppInput, AppText } from '@/ui/primitives'
 
 export function ChangePasswordForm() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [changePasswordMutation, { loading }] = useChangePasswordMutation()
   const isSubmittingRef = useRef(false)
@@ -97,7 +99,14 @@ export function ChangePasswordForm() {
   if (success) {
     return (
       <View style={{ alignItems: 'center', flex: 1, justifyContent: 'center', padding: 24 }}>
-        <AppText style={{ color: '#16a34a', fontSize: 16, fontWeight: '600', textAlign: 'center' }}>
+        <AppText
+          style={{
+            color: theme.appSuccess.get(),
+            fontSize: 16,
+            fontWeight: '600',
+            textAlign: 'center',
+          }}
+        >
           {t('profile.changePassword.success')}
         </AppText>
       </View>
@@ -257,17 +266,17 @@ export function ChangePasswordForm() {
       </View>
 
       {submitError ? (
-        <AppText style={{ color: '#b00020', fontSize: 14, textAlign: 'center' }}>
+        <AppText style={{ color: theme.appError.get(), fontSize: 14, textAlign: 'center' }}>
           {submitError}
         </AppText>
       ) : null}
 
       <AppButton
         style={{
-          backgroundColor: '#2563eb',
+          backgroundColor: theme.appPrimary.get(),
+          color: theme.appPrimaryText.get(),
           opacity: loading || !allRulesMet || !passwordsMatch ? 0.6 : 1,
         }}
-        color="#ffffff"
         disabled={loading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >

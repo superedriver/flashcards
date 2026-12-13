@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import type { ProfileMeQuery } from '@/graphql/generated'
 import { formatDateTime } from '@/i18n/formatters'
@@ -11,6 +12,7 @@ type AccountStatusCardProps = {
 
 export function AccountStatusCard({ user }: AccountStatusCardProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const isVerified = Boolean(user.emailVerifiedAt)
   const isBlocked = Boolean(user.blockedAt)
@@ -20,19 +22,26 @@ export function AccountStatusCard({ user }: AccountStatusCardProps) {
       <AppText style={{ fontSize: 16, fontWeight: '600' }}>
         {t('profile.accountStatus.title')}
       </AppText>
-      <AppText style={{ color: isVerified ? '#2e7d32' : '#ef6c00', fontWeight: '600' }}>
+      <AppText
+        style={{
+          color: isVerified ? theme.appSuccess.get() : theme.appWarning.get(),
+          fontWeight: '600',
+        }}
+      >
         {isVerified
           ? t('profile.accountStatus.emailVerified')
           : t('profile.accountStatus.emailNotVerified')}
       </AppText>
       {isVerified && user.emailVerifiedAt ? (
-        <AppText style={{ color: '#666666' }}>
+        <AppText style={{ color: theme.appTextMuted.get() }}>
           {t('profile.accountStatus.verifiedAt', {
             date: formatDateTime(user.emailVerifiedAt),
           })}
         </AppText>
       ) : (
-        <AppText style={{ color: '#666666' }}>{t('profile.accountStatus.verifyPrompt')}</AppText>
+        <AppText style={{ color: theme.appTextMuted.get() }}>
+          {t('profile.accountStatus.verifyPrompt')}
+        </AppText>
       )}
       {!isVerified ? (
         <AppButton onPress={() => router.push('/(auth)/verify-email-prompt')}>
@@ -40,7 +49,7 @@ export function AccountStatusCard({ user }: AccountStatusCardProps) {
         </AppButton>
       ) : null}
       {isBlocked ? (
-        <AppText style={{ color: '#b00020', fontWeight: '600' }}>
+        <AppText style={{ color: theme.appError.get(), fontWeight: '600' }}>
           {t('profile.accountStatus.blocked')}
         </AppText>
       ) : null}

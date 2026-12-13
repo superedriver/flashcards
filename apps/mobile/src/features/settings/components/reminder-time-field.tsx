@@ -2,6 +2,7 @@ import type { Control, FieldErrors } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { TextInput } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { SettingsLabeledRow } from '@/features/settings/components/settings-labeled-row'
 import type { SettingsFormValues } from '@/features/settings/validation/settings-form.schema'
@@ -17,6 +18,7 @@ type ReminderTimeFieldProps = {
 
 export function ReminderTimeField({ control, errors, onCommit }: ReminderTimeFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   return (
     <>
@@ -40,7 +42,7 @@ export function ReminderTimeField({ control, errors, onCommit }: ReminderTimeFie
                 }}
                 onChangeText={onChange}
                 style={{
-                  color: '#1a56db',
+                  color: theme.appLink.get(),
                   fontSize: 16,
                   fontWeight: '600',
                   minWidth: 64,

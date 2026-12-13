@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AuthFieldError } from '@/features/auth/components/auth-field-error'
 import {
@@ -17,6 +18,7 @@ import { AppButton, AppInput, AppText } from '@/ui/primitives'
 export function ForgotPasswordForm() {
   const { t } = useTranslation()
   const router = useRouter()
+  const theme = useTheme()
   const [requestPasswordReset, { loading }] = useRequestPasswordResetMutation()
   const [submitted, setSubmitted] = useState(false)
   const isSubmittingRef = useRef(false)
@@ -65,7 +67,9 @@ export function ForgotPasswordForm() {
 
   return (
     <View style={{ gap: 12 }}>
-      <AppText style={{ color: '#666666' }}>{t('auth.forgotPassword.description')}</AppText>
+      <AppText style={{ color: theme.appTextMuted.get() }}>
+        {t('auth.forgotPassword.description')}
+      </AppText>
 
       <FieldLabel>{t('auth.email')}</FieldLabel>
       <Controller

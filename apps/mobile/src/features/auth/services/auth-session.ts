@@ -4,6 +4,8 @@ import { Platform } from 'react-native'
 import { env } from '@/config/env'
 import { RefreshTokenDocument } from '@/graphql/generated'
 import { applyGuestLocale } from '@/i18n/bootstrap-locale'
+import { clearPersistedThemePreference } from '@/features/settings/storage/theme-preference-storage'
+import { resetThemePreference } from '@/features/settings/registry/theme-setter-registry'
 
 import { mapSafeUserToAuthUser, useAuthStore } from '../state/auth-store'
 import { authTokenService } from './auth-token-service'
@@ -35,6 +37,8 @@ export async function clearAuthSession(): Promise<void> {
   await authTokenService.clearTokens()
   useAuthStore.getState().clearAuth()
   await applyGuestLocale()
+  await clearPersistedThemePreference()
+  resetThemePreference()
 }
 
 export async function performRefreshToken(): Promise<boolean> {
@@ -82,4 +86,6 @@ export async function applyAuthPayload(payload: {
   useAuthStore.getState().setAuthResult(mapSafeUserToAuthUser(payload.user))
   const { syncLocaleFromBackend } = await import('@/i18n/sync-locale-from-backend')
   await syncLocaleFromBackend()
+  const { syncThemeFromBackend } = await import('@/features/settings/sync-theme-from-backend')
+  await syncThemeFromBackend(payload.user.id)
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Platform, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { usePushTokenRegistration } from '@/features/notifications/hooks/use-push-token-registration'
@@ -12,6 +13,7 @@ import { ErrorState } from '@/ui/components'
 
 export function NotificationSettingsCard() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { data } = useMySettingsQuery()
   const enabled = Boolean(data?.myAccount.settings.notificationsEnabled)
   const [permissionStatus, setPermissionStatus] = useState<string>('unknown')
@@ -112,7 +114,7 @@ export function NotificationSettingsCard() {
       <SettingsLabeledRow
         label={t('settings.notifications.title')}
         trailing={
-          <AppText style={{ color: '#667085', fontSize: 13 }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 13 }}>
             {t('settings.notifications.webOnly')}
           </AppText>
         }
@@ -125,7 +127,7 @@ export function NotificationSettingsCard() {
       <SettingsLabeledRow
         label={t('settings.notifications.title')}
         trailing={
-          <AppText style={{ color: '#667085', fontSize: 13, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 13, fontWeight: '600' }}>
             {enabled ? t('settings.notifications.enabled') : t('settings.notifications.disabled')}
           </AppText>
         }
@@ -135,7 +137,7 @@ export function NotificationSettingsCard() {
         disabled={isSubmitting}
         onPress={() => void (enabled ? handleDisable() : handleEnable())}
       >
-        <AppText style={{ color: '#1a56db', fontSize: 14, fontWeight: '600' }}>
+        <AppText style={{ color: theme.appLink.get(), fontSize: 14, fontWeight: '600' }}>
           {isSubmitting
             ? t('settings.notifications.updating')
             : enabled
@@ -144,7 +146,7 @@ export function NotificationSettingsCard() {
         </AppText>
       </Pressable>
       {permissionStatus === 'denied' ? (
-        <AppText style={{ color: '#b54708', fontSize: 13 }}>
+        <AppText style={{ color: theme.appWarning.get(), fontSize: 13 }}>
           {t('settings.notifications.permissionDenied')}
         </AppText>
       ) : null}

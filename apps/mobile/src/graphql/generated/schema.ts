@@ -61,6 +61,10 @@ export type AdminUserSummary = {
   updatedAt: Scalars['DateTime']['output']
 }
 
+export type AppleOAuthInput = {
+  identityToken: Scalars['String']['input']
+}
+
 export type AuthPayloadType = {
   __typename?: 'AuthPayloadType'
   accessToken: Scalars['String']['output']
@@ -97,6 +101,11 @@ export type CardReviewState = {
   longReviewSuccessCount: Scalars['Int']['output']
 }
 
+export type ChangePasswordInput = {
+  currentPassword: Scalars['String']['input']
+  newPassword: Scalars['String']['input']
+}
+
 export type CheckCardDuplicateHit = {
   __typename?: 'CheckCardDuplicateHit'
   deckTitle?: Maybe<Scalars['String']['output']>
@@ -117,11 +126,6 @@ export type CheckCardDuplicatesPairInput = {
 export type CheckCardDuplicatesPayload = {
   __typename?: 'CheckCardDuplicatesPayload'
   hits: Array<CheckCardDuplicateHit>
-}
-
-export type ChangePasswordInput = {
-  currentPassword: Scalars['String']['input']
-  newPassword: Scalars['String']['input']
 }
 
 export type CompleteLessonInput = {
@@ -401,6 +405,10 @@ export type GeneratedCardExample = {
   text: Scalars['String']['output']
 }
 
+export type GoogleOAuthInput = {
+  idToken: Scalars['String']['input']
+}
+
 export type Group = {
   __typename?: 'Group'
   createdAt: Scalars['DateTime']['output']
@@ -505,6 +513,11 @@ export type LessonCard = {
   reviewState: CardReviewState
 }
 
+export type LinkOAuthAccountInput = {
+  provider: Scalars['String']['input']
+  token: Scalars['String']['input']
+}
+
 export type LoginInput = {
   email: Scalars['String']['input']
   password: Scalars['String']['input']
@@ -547,6 +560,7 @@ export type Mutation = {
   abandonLesson: AbandonLessonPayload
   acceptGroupInvitation: AcceptGroupInvitationPayload
   addStudyLanguage: UserStudyLanguage
+  appleAuth: AuthPayloadType
   approveDeck: ModerationDeck
   blockUser: AdminUserSummary
   cancelDeckPreview: Scalars['Boolean']['output']
@@ -566,8 +580,10 @@ export type Mutation = {
   deleteDeck: Scalars['Boolean']['output']
   disableAudioOnly: LessonCard
   generateCardExamples: GenerateCardExamplesPayload
+  googleAuth: AuthPayloadType
   hideDeck: ModerationDeck
   inviteUserToGroup: GroupInvitation
+  linkOAuthAccount: Scalars['Boolean']['output']
   login: AuthPayloadType
   logout: Scalars['Boolean']['output']
   previewCsvImport: CsvImport
@@ -613,6 +629,10 @@ export type MutationAddStudyLanguageArgs = {
   languageCode: Scalars['String']['input']
 }
 
+export type MutationAppleAuthArgs = {
+  input: AppleOAuthInput
+}
+
 export type MutationApproveDeckArgs = {
   deckId: Scalars['ID']['input']
 }
@@ -623,6 +643,10 @@ export type MutationBlockUserArgs = {
 
 export type MutationCancelDeckPreviewArgs = {
   sessionId: Scalars['String']['input']
+}
+
+export type MutationChangePasswordArgs = {
+  input: ChangePasswordInput
 }
 
 export type MutationCompleteLessonArgs = {
@@ -681,12 +705,20 @@ export type MutationGenerateCardExamplesArgs = {
   input: GenerateCardExamplesInput
 }
 
+export type MutationGoogleAuthArgs = {
+  input: GoogleOAuthInput
+}
+
 export type MutationHideDeckArgs = {
   deckId: Scalars['ID']['input']
 }
 
 export type MutationInviteUserToGroupArgs = {
   input: InviteUserToGroupInput
+}
+
+export type MutationLinkOAuthAccountArgs = {
+  input: LinkOAuthAccountInput
 }
 
 export type MutationLoginArgs = {

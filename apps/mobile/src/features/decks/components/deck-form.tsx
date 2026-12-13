@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Alert, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import {
   createDeckFormSchema,
@@ -42,6 +43,8 @@ function LanguageSelectorRow({
   isEmpty: boolean
   onPress: () => void
 }) {
+  const theme = useTheme()
+
   return (
     <View style={{ flex: 1, minWidth: 0 }}>
       <Pressable
@@ -57,7 +60,7 @@ function LanguageSelectorRow({
         <AppText
           numberOfLines={1}
           style={{
-            color: isEmpty ? '#98a2b3' : '#101828',
+            color: isEmpty ? theme.appTextMuted.get() : theme.appText.get(),
             flex: 1,
             fontSize: 15,
             fontWeight: '600',
@@ -65,9 +68,16 @@ function LanguageSelectorRow({
         >
           {displayValue}
         </AppText>
-        <Ionicons color="#98a2b3" name="chevron-forward" size={16} />
+        <Ionicons color={theme.appTextMuted.get()} name="chevron-forward" size={16} />
       </Pressable>
-      <AppText style={{ color: '#667085', fontSize: 12, fontWeight: '600', marginTop: 2 }}>
+      <AppText
+        style={{
+          color: theme.appTextSecondary.get(),
+          fontSize: 12,
+          fontWeight: '600',
+          marginTop: 2,
+        }}
+      >
         {caption}
       </AppText>
     </View>
@@ -86,6 +96,7 @@ export function DeckForm({
   submittingLabel,
 }: DeckFormProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const isSubmittingRef = useRef(false)
   const deckFormSchema = useMemo(() => createDeckFormSchema(t), [t])
   const resolvedCancelLabel = cancelLabel ?? t('common.cancel')
@@ -179,8 +190,8 @@ export function DeckForm({
     <View style={{ gap: 12, maxWidth: DECK_FORM_MAX_WIDTH, width: '100%' }}>
       <View
         style={{
-          backgroundColor: '#ffffff',
-          borderColor: '#e4e7ec',
+          backgroundColor: theme.appCard.get(),
+          borderColor: theme.appBorder.get(),
           borderRadius: 12,
           borderWidth: 1,
           gap: 12,
@@ -236,8 +247,8 @@ export function DeckForm({
           <FieldLabel>{t('decks.deckForm.languages')}</FieldLabel>
           <View
             style={{
-              backgroundColor: '#f9fafb',
-              borderColor: '#e4e7ec',
+              backgroundColor: theme.appSubtle.get(),
+              borderColor: theme.appBorder.get(),
               borderRadius: 12,
               borderWidth: 1,
               paddingHorizontal: 12,
@@ -274,13 +285,13 @@ export function DeckForm({
         onPress={() => void handleFormSubmit()}
         style={{
           alignItems: 'center',
-          backgroundColor: '#1a56db',
+          backgroundColor: theme.appPrimary.get(),
           borderRadius: 8,
           opacity: canSubmit ? 1 : 0.45,
           paddingVertical: 12,
         }}
       >
-        <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+        <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
           {isSubmitting ? (submittingLabel ?? `${submitLabel}...`) : submitLabel}
         </AppText>
       </Pressable>
@@ -292,7 +303,7 @@ export function DeckForm({
           onPress={onCancel}
           style={{ alignSelf: 'flex-start', opacity: isSubmitting ? 0.5 : 1, paddingVertical: 4 }}
         >
-          <AppText style={{ color: '#667085', fontSize: 15, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15, fontWeight: '600' }}>
             {resolvedCancelLabel}
           </AppText>
         </Pressable>

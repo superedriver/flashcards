@@ -1,4 +1,5 @@
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
@@ -36,6 +37,8 @@ function colorForId(userId: string) {
 }
 
 export function GroupMemberAvatars({ extraCount, members }: GroupMemberAvatarsProps) {
+  const theme = useTheme()
+
   if (members.length === 0 && extraCount <= 0) {
     return null
   }
@@ -51,7 +54,7 @@ export function GroupMemberAvatars({ extraCount, members }: GroupMemberAvatarsPr
             style={{
               alignItems: 'center',
               backgroundColor: colors.backgroundColor,
-              borderColor: '#ffffff',
+              borderColor: theme.appCard.get(),
               borderRadius: 12,
               borderWidth: 2,
               height: 24,
@@ -71,8 +74,8 @@ export function GroupMemberAvatars({ extraCount, members }: GroupMemberAvatarsPr
         <View
           style={{
             alignItems: 'center',
-            backgroundColor: '#f2f4f7',
-            borderColor: '#ffffff',
+            backgroundColor: theme.appSubtle.get(),
+            borderColor: theme.appCard.get(),
             borderRadius: 12,
             borderWidth: 2,
             height: 24,
@@ -82,7 +85,7 @@ export function GroupMemberAvatars({ extraCount, members }: GroupMemberAvatarsPr
             paddingHorizontal: 4,
           }}
         >
-          <AppText style={{ color: '#667085', fontSize: 9, fontWeight: '700' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 9, fontWeight: '700' }}>
             +{extraCount}
           </AppText>
         </View>

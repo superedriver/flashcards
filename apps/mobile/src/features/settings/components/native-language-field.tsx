@@ -4,6 +4,7 @@ import type { Control, FieldErrors } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { SettingsLabeledRow } from '@/features/settings/components/settings-labeled-row'
 import type { SettingsFormValues } from '@/features/settings/validation/settings-form.schema'
@@ -20,6 +21,7 @@ type NativeLanguageFieldProps = {
 
 export function NativeLanguageField({ control, errors, onCommit }: NativeLanguageFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [pickerOpen, setPickerOpen] = useState(false)
   const { data: languagesData } = useLanguagesQuery()
 
@@ -62,7 +64,7 @@ export function NativeLanguageField({ control, errors, onCommit }: NativeLanguag
                       <AppText
                         numberOfLines={1}
                         style={{
-                          color: value ? '#344054' : '#98a2b3',
+                          color: value ? theme.appText.get() : theme.appTextMuted.get(),
                           flexShrink: 1,
                           fontSize: 14,
                         }}
@@ -71,7 +73,7 @@ export function NativeLanguageField({ control, errors, onCommit }: NativeLanguag
                           ? `${language.flag} ${language.englishName}`
                           : value || t('settings.fields.nativeLanguage.placeholder')}
                       </AppText>
-                      <Ionicons color="#98a2b3" name="chevron-forward" size={16} />
+                      <Ionicons color={theme.appTextMuted.get()} name="chevron-forward" size={16} />
                     </View>
                   }
                 />

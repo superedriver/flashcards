@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FlatList, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { DeckCardsQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -28,6 +29,7 @@ export function CardList({
   sectionTitle,
 }: CardListProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   const sectionHeader = sectionTitle ? (
     <View
@@ -51,7 +53,7 @@ export function CardList({
         }}
       >
         <AppText style={{ fontSize: 18, fontWeight: '700' }}>{sectionTitle}</AppText>
-        <AppText style={{ color: '#667085', fontSize: 14, fontWeight: '600' }}>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14, fontWeight: '600' }}>
           {t('decks.header.cardCount', { count: cards.length })}
         </AppText>
       </View>
@@ -61,7 +63,7 @@ export function CardList({
           onPress={onAddCard}
           style={{ paddingVertical: 4 }}
         >
-          <AppText style={{ color: '#1a56db', fontSize: 15, fontWeight: '700' }}>
+          <AppText style={{ color: theme.appLink.get(), fontSize: 15, fontWeight: '700' }}>
             {t('decks.deckDetail.addCardAction')}
           </AppText>
         </Pressable>
@@ -85,11 +87,13 @@ export function CardList({
       ListEmptyComponent={
         <View style={{ alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 28 }}>
           <AppText style={{ fontSize: 28 }}>📇</AppText>
-          <AppText style={{ color: '#101828', fontSize: 16, fontWeight: '700' }}>
+          <AppText style={{ color: theme.appText.get(), fontSize: 16, fontWeight: '700' }}>
             {t('decks.card.emptyTitle')}
           </AppText>
           {isOwner ? (
-            <AppText style={{ color: '#667085', fontSize: 14, textAlign: 'center' }}>
+            <AppText
+              style={{ color: theme.appTextSecondary.get(), fontSize: 14, textAlign: 'center' }}
+            >
               {t('decks.card.emptyHint')}
             </AppText>
           ) : null}

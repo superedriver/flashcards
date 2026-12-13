@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { AuthLocaleSwitcher } from '@/features/auth/components/auth-locale-switcher'
@@ -31,14 +32,16 @@ function LanguageRow({
   placeholder: string
   onPress: () => void
 }) {
+  const theme = useTheme()
+
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => ({
         alignItems: 'center',
-        backgroundColor: pressed ? '#f5f5f5' : '#ffffff',
-        borderColor: '#e0e0e0',
+        backgroundColor: pressed ? theme.appSubtle.get() : theme.appCard.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 10,
         borderWidth: 1,
         flexDirection: 'row',
@@ -52,14 +55,22 @@ function LanguageRow({
           <AppText style={{ flex: 1, fontSize: 16, fontWeight: '500' }}>
             {language.nativeName}
           </AppText>
-          <AppText style={{ color: '#999999', fontSize: 13 }}>{language.englishName}</AppText>
-          <AppText style={{ color: '#bbbbbb', fontSize: 18, marginLeft: 8 }}>›</AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 13 }}>
+            {language.englishName}
+          </AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 18, marginLeft: 8 }}>
+            ›
+          </AppText>
         </>
       ) : (
         <>
-          <AppText style={{ color: '#cccccc', fontSize: 24, marginRight: 12 }}>🌐</AppText>
-          <AppText style={{ color: '#aaaaaa', flex: 1, fontSize: 16 }}>{placeholder}</AppText>
-          <AppText style={{ color: '#bbbbbb', fontSize: 18 }}>›</AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 24, marginRight: 12 }}>
+            🌐
+          </AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), flex: 1, fontSize: 16 }}>
+            {placeholder}
+          </AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 18 }}>›</AppText>
         </>
       )}
     </Pressable>
@@ -68,6 +79,7 @@ function LanguageRow({
 
 export function StudyLanguageOnboardingScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [targetLanguage, setTargetLanguage] = useState<SelectedLanguage | null>(null)
   const [nativeLanguage, setNativeLanguage] = useState<SelectedLanguage | null>(null)
@@ -135,7 +147,7 @@ export function StudyLanguageOnboardingScreen() {
       </View>
       <View style={{ maxWidth: 480, width: '100%' }}>
         <PageTitle title={t('studyLanguages.onboarding.title')} />
-        <AppText style={{ color: '#888888', marginBottom: 28 }}>
+        <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 28 }}>
           {t('studyLanguages.onboarding.description')}
         </AppText>
 
@@ -143,7 +155,7 @@ export function StudyLanguageOnboardingScreen() {
           <View style={{ gap: 8 }}>
             <AppText
               style={{
-                color: '#444444',
+                color: theme.appText.get(),
                 fontSize: 13,
                 fontWeight: '600',
                 letterSpacing: 0.3,
@@ -162,7 +174,7 @@ export function StudyLanguageOnboardingScreen() {
           <View style={{ gap: 8 }}>
             <AppText
               style={{
-                color: '#444444',
+                color: theme.appText.get(),
                 fontSize: 13,
                 fontWeight: '600',
                 letterSpacing: 0.3,
@@ -182,7 +194,7 @@ export function StudyLanguageOnboardingScreen() {
             <View
               style={{
                 alignItems: 'center',
-                backgroundColor: '#f0f4ff',
+                backgroundColor: theme.appInfoBg.get(),
                 borderRadius: 10,
                 flexDirection: 'row',
                 gap: 8,
@@ -191,27 +203,31 @@ export function StudyLanguageOnboardingScreen() {
               }}
             >
               <AppText style={{ fontSize: 22 }}>{nativeLanguage.flag}</AppText>
-              <AppText style={{ color: '#1976d2', fontSize: 16, fontWeight: '600' }}>→</AppText>
+              <AppText style={{ color: theme.appLink.get(), fontSize: 16, fontWeight: '600' }}>
+                →
+              </AppText>
               <AppText style={{ fontSize: 22 }}>{targetLanguage.flag}</AppText>
-              <AppText style={{ color: '#444444', fontSize: 14, marginLeft: 4 }}>
+              <AppText style={{ color: theme.appText.get(), fontSize: 14, marginLeft: 4 }}>
                 {nativeLanguage.englishName} → {targetLanguage.englishName}
               </AppText>
             </View>
           ) : null}
 
-          {errorMessage ? <AppText style={{ color: '#c62828' }}>{errorMessage}</AppText> : null}
+          {errorMessage ? (
+            <AppText style={{ color: theme.appError.get() }}>{errorMessage}</AppText>
+          ) : null}
 
           <AppButton
             disabled={!bothSelected || loading}
             onPress={() => void handleSubmit()}
             style={{
-              backgroundColor: bothSelected ? '#1976d2' : '#cccccc',
-              borderColor: bothSelected ? '#1976d2' : '#cccccc',
+              backgroundColor: bothSelected ? theme.appLink.get() : theme.appSubtle.get(),
+              borderColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
               borderRadius: 10,
               height: 48,
             }}
           >
-            <AppText style={{ color: '#ffffff', fontSize: 16, fontWeight: '600' }}>
+            <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 16, fontWeight: '600' }}>
               {loading
                 ? t('studyLanguages.onboarding.submitting')
                 : t('studyLanguages.onboarding.submit')}

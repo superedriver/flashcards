@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { PreviewCsvImportMutation } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -12,6 +13,7 @@ type CsvPreviewTableProps = {
 
 export function CsvPreviewTable({ previewRows }: CsvPreviewTableProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const missing = t('csvImport.preview.missing')
 
   return (
@@ -20,7 +22,7 @@ export function CsvPreviewTable({ previewRows }: CsvPreviewTableProps) {
         <View
           key={row.rowNumber}
           style={{
-            borderColor: row.isValid ? '#cccccc' : '#b00020',
+            borderColor: row.isValid ? theme.appBorder.get() : theme.appError.get(),
             borderRadius: 8,
             borderWidth: 1,
             gap: 4,

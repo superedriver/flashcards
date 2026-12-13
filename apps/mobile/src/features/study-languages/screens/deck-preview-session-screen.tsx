@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FlatList, Pressable, TextInput, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
@@ -22,6 +23,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function DeckPreviewSessionScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -101,7 +103,7 @@ export function DeckPreviewSessionScreen() {
         style={{ flex: 1 }}
         ListHeaderComponent={
           <View style={{ gap: 12, marginBottom: 8 }}>
-            <AppText style={{ color: '#666666' }}>
+            <AppText style={{ color: theme.appTextMuted.get() }}>
               {isGenerating
                 ? t('studyLanguages.preview.progress', {
                     ready: summary.ready,
@@ -184,7 +186,7 @@ export function DeckPreviewSessionScreen() {
           return (
             <View
               style={{
-                borderColor: '#eeeeee',
+                borderColor: theme.appBorder.get(),
                 borderRadius: 8,
                 borderWidth: 1,
                 gap: 8,
@@ -199,7 +201,7 @@ export function DeckPreviewSessionScreen() {
                     onChangeText={setEditBack}
                     placeholder={t('studyLanguages.preview.backPlaceholder')}
                     style={{
-                      borderColor: '#cccccc',
+                      borderColor: theme.appBorder.get(),
                       borderRadius: 8,
                       borderWidth: 1,
                       minHeight: 60,
@@ -212,7 +214,7 @@ export function DeckPreviewSessionScreen() {
                     onChangeText={setEditExample}
                     placeholder={t('studyLanguages.preview.examplePlaceholder')}
                     style={{
-                      borderColor: '#cccccc',
+                      borderColor: theme.appBorder.get(),
                       borderRadius: 8,
                       borderWidth: 1,
                       minHeight: 60,
@@ -270,10 +272,10 @@ export function DeckPreviewSessionScreen() {
                     {item.example || t('studyLanguages.preview.emptyValue')}
                   </AppText>
                   {item.backError ? (
-                    <AppText style={{ color: '#c62828' }}>{item.backError}</AppText>
+                    <AppText style={{ color: theme.appError.get() }}>{item.backError}</AppText>
                   ) : null}
                   {item.exampleError ? (
-                    <AppText style={{ color: '#c62828' }}>{item.exampleError}</AppText>
+                    <AppText style={{ color: theme.appError.get() }}>{item.exampleError}</AppText>
                   ) : null}
                   {!isGenerating ? (
                     <Pressable
@@ -283,7 +285,7 @@ export function DeckPreviewSessionScreen() {
                         setEditExample(item.example ?? '')
                       }}
                     >
-                      <AppText style={{ color: '#1976d2', fontWeight: '600' }}>
+                      <AppText style={{ color: theme.appLink.get(), fontWeight: '600' }}>
                         {t('studyLanguages.preview.editCard')}
                       </AppText>
                     </Pressable>

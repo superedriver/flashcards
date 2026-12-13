@@ -6,6 +6,12 @@ export const settingsUk = {
   loadError: 'Не вдалося завантажити налаштування.',
   saveError: 'Не вдалося зберегти налаштування.',
   fields: {
+    themePreference: {
+      label: 'Тема',
+      optionSystem: 'Системна',
+      optionLight: 'Світла',
+      optionDark: 'Темна',
+    },
     interfaceLocale: {
       label: 'Мова інтерфейсу',
       optionEn: 'English',

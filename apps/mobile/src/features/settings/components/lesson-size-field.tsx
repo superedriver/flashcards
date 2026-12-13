@@ -2,6 +2,7 @@ import type { Control, FieldErrors } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { SettingsFormValues } from '@/features/settings/validation/settings-form.schema'
 import { AppText } from '@/ui/primitives'
@@ -21,10 +22,11 @@ function clampLessonSize(value: number): number {
 
 export function LessonSizeField({ control, onCommit }: LessonSizeFieldProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   return (
     <View style={{ gap: 8 }}>
-      <AppText style={{ color: '#344054', fontSize: 14, fontWeight: '600' }}>
+      <AppText style={{ color: theme.appText.get(), fontSize: 14, fontWeight: '600' }}>
         {t('settings.fields.lessonSize.label')}
       </AppText>
       <Controller
@@ -48,7 +50,7 @@ export function LessonSizeField({ control, onCommit }: LessonSizeFieldProps) {
                 onPress={() => step(-1)}
                 style={{
                   alignItems: 'center',
-                  borderColor: '#e4e7ec',
+                  borderColor: theme.appBorder.get(),
                   borderRadius: 8,
                   borderWidth: 1,
                   height: 36,
@@ -72,7 +74,7 @@ export function LessonSizeField({ control, onCommit }: LessonSizeFieldProps) {
                 onPress={() => step(1)}
                 style={{
                   alignItems: 'center',
-                  borderColor: '#e4e7ec',
+                  borderColor: theme.appBorder.get(),
                   borderRadius: 8,
                   borderWidth: 1,
                   height: 36,

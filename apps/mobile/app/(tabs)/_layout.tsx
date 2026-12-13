@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { Redirect, Tabs, router } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { useAuthGate } from '@/features/auth/hooks/use-auth-gate'
@@ -19,9 +20,11 @@ function TabBarIcon({
   name: TabIconName
   outlineName: TabIconName
 }) {
+  const theme = useTheme()
+
   return (
     <Ionicons
-      color={focused ? '#1976d2' : '#666666'}
+      color={focused ? theme.appLink.get() : theme.appTextMuted.get()}
       name={focused ? name : outlineName}
       size={22}
     />
@@ -30,6 +33,7 @@ function TabBarIcon({
 
 export default function TabsLayout() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { user } = useAuth()
   const gate = useAuthGate('protected')
   const onboardingGate = useStudyLanguageOnboardingGate('protected')
@@ -55,10 +59,16 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: true,
+        headerStyle: { backgroundColor: theme.appBackground.get() },
+        headerTintColor: theme.appText.get(),
         headerTitleAlign: 'center',
         headerTitle: isBlocked ? t('common.tabs.profile') : () => <StudyLanguageSelector />,
-        tabBarActiveTintColor: '#1976d2',
-        tabBarInactiveTintColor: '#666666',
+        tabBarActiveTintColor: theme.appLink.get(),
+        tabBarInactiveTintColor: theme.appTextMuted.get(),
+        tabBarStyle: {
+          backgroundColor: theme.appBackground.get(),
+          borderTopColor: theme.appBorder.get(),
+        },
       }}
     >
       <Tabs.Screen

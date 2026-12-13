@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { MyGroupInvitationsQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -24,6 +25,7 @@ export function GroupInvitationList({
   onDecline,
 }: GroupInvitationListProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   if (invitations.length === 0) {
     return (
@@ -32,7 +34,7 @@ export function GroupInvitationList({
         <AppText style={{ fontSize: 18, fontWeight: '700', textAlign: 'center' }}>
           {t('groups.invitations.emptyTitle')}
         </AppText>
-        <AppText style={{ color: '#667085', fontSize: 14, textAlign: 'center' }}>
+        <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 14, textAlign: 'center' }}>
           {t('groups.invitations.emptyBody')}
         </AppText>
         {onBackToGroups ? (
@@ -41,7 +43,7 @@ export function GroupInvitationList({
             onPress={onBackToGroups}
             style={{
               alignItems: 'center',
-              borderColor: '#e4e7ec',
+              borderColor: theme.appBorder.get(),
               borderRadius: 8,
               borderWidth: 1,
               flexDirection: 'row',
@@ -51,7 +53,7 @@ export function GroupInvitationList({
               paddingVertical: 10,
             }}
           >
-            <Ionicons color="#344054" name="chevron-back" size={16} />
+            <Ionicons color={theme.appText.get()} name="chevron-back" size={16} />
             <AppText style={{ fontSize: 14, fontWeight: '600' }}>
               {t('groups.invitations.backToGroups')}
             </AppText>
