@@ -281,7 +281,7 @@ TASK-45.02 Frontend: add themePreference to GraphQL settings query and mutation
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
