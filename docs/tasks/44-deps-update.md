@@ -905,3 +905,41 @@ Add a short project description and local development startup instructions to RE
 ```txt
 TASK-44.10 Docs: update README
 ```
+
+---
+
+# TASK-44.11 Backend: fix ResendEmailProvider eager initialization
+
+## Status
+
+DONE
+
+## Goal
+
+Fix crash on API startup when `EMAIL_PROVIDER=dev` — `ResendEmailProvider` was registered
+directly in `providers[]` causing NestJS to instantiate it eagerly, which throws when
+`RESEND_API_KEY` is empty.
+
+## Root Cause
+
+`ResendEmailProvider` was listed in `providers[]` and injected into `useFactory`. NestJS
+instantiates all providers regardless of whether they are used — so `new Resend("")` was
+called on startup and threw `Error: Missing API key`.
+
+## Fix
+
+Removed `ResendEmailProvider` from `providers[]`. The `useFactory` now constructs it directly
+via `new ResendEmailProvider(config)` only when `EMAIL_PROVIDER=resend`. When `EMAIL_PROVIDER=dev`,
+`ResendEmailProvider` is never instantiated.
+
+## Files Modified
+
+```txt
+apps/api/src/modules/email/email.module.ts
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.11 Backend: fix ResendEmailProvider eager initialization
+```
