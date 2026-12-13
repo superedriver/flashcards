@@ -207,7 +207,7 @@ export function StudyLanguageOnboardingScreen() {
                 →
               </AppText>
               <AppText style={{ fontSize: 22 }}>{targetLanguage.flag}</AppText>
-              <AppText style={{ color: '#444444', fontSize: 14, marginLeft: 4 }}>
+              <AppText style={{ color: theme.appText.get(), fontSize: 14, marginLeft: 4 }}>
                 {nativeLanguage.englishName} → {targetLanguage.englishName}
               </AppText>
             </View>

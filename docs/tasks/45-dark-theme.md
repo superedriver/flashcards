@@ -985,48 +985,38 @@ TASK-45.13 Frontend: fix tab bar, navigation header, and StatusBar colors
 
 ---
 
-# TASK-45.14 Close EPIC-45 Dark Theme
+# TASK-45.14 Frontend: migrate remaining hardcoded colors to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
-All migration tasks (45.01–45.13) are complete. Before closing, all three theme modes must be manually verified on Android, iOS, and Web.
+After TASK-45.13, a grep scan found remaining hardcoded hex colors in four files that were missed in earlier migration tasks.
 
 ## Goal
 
-Verify the dark theme works correctly on all platforms, then mark the epic as DONE and move the file to `docs/tasks/done/`.
+Replace all remaining hardcoded hex colors in `admin-stat-card`, `card-list`, `deck-list-item`, and `study-language-onboarding-screen` with Tamagui semantic tokens.
 
 ## Files to Modify
 
 ```txt
-docs/tasks/45-dark-theme.md (update status to DONE, then move to docs/tasks/done/)
+apps/mobile/src/features/admin/components/admin-stat-card.tsx
+apps/mobile/src/features/decks/components/card-list.tsx
+apps/mobile/src/features/decks/components/deck-list-item.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
 ```
 
 ## Requirements
 
 ```txt
-1. Confirm zero hardcoded hex colors remain in apps/mobile/src (excluding generated files):
-   grep -roh "'#[0-9a-fA-F]\{3,8\}'\|\"#[0-9a-fA-F]\{3,8\}\"" apps/mobile/src \
-     --include="*.tsx" --include="*.ts" | grep -v generated
-
-2. Manually test all three modes on each platform:
-   - Light mode: all screens readable, correct colors.
-   - Dark mode: all screens readable, correct colors, no white flash on startup.
-   - System mode: follows device setting, switches in real time.
-
-3. Update epic status to DONE.
-4. Move docs/tasks/45-dark-theme.md to docs/tasks/done/45-dark-theme.md.
-```
-
-## Platforms to Test
-
-```txt
-- Android (expo run:android or Expo Go)
-- iOS (expo run:ios or Expo Go)
-- Web (pnpm mobile:web)
+- admin-stat-card.tsx: #666666 → appTextMuted
+- card-list.tsx: #667085 → appTextSecondary, #1a56db → appPrimary, #101828 → appText
+- deck-list-item.tsx: #e8f0fe → appInfoBg, #1a56db → appPrimary (3×), #ffffff → appCard,
+  #e4e7ec → appBorder (2×), #f2f4f7 → appSubtle, #344054 → appText,
+  #667085 → appTextSecondary, #b54708 → appWarning
+- study-language-onboarding-screen.tsx: one remaining #444444 → appText
 ```
 
 ## Commands to Run
@@ -1041,5 +1031,5 @@ pnpm build:web
 ## Expected Commit Message
 
 ```txt
-TASK-45.14 Close EPIC-45 Dark Theme
+TASK-45.14 Frontend: migrate remaining hardcoded colors to tokens
 ```

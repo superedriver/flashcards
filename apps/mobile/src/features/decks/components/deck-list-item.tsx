@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Platform, Pressable, useWindowDimensions, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DeckOrigin, type DecksPageQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -76,6 +77,7 @@ const TITLE_LINE_HEIGHT = 24
 
 function OwnFooter({ deckId }: { deckId: string }) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const dueCount = useDeckDueCount(deckId)
 
   return (
@@ -92,14 +94,14 @@ function OwnFooter({ deckId }: { deckId: string }) {
       {dueCount > 0 ? (
         <View
           style={{
-            backgroundColor: '#e8f0fe',
+            backgroundColor: theme.appInfoBg.get(),
             borderRadius: 8,
             flexShrink: 0,
             paddingHorizontal: 8,
             paddingVertical: 5,
           }}
         >
-          <AppText style={{ color: '#1a56db', fontSize: 11, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appPrimary.get(), fontSize: 11, fontWeight: '600' }}>
             {t('decks.learningCounters.due', { count: dueCount })}
           </AppText>
         </View>
@@ -112,10 +114,11 @@ function OwnFooter({ deckId }: { deckId: string }) {
 
 function ViewFooter() {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   return (
     <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'flex-end' }}>
-      <AppText style={{ color: '#1a56db', fontSize: 13, fontWeight: '600' }}>
+      <AppText style={{ color: theme.appPrimary.get(), fontSize: 13, fontWeight: '600' }}>
         {t('decks.sections.view')}
       </AppText>
     </View>
@@ -124,6 +127,7 @@ function ViewFooter() {
 
 export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckListItemProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { width } = useWindowDimensions()
 
@@ -138,8 +142,8 @@ export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckLis
       <View
         style={[
           {
-            backgroundColor: '#ffffff',
-            borderColor: '#e4e7ec',
+            backgroundColor: theme.appCard.get(),
+            borderColor: theme.appBorder.get(),
             borderRadius: 12,
             borderWidth: 1,
             boxShadow: '0 1px 3px rgba(16, 24, 40, 0.08)',
@@ -168,9 +172,9 @@ export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckLis
               {showOrigin ? (
                 <AppText
                   style={{
-                    backgroundColor: '#f2f4f7',
+                    backgroundColor: theme.appSubtle.get(),
                     borderRadius: 6,
-                    color: '#344054',
+                    color: theme.appText.get(),
                     flexShrink: 0,
                     fontSize: 11,
                     fontWeight: '700',
@@ -209,7 +213,7 @@ export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckLis
           </View>
 
           {section !== 'own' ? (
-            <View style={{ backgroundColor: '#e4e7ec', height: 1, marginBottom: 10 }} />
+            <View style={{ backgroundColor: theme.appBorder.get(), height: 1, marginBottom: 10 }} />
           ) : null}
 
           {section === 'own' ? (
@@ -221,7 +225,7 @@ export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckLis
 
           {section === 'group' ? (
             <View style={{ gap: 12 }}>
-              <AppText style={{ color: '#667085', fontSize: 13 }}>
+              <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 13 }}>
                 {t('decks.sections.sharedHint')}
               </AppText>
               <ViewFooter />
@@ -232,7 +236,7 @@ export function DeckListItem({ deck, layout = 'rail', section = 'own' }: DeckLis
 
           {section === 'noLanguage' ? (
             <View style={{ gap: 12 }}>
-              <AppText style={{ color: '#b54708', fontSize: 13, fontWeight: '600' }}>
+              <AppText style={{ color: theme.appWarning.get(), fontSize: 13, fontWeight: '600' }}>
                 {t('decks.sections.languageNotSelected')}
               </AppText>
               <ViewFooter />
