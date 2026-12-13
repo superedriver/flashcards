@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { ShareDeckForm } from '@/features/groups/components/share-deck-form'
@@ -10,6 +11,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function ShareDeckWithGroupScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { groupId } = useLocalSearchParams<{ groupId: string }>()
   const [selectedDeckId, setSelectedDeckId] = useState<string | null>(null)
@@ -60,7 +62,7 @@ export function ShareDeckWithGroupScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('groups.shareDeck.title')} />
-      <AppText style={{ color: '#666666', marginBottom: 12 }}>
+      <AppText style={{ color: theme.appTextMuted.get(), marginBottom: 12 }}>
         {t('groups.shareDeck.subtitle')}
       </AppText>
 

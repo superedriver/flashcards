@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { MyGroupsQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -14,6 +15,7 @@ type GroupListProps = {
 
 export function GroupList({ groups, onCreateGroup }: GroupListProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   return (
     <View style={{ gap: 8 }}>
@@ -29,8 +31,8 @@ export function GroupList({ groups, onCreateGroup }: GroupListProps) {
       ) : (
         <View
           style={{
-            backgroundColor: '#ffffff',
-            borderColor: '#e4e7ec',
+            backgroundColor: theme.appCard.get(),
+            borderColor: theme.appBorder.get(),
             borderRadius: 12,
             borderWidth: 1,
             overflow: 'hidden',
@@ -38,7 +40,9 @@ export function GroupList({ groups, onCreateGroup }: GroupListProps) {
         >
           {groups.map((group, index) => (
             <View key={group.id}>
-              {index > 0 ? <View style={{ backgroundColor: '#e4e7ec', height: 1 }} /> : null}
+              {index > 0 ? (
+                <View style={{ backgroundColor: theme.appBorder.get(), height: 1 }} />
+              ) : null}
               <GroupListItem group={group} />
             </View>
           ))}

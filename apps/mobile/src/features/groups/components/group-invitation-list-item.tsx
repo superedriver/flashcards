@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { MyGroupInvitationsQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -20,6 +21,7 @@ export function GroupInvitationListItem({
   onDecline,
 }: GroupInvitationListItemProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const groupName = invitation.groupName?.trim() || t('groups.invitations.unknownGroup')
   const invitedBy = invitation.invitedByEmail?.trim()
   const memberCount = invitation.memberCount
@@ -37,8 +39,8 @@ export function GroupInvitationListItem({
   return (
     <View
       style={{
-        backgroundColor: '#ffffff',
-        borderColor: '#e4e7ec',
+        backgroundColor: theme.appCard.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 12,
         borderWidth: 1,
         gap: 10,
@@ -49,25 +51,30 @@ export function GroupInvitationListItem({
         <View
           style={{
             alignItems: 'center',
-            backgroundColor: '#e8f0fe',
+            backgroundColor: theme.appInfoBg.get(),
             borderRadius: 10,
             height: 40,
             justifyContent: 'center',
             width: 40,
           }}
         >
-          <Ionicons color="#1a56db" name="people-outline" size={20} />
+          <Ionicons color={theme.appPrimary.get()} name="people-outline" size={20} />
         </View>
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
           <AppText numberOfLines={1} style={{ fontSize: 16, fontWeight: '700' }}>
             {groupName}
           </AppText>
           {invitedBy ? (
-            <AppText numberOfLines={1} style={{ color: '#667085', fontSize: 13 }}>
+            <AppText
+              numberOfLines={1}
+              style={{ color: theme.appTextSecondary.get(), fontSize: 13 }}
+            >
               {t('groups.invitations.invitedBy', { email: invitedBy })}
             </AppText>
           ) : null}
-          {stats ? <AppText style={{ color: '#98a2b3', fontSize: 13 }}>{stats}</AppText> : null}
+          {stats ? (
+            <AppText style={{ color: theme.appTextMuted.get(), fontSize: 13 }}>{stats}</AppText>
+          ) : null}
         </View>
       </View>
 
@@ -87,7 +94,9 @@ export function GroupInvitationListItem({
             onPress={() => onDecline(invitation.id)}
             style={{ opacity: isSubmitting ? 0.5 : 1, paddingHorizontal: 8, paddingVertical: 8 }}
           >
-            <AppText style={{ color: '#667085', fontSize: 15, fontWeight: '600' }}>
+            <AppText
+              style={{ color: theme.appTextSecondary.get(), fontSize: 15, fontWeight: '600' }}
+            >
               {t('groups.invitations.decline')}
             </AppText>
           </Pressable>
@@ -96,14 +105,14 @@ export function GroupInvitationListItem({
             disabled={isSubmitting}
             onPress={() => onAccept(invitation.id)}
             style={{
-              backgroundColor: '#1a56db',
+              backgroundColor: theme.appPrimary.get(),
               borderRadius: 8,
               opacity: isSubmitting ? 0.5 : 1,
               paddingHorizontal: 16,
               paddingVertical: 8,
             }}
           >
-            <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+            <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
               {isSubmitting ? t('groups.invitations.working') : t('groups.invitations.accept')}
             </AppText>
           </Pressable>

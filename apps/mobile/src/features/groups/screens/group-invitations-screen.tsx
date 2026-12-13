@@ -2,6 +2,7 @@ import type { ApolloCache } from '@apollo/client'
 import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import { GroupInvitationList } from '@/features/groups/components/group-invitation-list'
@@ -34,6 +35,7 @@ function removeInvitationFromCache(cache: ApolloCache, invitationId: string) {
 
 export function GroupInvitationsScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [submittingId, setSubmittingId] = useState<string | null>(null)
@@ -107,7 +109,7 @@ export function GroupInvitationsScreen() {
   return (
     <Screen scrollable>
       <PageTitle title={t('groups.invitations.title')} />
-      <AppText style={{ color: '#667085', marginBottom: 16 }}>
+      <AppText style={{ color: theme.appTextSecondary.get(), marginBottom: 16 }}>
         {t('groups.invitations.subtitle')}
       </AppText>
 

@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { getGraphqlErrorMessage } from '@/features/decks/utils/deck-form-utils'
 import {
@@ -20,6 +21,7 @@ type InviteUserFormProps = {
 
 export function InviteUserForm({ groupId, onSuccess }: InviteUserFormProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const [feedback, setFeedback] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const isSubmittingRef = useRef(false)
@@ -73,7 +75,9 @@ export function InviteUserForm({ groupId, onSuccess }: InviteUserFormProps) {
   return (
     <View style={{ gap: 12, marginBottom: 16 }}>
       <AppText style={{ fontSize: 16, fontWeight: '600' }}>{t('groups.inviteUser.title')}</AppText>
-      <AppText style={{ color: '#666666', fontSize: 14 }}>{t('groups.inviteUser.hint')}</AppText>
+      <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>
+        {t('groups.inviteUser.hint')}
+      </AppText>
       <Controller
         control={control}
         name="email"
@@ -94,7 +98,7 @@ export function InviteUserForm({ groupId, onSuccess }: InviteUserFormProps) {
       <FormFieldError message={errors.email?.message} />
       {errorMessage ? <ErrorState message={errorMessage} /> : null}
       {feedback ? (
-        <AppText style={{ color: '#2e7d32', fontWeight: '600' }}>{feedback}</AppText>
+        <AppText style={{ color: theme.appSuccess.get(), fontWeight: '600' }}>{feedback}</AppText>
       ) : null}
       <AppButton disabled={loading} onPress={() => void onSubmit()}>
         {loading ? t('groups.inviteUser.sending') : t('groups.inviteUser.submit')}

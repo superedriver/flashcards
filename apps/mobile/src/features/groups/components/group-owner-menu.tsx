@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal, Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 
@@ -12,6 +13,7 @@ type GroupOwnerMenuProps = {
 
 export function GroupOwnerMenu({ groupId }: GroupOwnerMenuProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [open, setOpen] = useState(false)
 
@@ -29,7 +31,7 @@ export function GroupOwnerMenu({ groupId }: GroupOwnerMenuProps) {
           width: 28,
         }}
       >
-        <Ionicons color="#667085" name="ellipsis-vertical" size={16} />
+        <Ionicons color={theme.appTextSecondary.get()} name="ellipsis-vertical" size={16} />
       </Pressable>
 
       <Modal animationType="fade" transparent visible={open} onRequestClose={() => setOpen(false)}>
@@ -45,7 +47,7 @@ export function GroupOwnerMenu({ groupId }: GroupOwnerMenuProps) {
           <Pressable
             onPress={(event) => event.stopPropagation()}
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: theme.appCard.get(),
               borderRadius: 12,
               overflow: 'hidden',
               paddingVertical: 8,
@@ -76,7 +78,9 @@ export function GroupOwnerMenu({ groupId }: GroupOwnerMenuProps) {
               onPress={() => setOpen(false)}
               style={{ paddingHorizontal: 16, paddingVertical: 14 }}
             >
-              <AppText style={{ color: '#667085', fontSize: 16 }}>{t('common.cancel')}</AppText>
+              <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 16 }}>
+                {t('common.cancel')}
+              </AppText>
             </Pressable>
           </Pressable>
         </Pressable>

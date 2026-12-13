@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { GroupForm } from '@/features/groups/components/group-form'
 import { getGraphqlErrorMessage, optionalText } from '@/features/decks/utils/deck-form-utils'
@@ -12,6 +13,7 @@ import { PageTitle, Screen } from '@/ui/components'
 
 export function CreateGroupScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const isSubmittingRef = useRef(false)
@@ -56,7 +58,7 @@ export function CreateGroupScreen() {
     <Screen scrollable>
       <View style={{ maxWidth: 560, width: '100%' }}>
         <PageTitle title={t('groups.createGroup.title')} />
-        <AppText style={{ color: '#667085', marginBottom: 16 }}>
+        <AppText style={{ color: theme.appTextSecondary.get(), marginBottom: 16 }}>
           {t('groups.createGroup.subtitle')}
         </AppText>
         <GroupForm

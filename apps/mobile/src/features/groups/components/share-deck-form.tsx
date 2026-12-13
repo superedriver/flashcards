@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import type { MyDecksQuery } from '@/graphql/generated'
 import { EmptyState, ErrorState } from '@/ui/components'
@@ -23,10 +24,13 @@ export function ShareDeckForm({
   selectedDeckId,
 }: ShareDeckFormProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   return (
     <View style={{ gap: 12 }}>
-      <AppText style={{ color: '#666666' }}>{t('groups.shareDeck.viewOnlyHint')}</AppText>
+      <AppText style={{ color: theme.appTextMuted.get() }}>
+        {t('groups.shareDeck.viewOnlyHint')}
+      </AppText>
 
       {decks.length === 0 ? (
         <EmptyState
@@ -42,7 +46,7 @@ export function ShareDeckForm({
             <Pressable key={deck.id} onPress={() => onSelectDeck(deck.id)}>
               <AppCard
                 style={{
-                  borderColor: isSelected ? '#1976d2' : undefined,
+                  borderColor: isSelected ? theme.appPrimary.get() : undefined,
                   borderWidth: isSelected ? 2 : 0,
                   gap: 8,
                   marginBottom: 12,
@@ -51,7 +55,7 @@ export function ShareDeckForm({
               >
                 <AppText style={{ fontSize: 16, fontWeight: '600' }}>{deck.title}</AppText>
                 {deck.description ? (
-                  <AppText style={{ color: '#666666' }}>{deck.description}</AppText>
+                  <AppText style={{ color: theme.appTextMuted.get() }}>{deck.description}</AppText>
                 ) : null}
               </AppCard>
             </Pressable>
@@ -60,7 +64,7 @@ export function ShareDeckForm({
       )}
 
       {feedback ? (
-        <AppText style={{ color: '#2e7d32', fontWeight: '600' }}>{feedback}</AppText>
+        <AppText style={{ color: theme.appSuccess.get(), fontWeight: '600' }}>{feedback}</AppText>
       ) : null}
       {errorMessage ? <ErrorState message={errorMessage} /> : null}
     </View>

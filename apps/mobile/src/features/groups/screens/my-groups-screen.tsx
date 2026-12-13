@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { GroupActionCard } from '@/features/groups/components/group-action-card'
 import { GroupList } from '@/features/groups/components/group-list'
@@ -11,13 +12,14 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function MyGroupsScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { data, error, loading, refetch } = useMyGroupsQuery()
 
   return (
     <Screen scrollable>
       <PageTitle title={t('groups.myGroups.title')} />
-      <AppText style={{ color: '#667085', marginBottom: 16 }}>
+      <AppText style={{ color: theme.appTextSecondary.get(), marginBottom: 16 }}>
         {t('groups.myGroups.subtitle')}
       </AppText>
 
@@ -58,8 +60,15 @@ export function MyGroupsScreen() {
           paddingHorizontal: 12,
         }}
       >
-        <Ionicons color="#98a2b3" name="shield-outline" size={14} />
-        <AppText style={{ color: '#98a2b3', flexShrink: 1, fontSize: 12, textAlign: 'center' }}>
+        <Ionicons color={theme.appTextMuted.get()} name="shield-outline" size={14} />
+        <AppText
+          style={{
+            color: theme.appTextMuted.get(),
+            flexShrink: 1,
+            fontSize: 12,
+            textAlign: 'center',
+          }}
+        >
           {t('groups.myGroups.viewOnlyNote')}
         </AppText>
       </View>

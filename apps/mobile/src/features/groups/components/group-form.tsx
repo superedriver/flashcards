@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import {
   GROUP_DESCRIPTION_MAX_LENGTH,
@@ -38,6 +39,7 @@ export function GroupForm({
   submittingLabel,
 }: GroupFormProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const isSubmittingRef = useRef(false)
   const groupFormSchema = useMemo(() => createGroupFormSchema(t), [t])
   const resolvedCancelLabel = cancelLabel ?? t('common.cancel')
@@ -79,8 +81,8 @@ export function GroupForm({
     <View style={{ gap: 12 }}>
       <View
         style={{
-          backgroundColor: '#ffffff',
-          borderColor: '#e4e7ec',
+          backgroundColor: theme.appCard.get(),
+          borderColor: theme.appBorder.get(),
           borderRadius: 12,
           borderWidth: 1,
           gap: 12,
@@ -142,14 +144,14 @@ export function GroupForm({
             disabled={!canSubmit}
             onPress={() => void handleFormSubmit()}
             style={{
-              backgroundColor: '#1a56db',
+              backgroundColor: theme.appPrimary.get(),
               borderRadius: 8,
               opacity: canSubmit ? 1 : 0.45,
               paddingHorizontal: 16,
               paddingVertical: 10,
             }}
           >
-            <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+            <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
               {isSubmitting ? (submittingLabel ?? `${submitLabel}...`) : submitLabel}
             </AppText>
           </Pressable>
@@ -163,7 +165,7 @@ export function GroupForm({
           onPress={onCancel}
           style={{ alignSelf: 'flex-start', opacity: isSubmitting ? 0.5 : 1, paddingVertical: 4 }}
         >
-          <AppText style={{ color: '#667085', fontSize: 15, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15, fontWeight: '600' }}>
             {resolvedCancelLabel}
           </AppText>
         </Pressable>
