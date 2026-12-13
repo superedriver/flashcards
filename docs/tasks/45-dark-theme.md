@@ -907,7 +907,7 @@ TASK-45.12 Frontend: migrate Admin feature to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

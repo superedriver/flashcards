@@ -1,6 +1,9 @@
 import { Ionicons } from '@expo/vector-icons'
+import { StatusBar } from 'expo-status-bar'
 import { Redirect, Tabs, router } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { useColorScheme } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { useAuthGate } from '@/features/auth/hooks/use-auth-gate'
@@ -19,9 +22,11 @@ function TabBarIcon({
   name: TabIconName
   outlineName: TabIconName
 }) {
+  const theme = useTheme()
+
   return (
     <Ionicons
-      color={focused ? '#1976d2' : '#666666'}
+      color={focused ? theme.appPrimary.get() : theme.appTextMuted.get()}
       name={focused ? name : outlineName}
       size={22}
     />
@@ -30,6 +35,8 @@ function TabBarIcon({
 
 export default function TabsLayout() {
   const { t } = useTranslation()
+  const theme = useTheme()
+  const colorScheme = useColorScheme()
   const { user } = useAuth()
   const gate = useAuthGate('protected')
   const onboardingGate = useStudyLanguageOnboardingGate('protected')
@@ -52,64 +59,70 @@ export default function TabsLayout() {
   }
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: true,
-        headerTitleAlign: 'center',
-        headerTitle: isBlocked ? t('common.tabs.profile') : () => <StudyLanguageSelector />,
-        tabBarActiveTintColor: '#1976d2',
-        tabBarInactiveTintColor: '#666666',
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          headerShown: false,
-          href: isBlocked ? null : undefined,
-          title: t('common.tabs.home'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon focused={focused} name="home" outlineName="home-outline" />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="decks"
-        listeners={{
-          tabPress: (event) => {
-            // Always open the decks list (do not restore a nested deck detail stack).
-            event.preventDefault()
-            router.navigate('/decks')
-          },
-        }}
-        options={{
-          href: isBlocked ? null : undefined,
-          title: t('common.tabs.decks'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon focused={focused} name="albums" outlineName="albums-outline" />
-          ),
-        }}
-      />
-      <Tabs.Screen name="public" options={{ href: null }} />
-      <Tabs.Screen name="preview" options={{ href: null }} />
-      <Tabs.Screen name="groups" options={{ href: null }} />
-      <Tabs.Screen name="lessons" options={{ headerShown: false, href: null }} />
-      <Tabs.Screen
-        name="change-password"
-        options={{
+    <>
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+      <Tabs
+        screenOptions={{
           headerShown: true,
-          href: null,
-          title: t('profile.changePassword.title'),
+          headerStyle: { backgroundColor: theme.appBackground.get() },
+          headerTintColor: theme.appText.get(),
+          headerTitleAlign: 'center',
+          headerTitle: isBlocked ? t('common.tabs.profile') : () => <StudyLanguageSelector />,
+          tabBarActiveTintColor: theme.appPrimary.get(),
+          tabBarInactiveTintColor: theme.appTextMuted.get(),
+          tabBarStyle: { backgroundColor: theme.appBackground.get() },
         }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: t('common.tabs.profile'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon focused={focused} name="person" outlineName="person-outline" />
-          ),
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            headerShown: false,
+            href: isBlocked ? null : undefined,
+            title: t('common.tabs.home'),
+            tabBarIcon: ({ focused }) => (
+              <TabBarIcon focused={focused} name="home" outlineName="home-outline" />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="decks"
+          listeners={{
+            tabPress: (event) => {
+              // Always open the decks list (do not restore a nested deck detail stack).
+              event.preventDefault()
+              router.navigate('/decks')
+            },
+          }}
+          options={{
+            href: isBlocked ? null : undefined,
+            title: t('common.tabs.decks'),
+            tabBarIcon: ({ focused }) => (
+              <TabBarIcon focused={focused} name="albums" outlineName="albums-outline" />
+            ),
+          }}
+        />
+        <Tabs.Screen name="public" options={{ href: null }} />
+        <Tabs.Screen name="preview" options={{ href: null }} />
+        <Tabs.Screen name="groups" options={{ href: null }} />
+        <Tabs.Screen name="lessons" options={{ headerShown: false, href: null }} />
+        <Tabs.Screen
+          name="change-password"
+          options={{
+            headerShown: true,
+            href: null,
+            title: t('profile.changePassword.title'),
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: t('common.tabs.profile'),
+            tabBarIcon: ({ focused }) => (
+              <TabBarIcon focused={focused} name="person" outlineName="person-outline" />
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   )
 }
