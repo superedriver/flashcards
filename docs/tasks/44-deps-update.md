@@ -1140,3 +1140,35 @@ Added `DATABASE_URL` as a job-level env variable with a mock PostgreSQL URL. Pri
 ```txt
 TASK-44.17 CI: add DATABASE_URL env for Prisma steps
 ```
+
+---
+
+# TASK-44.18 CI: build SRS package before lint
+
+## Status
+
+DONE
+
+## Goal
+
+Fix CI failure: 45 lint errors because `@flashcards/srs` types were not resolved during `pnpm lint`.
+
+## Root Cause
+
+ESLint uses type-aware rules that import types from `@flashcards/srs`. The package must be compiled before lint runs. In CI, `pnpm --filter @flashcards/srs build` was not present.
+
+## Fix
+
+Added `Build SRS package` step (`pnpm --filter @flashcards/srs build`) in `.github/workflows/ci.yml` before `Format check` and `Lint`.
+
+## Files Modified
+
+```txt
+.github/workflows/ci.yml
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.18 CI: build SRS package before lint
+```

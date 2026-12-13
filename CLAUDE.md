@@ -108,23 +108,9 @@ Active epic: `docs/tasks/43-resend-email-provider.md`. Completed epics: `docs/ta
 
 ---
 
-## Pre-commit Checks by Task Type
+## Pre-commit Checks
 
-Run these before every commit. ESLint requires a generated Prisma client — always run `db:generate` before `lint`.
-
-**Any task (minimum):**
-
-```bash
-pnpm db:generate && pnpm format:check && pnpm lint && pnpm build:api && pnpm mobile:typecheck && pnpm test
-```
-
-**Backend task:** `pnpm db:generate && pnpm build:api && pnpm format:check && pnpm lint`
-
-**Backend + Prisma change:** add `pnpm db:validate` before `db:generate`
-
-**Frontend task:** `pnpm mobile:typecheck && pnpm format:check && pnpm lint`
-
-**Release / deployment task:** all of the above + `pnpm build:web`
+Before every commit — read `.github/workflows/ci.yml` and run every step in the exact order listed there. Do not use a memorized list — always read the file.
 
 ---
 

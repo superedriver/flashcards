@@ -35,6 +35,9 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter @flashcards/api db:generate
 
+      - name: Build SRS package
+        run: pnpm --filter @flashcards/srs build
+
       - name: Format check
         run: pnpm format:check
 
