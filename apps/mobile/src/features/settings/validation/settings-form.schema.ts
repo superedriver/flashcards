@@ -1,8 +1,11 @@
 import type { TFunction } from 'i18next'
 import { z } from 'zod'
 
+import { ThemePreference } from '@/graphql/generated'
+
 export function createSettingsFormSchema(t: TFunction) {
   return z.object({
+    themePreference: z.nativeEnum(ThemePreference),
     interfaceLocale: z.enum(['en', 'uk'], {
       error: t('settings.validation.interfaceLocale'),
     }),

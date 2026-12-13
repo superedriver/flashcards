@@ -394,7 +394,7 @@ TASK-45.03 Frontend: wire themePreference to TamaguiProvider with AsyncStorage p
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

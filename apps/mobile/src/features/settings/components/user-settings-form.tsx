@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
@@ -11,6 +11,7 @@ import { LessonSizeField } from '@/features/settings/components/lesson-size-fiel
 import { NativeLanguageField } from '@/features/settings/components/native-language-field'
 import { ReminderTimeField } from '@/features/settings/components/reminder-time-field'
 import { SettingsSectionCard } from '@/features/settings/components/settings-section-card'
+import { ThemePreferenceField } from '@/features/settings/components/theme-preference-field'
 import { TimezoneField } from '@/features/settings/components/timezone-field'
 import {
   createSettingsFormSchema,
@@ -18,7 +19,11 @@ import {
   type SettingsFormValues,
 } from '@/features/settings/validation/settings-form.schema'
 import type { UpdateSettingsInput } from '@/graphql/generated'
-import { useMySettingsQuery, useUpdateMySettingsMutation } from '@/graphql/generated'
+import {
+  ThemePreference,
+  useMySettingsQuery,
+  useUpdateMySettingsMutation,
+} from '@/graphql/generated'
 import { getCurrentLocale, setAppLocale } from '@/i18n'
 import { persistLocale } from '@/i18n/locale-storage'
 import { AppText } from '@/ui/primitives'
@@ -46,6 +51,7 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
     reset,
   } = useForm<SettingsFormValues>({
     defaultValues: {
+      themePreference: ThemePreference.System,
       interfaceLocale: getCurrentLocale(),
       lessonSize: 20,
       nativeLanguage: '',
@@ -64,6 +70,7 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
     }
 
     reset({
+      themePreference: settings.themePreference,
       interfaceLocale: settings.interfaceLocale === 'uk' ? 'uk' : 'en',
       lessonSize: settings.lessonSize,
       nativeLanguage: settings.nativeLanguage,
@@ -133,6 +140,19 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
           {t('settings.preferences')}
         </AppText>
         <SettingsSectionCard>
+          <Controller
+            control={control}
+            name="themePreference"
+            render={({ field: { onChange, value } }) => (
+              <ThemePreferenceField
+                value={value}
+                onCommit={(preference) => {
+                  onChange(preference)
+                  void commit({ themePreference: preference })
+                }}
+              />
+            )}
+          />
           <InterfaceLocaleField
             control={control}
             errors={errors}

@@ -6,6 +6,12 @@ export const settingsEn = {
   loadError: 'Could not load settings.',
   saveError: 'Could not save settings.',
   fields: {
+    themePreference: {
+      label: 'Theme',
+      optionSystem: 'System',
+      optionLight: 'Light',
+      optionDark: 'Dark',
+    },
     interfaceLocale: {
       label: 'Interface language',
       optionEn: 'English',
