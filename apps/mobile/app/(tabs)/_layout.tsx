@@ -26,7 +26,7 @@ function TabBarIcon({
 
   return (
     <Ionicons
-      color={focused ? theme.appPrimary.get() : theme.appTextMuted.get()}
+      color={focused ? theme.appLink.get() : theme.appTextMuted.get()}
       name={focused ? name : outlineName}
       size={22}
     />
@@ -68,9 +68,12 @@ export default function TabsLayout() {
           headerTintColor: theme.appText.get(),
           headerTitleAlign: 'center',
           headerTitle: isBlocked ? t('common.tabs.profile') : () => <StudyLanguageSelector />,
-          tabBarActiveTintColor: theme.appPrimary.get(),
+          tabBarActiveTintColor: theme.appLink.get(),
           tabBarInactiveTintColor: theme.appTextMuted.get(),
-          tabBarStyle: { backgroundColor: theme.appBackground.get() },
+          tabBarStyle: {
+            backgroundColor: theme.appBackground.get(),
+            borderTopColor: theme.appBorder.get(),
+          },
         }}
       >
         <Tabs.Screen

@@ -1338,6 +1338,41 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
+# TASK-45.24 Frontend: fix tab bar active color and border in dark theme
+
+## Status
+
+DONE
+
+## Context
+
+Tab bar had two issues:
+
+1. Active tab used appPrimary (#2563eb) — not visible enough on dark background. appLink (#60a5fa in dark) is more readable.
+2. Top border color was not set — browser/OS default was used instead of appBorder.
+
+## Files to Modify
+
+```txt
+apps/mobile/app/(tabs)/_layout.tsx
+```
+
+## Requirements
+
+```txt
+- tabBarActiveTintColor: theme.appLink.get() (was appPrimary).
+- TabBarIcon: use appLink for focused color (was appPrimary).
+- tabBarStyle: add borderTopColor: theme.appBorder.get().
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.24 Frontend: fix tab bar active color and border in dark theme
+```
+
+---
+
 # TASK-45.23 Frontend: fix AppText default color on web and auth header theme
 
 ## Status
