@@ -1338,6 +1338,39 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
+# TASK-45.22 Frontend: redesign theme preference segmented control with icons
+
+## Status
+
+DONE
+
+## Context
+
+The theme preference field showed three plain text buttons with a solid blue active state. The new design uses icon + label cards where the active option is highlighted by a subtle background and primary-colored icon — no bright blue fill.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/components/theme-preference-field.tsx
+```
+
+## Requirements
+
+```txt
+- Each option: Ionicons icon (monitor-outline / sunny-outline / moon-outline) above label text.
+- Active: appSubtle background, appBorder border (1.5px), appPrimary icon, appText label (600).
+- Inactive: appCard background, appBorder border (1px), appTextMuted icon and label (400).
+- Press feedback via opacity.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.22 Frontend: redesign theme preference segmented control with icons
+```
+
+---
+
 # TASK-45.21 Frontend: update color palette to Slate + Blue (Tailwind-based)
 
 ## Status

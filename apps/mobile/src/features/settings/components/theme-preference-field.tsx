@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
@@ -11,15 +12,33 @@ type ThemePreferenceFieldProps = {
   onCommit: (value: ThemePreference) => void | Promise<void>
 }
 
+type Option = {
+  value: ThemePreference
+  label: string
+  icon: React.ComponentProps<typeof Ionicons>['name']
+}
+
 export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldProps) {
   const { t } = useTranslation()
   const theme = useTheme()
   const { setThemePreference } = useThemePreference()
 
-  const options: Array<{ value: ThemePreference; label: string }> = [
-    { value: ThemePreference.System, label: t('settings.fields.themePreference.optionSystem') },
-    { value: ThemePreference.Light, label: t('settings.fields.themePreference.optionLight') },
-    { value: ThemePreference.Dark, label: t('settings.fields.themePreference.optionDark') },
+  const options: Option[] = [
+    {
+      value: ThemePreference.System,
+      label: t('settings.fields.themePreference.optionSystem'),
+      icon: 'desktop-outline',
+    },
+    {
+      value: ThemePreference.Light,
+      label: t('settings.fields.themePreference.optionLight'),
+      icon: 'sunny-outline',
+    },
+    {
+      value: ThemePreference.Dark,
+      label: t('settings.fields.themePreference.optionDark'),
+      icon: 'moon-outline',
+    },
   ]
 
   return (
@@ -40,20 +59,28 @@ export function ThemePreferenceField({ value, onCommit }: ThemePreferenceFieldPr
                 void setThemePreference(option.value)
                 onCommit(option.value)
               }}
-              style={{
-                backgroundColor: isSelected ? theme.appPrimary.get() : theme.appCard.get(),
-                borderColor: isSelected ? theme.appPrimary.get() : theme.appBorder.get(),
-                borderRadius: 8,
-                borderWidth: 1,
+              style={({ pressed }) => ({
+                alignItems: 'center',
+                backgroundColor: isSelected ? theme.appInfoBg.get() : theme.appCard.get(),
+                borderColor: isSelected ? theme.appLink.get() : theme.appBorder.get(),
+                borderRadius: 10,
+                borderWidth: isSelected ? 2 : 1,
                 flex: 1,
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-              }}
+                gap: 6,
+                opacity: pressed ? 0.75 : 1,
+                paddingVertical: 12,
+              })}
             >
+              <Ionicons
+                name={option.icon}
+                size={22}
+                color={isSelected ? theme.appLink.get() : theme.appTextMuted.get()}
+              />
               <AppText
                 style={{
-                  color: isSelected ? theme.appPrimaryText.get() : theme.appText.get(),
-                  fontWeight: isSelected ? '700' : '500',
+                  color: isSelected ? theme.appLink.get() : theme.appTextMuted.get(),
+                  fontSize: 13,
+                  fontWeight: isSelected ? '600' : '400',
                   textAlign: 'center',
                 }}
               >
