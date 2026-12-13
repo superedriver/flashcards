@@ -1,0 +1,1045 @@
+# EPIC-45 Dark Theme
+
+## Epic Goal
+
+Add full dark theme support to the mobile app. Users can choose Light, Dark, or System (follows device setting) in the Settings screen. The chosen preference is saved in both the backend and AsyncStorage. All 410 hardcoded hex colors across the codebase are replaced with Tamagui semantic tokens so every screen responds correctly to the active theme.
+
+## Scope
+
+```txt
+- Extend Tamagui config with custom semantic color tokens for light and dark themes
+- Wire themePreference from backend settings to TamaguiProvider
+- Persist chosen theme in AsyncStorage to prevent flash on startup and support offline use
+- Add ThemePreferenceField to the Settings form
+- Migrate all hardcoded hex colors in mobile/src to Tamagui tokens — feature by feature
+- Fix tab bar, navigation header, and StatusBar colors
+```
+
+## This Epic Does Not Include
+
+```txt
+- Backend schema changes — ThemePreference enum and themePreference field already exist in Prisma and GraphQL
+- Theming of the Admin panel beyond migrating its hardcoded colors
+- Custom per-screen theme overrides
+- Animated theme transitions
+```
+
+## Epic Status
+
+IN PROGRESS
+
+## Related Documents
+
+Cursor must read these documents before working on this epic:
+
+```txt
+docs/architecture.md
+docs/backend-clean-architecture.md
+docs/tasks/README.md
+docs/tasks/cursor-task-template.md
+```
+
+## Epic Rules
+
+```txt
+- Each task must have one commit.
+- Commit format: TASK-45.XX <task title>
+- Each commit must include both the code change and the updated epic doc (task status set to DONE).
+- Do not push to remote.
+- Do not add Claude as co-author.
+```
+
+## Color Token Reference
+
+All custom semantic tokens added in TASK-45.01. Used by all subsequent migration tasks.
+
+| Token            | Light   | Dark    | Usage                              |
+| ---------------- | ------- | ------- | ---------------------------------- |
+| appBackground    | #ffffff | #111827 | Screen / page background           |
+| appText          | #111111 | #f9fafb | Primary text                       |
+| appPrimary       | #1a56db | #2563eb | Primary action color               |
+| appPrimaryText   | #ffffff | #ffffff | Text on primary buttons            |
+| appTextSecondary | #667085 | #9ba8ba | Secondary / label text             |
+| appTextMuted     | #6b7280 | #9ca3af | Muted / hint text (≥4.5:1 WCAG AA) |
+| appError         | #b00020 | #f87171 | Error text and icons               |
+| appSuccess       | #2e7d32 | #4ade80 | Success text and icons             |
+| appWarning       | #b54708 | #fbbf24 | Warning text and icons             |
+| appCard          | #ffffff | #1f2937 | Card / surface background          |
+| appSubtle        | #f2f4f7 | #374151 | Subtle background, pressed states  |
+| appBorder        | #e4e7ec | #374151 | Borders and dividers               |
+| appErrorBg       | #fef3f2 | #450a0a | Error badge / alert background     |
+| appSuccessBg     | #dcfce7 | #14532d | Success badge / alert background   |
+| appWarningBg     | #fef3c7 | #451a03 | Warning badge / alert background   |
+| appInfoBg        | #e8f0fe | #1e3a5f | Info badge / alert background      |
+| appInfoText      | #1565c0 | #60a5fa | Info text color                    |
+| appLink          | #2563eb | #60a5fa | Link / interactive text            |
+
+## Theme Switching Rules
+
+- **Priority:** local optimistic state > backend value (after successful mutation, AsyncStorage is updated).
+- **Offline changes:** applied immediately to local state and AsyncStorage; mutation retried when online.
+- **Account switch (logout):** clear theme from AsyncStorage; fall back to SYSTEM until new user's settings load.
+- **Flash prevention:** `TamaguiAppProvider` reads AsyncStorage asynchronously before rendering children, the same way `I18nProvider` reads locale. Return `null` while loading.
+- **System tracking:** `useColorScheme()` from React Native is reactive — no restart needed.
+
+---
+
+# TASK-45.00 Docs: open EPIC-45 Dark Theme
+
+## Status
+
+TODO
+
+## Context
+
+EPIC-44 (dependency updates) is complete and moved to done/. The next planned epic is EPIC-45: add full dark theme support to the mobile app.
+
+## Goal
+
+Create this epic doc (`docs/tasks/45-dark-theme.md`) and commit it together with the cleanup of stale task files left over from EPIC-44.
+
+## Files to Create
+
+```txt
+docs/tasks/45-dark-theme.md
+```
+
+## Files to Modify
+
+```txt
+None
+```
+
+## Requirements
+
+```txt
+1. Create docs/tasks/45-dark-theme.md with full epic doc (this file).
+2. Include the two cleanup changes in the same commit:
+   - docs/tasks/42-bug-fixes.md removed from docs/tasks/ (duplicate; already in docs/tasks/done/)
+   - docs/tasks/44-deps-update.md moved to docs/tasks/done/44-deps-update.md
+```
+
+## Commands to Run
+
+```bash
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.00 Docs: open EPIC-45 Dark Theme
+```
+
+---
+
+# TASK-45.01 Frontend: extend Tamagui config with custom semantic tokens
+
+## Status
+
+TODO
+
+## Context
+
+`tamagui.config.ts` uses `defaultConfig` from `@tamagui/config/v5` with no custom tokens. The existing `src/ui/theme.ts` defines two tokens (`appBackground`, `appText`) as plain constants — they are never connected to Tamagui and must be removed.
+
+Tamagui v3 does not export `createTheme()`. Themes are plain objects spread into `createTamagui({ themes: {...} })`. Custom keys added to `light` and `dark` themes are automatically available as token props (`bg="$appCard"`) and via `useTheme()`.
+
+## Goal
+
+Extend `tamagui.config.ts` with 18 custom semantic tokens for light and dark themes (see Color Token Reference table above). Remove `src/ui/theme.ts`.
+
+## Files to Create
+
+```txt
+None
+```
+
+## Files to Modify
+
+```txt
+apps/mobile/tamagui.config.ts
+```
+
+## Files to Delete
+
+```txt
+apps/mobile/src/ui/theme.ts
+```
+
+## Requirements
+
+```txt
+1. In tamagui.config.ts, replace the one-liner with an explicit createTamagui call:
+
+   import { defaultConfig } from '@tamagui/config/v5'
+   import { createTamagui } from 'tamagui'
+
+   const tamaguiConfig = createTamagui({
+     ...defaultConfig,
+     themes: {
+       ...defaultConfig.themes,
+       light: {
+         ...defaultConfig.themes.light,
+         appBackground: '#ffffff',
+         appText: '#111111',
+         // ... all tokens from Color Token Reference (light column)
+       },
+       dark: {
+         ...defaultConfig.themes.dark,
+         appBackground: '#111827',
+         appText: '#f9fafb',
+         // ... all tokens from Color Token Reference (dark column)
+       },
+     },
+   })
+
+2. Delete apps/mobile/src/ui/theme.ts.
+3. Remove any imports of theme.ts from other files (there are none — it was a dead stub).
+4. The TamaguiCustomConfig interface extension already in the file ensures TypeScript picks up the new tokens automatically.
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only — no backend changes.
+- Do not change token names from the Color Token Reference table.
+- Do not remove or override any existing defaultConfig.themes keys.
+```
+
+## Acceptance Criteria
+
+```txt
+- tamagui.config.ts compiles without errors.
+- src/ui/theme.ts is deleted.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.01 Frontend: extend Tamagui config with custom semantic tokens
+```
+
+---
+
+# TASK-45.02 Frontend: add themePreference to GraphQL settings query and mutation
+
+## Status
+
+TODO
+
+## Context
+
+`themePreference` exists on the backend (`UserSettingsType`, `UpdateSettingsInput`) but is not included in the frontend's `settings.graphql` query or mutation. The generated hooks do not expose it yet.
+
+## Goal
+
+Add `themePreference` to `MySettings` query and `UpdateMySettings` mutation. Run codegen to regenerate types.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/graphql/settings.graphql
+```
+
+## Requirements
+
+```txt
+1. Add themePreference to MySettings query selection set.
+2. Add themePreference to UpdateMySettings mutation selection set.
+3. Run codegen — the generated schema.ts will update automatically.
+```
+
+## Commands to Run
+
+```bash
+pnpm --filter @flashcards/mobile codegen
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.02 Frontend: add themePreference to GraphQL settings query and mutation
+```
+
+---
+
+# TASK-45.03 Frontend: wire themePreference to TamaguiProvider with AsyncStorage persistence
+
+## Status
+
+TODO
+
+## Context
+
+`TamaguiProvider` hardcodes `defaultTheme="light"`. Theme switching must work at runtime without remounting the tree. The correct Tamagui v3 approach is `<Theme name={resolvedTheme}>` wrapping children inside the provider.
+
+Theme must be persisted in AsyncStorage so:
+
+- No flash of light theme on startup.
+- Theme works offline.
+- After logout, AsyncStorage is cleared and theme falls back to SYSTEM.
+
+The pattern follows `I18nProvider`: read AsyncStorage asynchronously, return `null` while loading, then render children.
+
+## Goal
+
+Create `useResolvedTheme` hook and update `TamaguiAppProvider` to use `<Theme>` wrapper with AsyncStorage persistence.
+
+## Files to Create
+
+```txt
+apps/mobile/src/features/settings/storage/theme-preference-storage.ts
+apps/mobile/src/features/settings/hooks/use-resolved-theme.ts
+```
+
+## Files to Modify
+
+```txt
+apps/mobile/src/ui/tamagui-provider.tsx
+apps/mobile/src/features/auth/components/auth-provider.tsx (or wherever logout is handled — add clearPersistedTheme call)
+```
+
+## Requirements
+
+```txt
+1. Create theme-preference-storage.ts following the pattern of locale-storage.ts:
+   - THEME_STORAGE_KEY = 'flashcards.themePreference'
+   - getPersistedThemePreference(): Promise<'LIGHT' | 'DARK' | 'SYSTEM' | null>
+   - persistThemePreference(value: 'LIGHT' | 'DARK' | 'SYSTEM'): Promise<void>
+   - clearPersistedThemePreference(): Promise<void>
+
+2. Create use-resolved-theme.ts hook:
+   - Reads AsyncStorage on mount (async).
+   - Returns { resolvedTheme: 'light' | 'dark', isLoading: boolean, setThemePreference }.
+   - resolvedTheme is derived from:
+       a. Local optimistic state (set immediately on user change).
+       b. Falls back to AsyncStorage value on mount.
+       c. Falls back to SYSTEM (useColorScheme() from react-native) when neither is set or value is 'SYSTEM'.
+   - setThemePreference(pref: 'LIGHT' | 'DARK' | 'SYSTEM'):
+       • Updates local state immediately (optimistic).
+       • Writes to AsyncStorage immediately.
+   - useColorScheme() is reactive — system changes apply without restart.
+
+3. Update tamagui-provider.tsx:
+   - Use useResolvedTheme hook.
+   - Return null while isLoading (prevents flash).
+   - Wrap children in <Theme name={resolvedTheme}> inside TamaguiProvider.
+   - Remove hardcoded defaultTheme="light".
+   - Export setThemePreference from the provider via React context so other parts of the app can call it.
+
+4. On logout: call clearPersistedThemePreference() so the next user starts from SYSTEM.
+   Find the logout handler and add the call there.
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only.
+- AsyncStorage key must follow the pattern: 'flashcards.<name>'.
+- Do not store theme in Zustand or Apollo cache — AsyncStorage + local React state is sufficient.
+- setThemePreference must update local state before the mutation resolves (optimistic).
+```
+
+## Acceptance Criteria
+
+```txt
+- Reloading the app applies the previously chosen theme without flash.
+- Switching to Dark in settings takes effect immediately without page reload.
+- Switching system theme while app is open updates the theme when SYSTEM is selected.
+- After logout, theme resets to system default.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Manual Checks
+
+```txt
+- Open app — no flash of light theme before dark theme applies.
+- Switch to Dark — theme changes immediately.
+- Reload app — dark theme persists.
+- Log out and log in as different user — theme resets to system default.
+- Select System — toggling device dark mode updates the app theme in real time.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.03 Frontend: wire themePreference to TamaguiProvider with AsyncStorage persistence
+```
+
+---
+
+# TASK-45.04 Frontend: add ThemePreferenceField to Settings form
+
+## Status
+
+TODO
+
+## Context
+
+The Settings form (`user-settings-form.tsx`) does not have a theme selector. After TASK-45.02 and TASK-45.03, `themePreference` is available in the GraphQL response and `setThemePreference` is available via context.
+
+## Goal
+
+Add a `ThemePreferenceField` component — a segmented control with three options: System / Light / Dark. Selecting an option calls `setThemePreference` (immediate local change) and commits the value via `updateSettings` mutation.
+
+## Files to Create
+
+```txt
+apps/mobile/src/features/settings/components/theme-preference-field.tsx
+```
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/components/user-settings-form.tsx
+apps/mobile/src/features/settings/validation/settings-form.schema.ts
+apps/mobile/src/i18n/resources/en/settings.ts
+apps/mobile/src/i18n/resources/uk/settings.ts
+```
+
+## Requirements
+
+```txt
+1. Create ThemePreferenceField:
+   - Renders three tappable options: System / Light / Dark.
+   - Active option is visually highlighted (use appPrimary background, appPrimaryText text).
+   - On tap: call setThemePreference from theme context, then call onCommit(value).
+
+2. Add themePreference to SettingsFormValues in settings-form.schema.ts:
+   - z.enum(['SYSTEM', 'LIGHT', 'DARK'])
+
+3. Add ThemePreferenceField to user-settings-form.tsx:
+   - Place it at the top of the Preferences section.
+   - Load initial value from settings.themePreference.
+   - On commit: call updateSettings mutation with themePreference.
+
+4. Add i18n keys in en and uk:
+   - settings.fields.themePreference.label
+   - settings.fields.themePreference.optionSystem
+   - settings.fields.themePreference.optionLight
+   - settings.fields.themePreference.optionDark
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only.
+- Use setThemePreference from theme context — do not call persistThemePreference directly.
+- Do not add new GraphQL mutations — reuse UpdateMySettings.
+```
+
+## Acceptance Criteria
+
+```txt
+- ThemePreferenceField appears in Settings under Preferences.
+- Tapping an option changes the theme immediately.
+- Reloading the app applies the saved preference.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Manual Checks
+
+```txt
+- Open Settings — theme preference field is visible with three options.
+- Tap Dark — app switches to dark theme immediately.
+- Reload — dark theme is applied on startup.
+- Tap Light — app switches back.
+- Tap System — app follows device setting.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.04 Frontend: add ThemePreferenceField to Settings form
+```
+
+---
+
+# TASK-45.05 Frontend: migrate UI primitives and shared components to tokens
+
+## Status
+
+TODO
+
+## Context
+
+UI primitives (`AppText`, `AppCard`, `AppButton`, `AppInput`) and shared components (`Screen`, `ui/components/*`) contain hardcoded hex colors. These are the foundational components used by every screen — migrating them first provides the widest immediate coverage.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/ui/` with Tamagui semantic tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/ui/components/empty-state.tsx
+apps/mobile/src/ui/components/error-state.tsx
+apps/mobile/src/ui/components/form-field-error.tsx
+apps/mobile/src/ui/components/loading-state.tsx
+apps/mobile/src/ui/components/screen.tsx
+apps/mobile/src/ui/primitives/app-text.tsx
+apps/mobile/src/ui/primitives/app-card.tsx
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/ui/primitives/app-input.tsx
+```
+
+## Requirements
+
+```txt
+1. For Tamagui components (Card, Button, Input, Text): use token props directly — e.g. bg="$appCard", color="$appError".
+2. For React Native View/Text with style={}: use useTheme() from tamagui — const theme = useTheme(); style={{ color: theme.appError.get() }}.
+3. Screen component: add backgroundColor={theme.appBackground.get()} or use a Tamagui YStack wrapper.
+4. form-field-error.tsx: replace hardcoded error color with $appError.
+5. empty-state.tsx, loading-state.tsx, error-state.tsx: replace text/icon colors.
+6. Do not change component APIs or prop types.
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only.
+- Do not use hardcoded hex values — only token references.
+- Do not change component behavior.
+```
+
+## Acceptance Criteria
+
+```txt
+- All files in src/ui/ have zero hardcoded hex colors.
+- UI primitives render correctly in both light and dark themes.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.05 Frontend: migrate UI primitives and shared components to tokens
+```
+
+---
+
+# TASK-45.06 Frontend: migrate Auth feature to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Auth feature has 8 components with hardcoded hex colors: sign-in-form, sign-up-form, forgot-password-form, oauth-buttons, or-divider, password-match-indicator, password-strength-checklist, auth-field-error, auth-locale-switcher, verify-email-prompt, linked-accounts-card.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/auth/` with Tamagui semantic tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/auth/components/auth-field-error.tsx
+apps/mobile/src/features/auth/components/auth-locale-switcher.tsx
+apps/mobile/src/features/auth/components/forgot-password-form.tsx
+apps/mobile/src/features/auth/components/linked-accounts-card.tsx
+apps/mobile/src/features/auth/components/oauth-buttons.tsx
+apps/mobile/src/features/auth/components/or-divider.tsx
+apps/mobile/src/features/auth/components/password-match-indicator.tsx
+apps/mobile/src/features/auth/components/password-strength-checklist.tsx
+apps/mobile/src/features/auth/components/sign-in-form.tsx
+apps/mobile/src/features/auth/components/sign-up-form.tsx
+apps/mobile/src/features/auth/components/verify-email-prompt.tsx
+```
+
+## Requirements
+
+```txt
+1. Replace every hardcoded hex with the corresponding token from the Color Token Reference table.
+2. For Tamagui components: use token props.
+3. For RN View/Text with style={}: use useTheme() hook.
+4. Do not change component APIs or behavior.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.06 Frontend: migrate Auth feature to tokens
+```
+
+---
+
+# TASK-45.07 Frontend: migrate Settings and Profile features to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Settings and Profile features have hardcoded colors in form components and profile screen.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/settings/` and `src/features/profile/` and `src/features/notifications/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/components/interface-locale-field.tsx
+apps/mobile/src/features/settings/components/lesson-size-field.tsx
+apps/mobile/src/features/settings/components/native-language-field.tsx
+apps/mobile/src/features/settings/components/reminder-time-field.tsx
+apps/mobile/src/features/settings/components/settings-labeled-row.tsx
+apps/mobile/src/features/settings/components/settings-nav-row.tsx
+apps/mobile/src/features/settings/components/settings-section-card.tsx
+apps/mobile/src/features/settings/components/timezone-field.tsx
+apps/mobile/src/features/notifications/components/notification-settings-card.tsx
+apps/mobile/src/features/notifications/utils/format-permission-status.ts
+apps/mobile/src/features/profile/components/account-status-card.tsx
+apps/mobile/src/features/profile/components/change-password-form.tsx
+apps/mobile/src/features/profile/components/profile-card.tsx
+apps/mobile/src/features/profile/screens/profile-screen.tsx
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.07 Frontend: migrate Settings and Profile features to tokens
+```
+
+---
+
+# TASK-45.08 Frontend: migrate Home and Lessons features to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Home and Lessons features have hardcoded colors across screen and component files.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/home/` and `src/features/lessons/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/home/components/home-learning-counters.tsx
+apps/mobile/src/features/home/screens/home-screen.tsx
+apps/mobile/src/features/lessons/components/deck-learning-stats-card.tsx
+apps/mobile/src/features/lessons/components/review-answer-actions.tsx
+apps/mobile/src/features/lessons/components/review-flashcard.tsx
+apps/mobile/src/features/lessons/screens/lesson-review-screen.tsx
+apps/mobile/src/features/lessons/screens/lesson-summary-screen.tsx
+apps/mobile/src/features/lessons/screens/start-lesson-screen.tsx
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.08 Frontend: migrate Home and Lessons features to tokens
+```
+
+---
+
+# TASK-45.09 Frontend: migrate Decks feature to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Decks feature is the largest — 16+ component files with hardcoded colors.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/decks/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/decks/components/card-form.tsx
+apps/mobile/src/features/decks/components/card-list-item.tsx
+apps/mobile/src/features/decks/components/card-list.tsx
+apps/mobile/src/features/decks/components/deck-actions.tsx
+apps/mobile/src/features/decks/components/deck-form.tsx
+apps/mobile/src/features/decks/components/deck-header.tsx
+apps/mobile/src/features/decks/components/deck-language-flags.tsx
+apps/mobile/src/features/decks/components/deck-learning-stats-compact.tsx
+apps/mobile/src/features/decks/components/deck-list-item.tsx
+apps/mobile/src/features/decks/components/deck-more-menu.tsx
+apps/mobile/src/features/decks/components/deck-start-play-button.tsx
+apps/mobile/src/features/decks/components/deck-start-review-button.tsx
+apps/mobile/src/features/decks/components/deck-status-badge.tsx
+apps/mobile/src/features/decks/components/learning-group-stats-row.tsx
+apps/mobile/src/features/decks/screens/assign-deck-languages-screen.tsx
+apps/mobile/src/features/decks/screens/deck-detail-screen.tsx
+apps/mobile/src/features/decks/screens/my-decks-screen.tsx
+apps/mobile/src/features/decks/utils/learning-group-style.ts
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.09 Frontend: migrate Decks feature to tokens
+```
+
+---
+
+# TASK-45.10 Frontend: migrate Groups feature to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Groups feature has 12+ component files with hardcoded colors.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/groups/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/groups/components/group-action-card.tsx
+apps/mobile/src/features/groups/components/group-form.tsx
+apps/mobile/src/features/groups/components/group-header.tsx
+apps/mobile/src/features/groups/components/group-invitation-list-item.tsx
+apps/mobile/src/features/groups/components/group-invitation-list.tsx
+apps/mobile/src/features/groups/components/group-list-item.tsx
+apps/mobile/src/features/groups/components/group-list.tsx
+apps/mobile/src/features/groups/components/group-member-avatars.tsx
+apps/mobile/src/features/groups/components/group-owner-menu.tsx
+apps/mobile/src/features/groups/components/group-role-badge.tsx
+apps/mobile/src/features/groups/components/group-row-icon.tsx
+apps/mobile/src/features/groups/components/invite-user-form.tsx
+apps/mobile/src/features/groups/components/share-deck-form.tsx
+apps/mobile/src/features/groups/screens/create-group-screen.tsx
+apps/mobile/src/features/groups/screens/group-invitations-screen.tsx
+apps/mobile/src/features/groups/screens/my-groups-screen.tsx
+apps/mobile/src/features/groups/screens/share-deck-with-group-screen.tsx
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.10 Frontend: migrate Groups feature to tokens
+```
+
+---
+
+# TASK-45.11 Frontend: migrate Public Decks, CSV Import, AI Examples, Study Languages to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Four smaller features each have multiple components with hardcoded colors.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/public-decks/`, `src/features/csv-import/`, `src/features/ai-examples/`, and `src/features/study-languages/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/public-decks/components/public-deck-actions.tsx
+apps/mobile/src/features/public-decks/components/public-deck-header.tsx
+apps/mobile/src/features/public-decks/components/public-deck-list-item.tsx
+apps/mobile/src/features/public-decks/screens/public-deck-detail-screen.tsx
+apps/mobile/src/features/public-decks/screens/public-decks-screen.tsx
+apps/mobile/src/features/csv-import/components/csv-import-summary.tsx
+apps/mobile/src/features/csv-import/components/csv-input-form.tsx
+apps/mobile/src/features/csv-import/components/csv-preview-table.tsx
+apps/mobile/src/features/csv-import/components/csv-row-errors.tsx
+apps/mobile/src/features/csv-import/screens/csv-import-screen.tsx
+apps/mobile/src/features/ai-examples/components/ai-example-generator.tsx
+apps/mobile/src/features/study-languages/components/active-deck-preview-banner.tsx
+apps/mobile/src/features/study-languages/components/group-deck-copy-actions.tsx
+apps/mobile/src/features/study-languages/components/language-catalog-modal.tsx
+apps/mobile/src/features/study-languages/components/language-list-row.tsx
+apps/mobile/src/features/study-languages/components/study-language-selector.tsx
+apps/mobile/src/features/study-languages/components/study-languages-list-modal.tsx
+apps/mobile/src/features/study-languages/screens/deck-preview-session-screen.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.11 Frontend: migrate Public Decks, CSV Import, AI Examples, Study Languages to tokens
+```
+
+---
+
+# TASK-45.12 Frontend: migrate Admin feature to tokens
+
+## Status
+
+TODO
+
+## Context
+
+Admin feature has 6 components and 3 screens with hardcoded colors.
+
+## Goal
+
+Replace all hardcoded hex colors in `src/features/admin/` with tokens.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/admin/components/admin-stat-card.tsx
+apps/mobile/src/features/admin/components/admin-user-list-item.tsx
+apps/mobile/src/features/admin/components/moderation-deck-list-item.tsx
+apps/mobile/src/features/admin/screens/admin-dashboard-screen.tsx
+apps/mobile/src/features/admin/screens/admin-users-screen.tsx
+apps/mobile/src/features/admin/screens/moderation-queue-screen.tsx
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.12 Frontend: migrate Admin feature to tokens
+```
+
+---
+
+# TASK-45.13 Frontend: fix tab bar, navigation header, and StatusBar colors
+
+## Status
+
+TODO
+
+## Context
+
+Tab bar, navigation header, and StatusBar colors are set outside Tamagui — in Expo Router `screenOptions` and `StatusBar` props. They use hardcoded hex values (`#1976d2`, `#666666`) that do not respond to theme changes.
+
+## Goal
+
+Wire tab bar active/inactive colors, header background and tint, and StatusBar style to the active theme using `useTheme()`.
+
+## Files to Modify
+
+```txt
+apps/mobile/app/(tabs)/_layout.tsx
+apps/mobile/app/(auth)/_layout.tsx (if it has hardcoded header colors)
+apps/mobile/app/admin/_layout.tsx (if it exists and has hardcoded colors)
+```
+
+## Requirements
+
+```txt
+1. In (tabs)/_layout.tsx:
+   - Call useTheme() from tamagui.
+   - Replace tabBarActiveTintColor: '#1976d2' with theme.appPrimary.get().
+   - Replace tabBarInactiveTintColor: '#666666' with theme.appTextMuted.get().
+   - Add tabBarStyle: { backgroundColor: theme.appBackground.get() }.
+   - Add headerStyle: { backgroundColor: theme.appBackground.get() }.
+   - Add headerTintColor: theme.appText.get().
+
+2. TabBarIcon: replace hardcoded color prop with focused ? theme.appPrimary.get() : theme.appTextMuted.get().
+
+3. Add <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} /> in the layout.
+   Import StatusBar from expo-status-bar.
+```
+
+## Architecture Constraints
+
+```txt
+- Frontend only.
+- Use useTheme() from tamagui — do not read AsyncStorage directly in layout.
+```
+
+## Acceptance Criteria
+
+```txt
+- Tab bar background matches the active theme.
+- Active tab icon and label use appPrimary color.
+- Inactive tab icons use appTextMuted color.
+- Navigation header background and text match the active theme.
+- Status bar icons are light on dark background, dark on light background.
+- Mobile typecheck passes.
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+```
+
+## Manual Checks
+
+```txt
+- Switch to dark theme — tab bar turns dark, active icon turns lighter blue.
+- Switch to light theme — tab bar turns white.
+- Check navigation header background and title color in both themes.
+- Verify status bar icons are visible in both themes.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.13 Frontend: fix tab bar, navigation header, and StatusBar colors
+```
+
+---
+
+# TASK-45.14 Close EPIC-45 Dark Theme
+
+## Status
+
+TODO
+
+## Context
+
+All migration tasks (45.01–45.13) are complete. Before closing, all three theme modes must be manually verified on Android, iOS, and Web.
+
+## Goal
+
+Verify the dark theme works correctly on all platforms, then mark the epic as DONE and move the file to `docs/tasks/done/`.
+
+## Files to Modify
+
+```txt
+docs/tasks/45-dark-theme.md (update status to DONE, then move to docs/tasks/done/)
+```
+
+## Requirements
+
+```txt
+1. Confirm zero hardcoded hex colors remain in apps/mobile/src (excluding generated files):
+   grep -roh "'#[0-9a-fA-F]\{3,8\}'\|\"#[0-9a-fA-F]\{3,8\}\"" apps/mobile/src \
+     --include="*.tsx" --include="*.ts" | grep -v generated
+
+2. Manually test all three modes on each platform:
+   - Light mode: all screens readable, correct colors.
+   - Dark mode: all screens readable, correct colors, no white flash on startup.
+   - System mode: follows device setting, switches in real time.
+
+3. Update epic status to DONE.
+4. Move docs/tasks/45-dark-theme.md to docs/tasks/done/45-dark-theme.md.
+```
+
+## Platforms to Test
+
+```txt
+- Android (expo run:android or Expo Go)
+- iOS (expo run:ios or Expo Go)
+- Web (pnpm mobile:web)
+```
+
+## Commands to Run
+
+```bash
+pnpm mobile:typecheck
+pnpm format:check
+pnpm lint
+pnpm build:web
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.14 Close EPIC-45 Dark Theme
+```
