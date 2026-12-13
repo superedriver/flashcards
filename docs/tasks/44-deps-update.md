@@ -1013,3 +1013,36 @@ apps/mobile/src/features/notifications/services/notification-permission.service.
 ```txt
 TASK-44.13 Mobile: fix expo-notifications web warning
 ```
+
+---
+
+# TASK-44.14 Mobile: fix useNativeDriver web warning
+
+## Status
+
+DONE
+
+## Goal
+
+Remove the runtime warning "useNativeDriver is not supported" on web in `review-flashcard.tsx`.
+
+## Root Cause
+
+`review-flashcard.tsx` used `useNativeDriver: true` in 5 `Animated` calls. On web there is no native driver, so React Native logs a warning and falls back to JS.
+
+## Fix
+
+- Added `Platform` to the `react-native` import.
+- Replaced `useNativeDriver: true` with `useNativeDriver: Platform.OS !== 'web'` in all 5 places.
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/lessons/components/review-flashcard.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.14 Mobile: fix useNativeDriver web warning
+```
