@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from 'tamagui'
 
 import { CardList } from '@/features/decks/components/card-list'
 import { DeckActions } from '@/features/decks/components/deck-actions'
@@ -27,6 +28,7 @@ import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function DeckDetailScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { deckId } = useLocalSearchParams<{ deckId: string }>()
   const { user } = useAuth()
@@ -139,7 +141,9 @@ export function DeckDetailScreen() {
         <ErrorState message={t('decks.deckDetail.loadError')} onRetry={handleRetry} />
       ) : null}
       {actionError ? <ErrorState message={actionError} /> : null}
-      {actionFeedback ? <AppText style={{ color: '#2e7d32' }}>{actionFeedback}</AppText> : null}
+      {actionFeedback ? (
+        <AppText style={{ color: theme.appSuccess.get() }}>{actionFeedback}</AppText>
+      ) : null}
 
       {!loading && !error && deck && deckId ? (
         <CardList

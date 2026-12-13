@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Pressable } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AppText } from '@/ui/primitives'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
@@ -14,6 +15,7 @@ type DeckStartPlayButtonProps = {
 
 export function DeckStartPlayButton({ deckId }: DeckStartPlayButtonProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const dueCount = useDeckDueCount(deckId)
 
@@ -26,7 +28,7 @@ export function DeckStartPlayButton({ deckId }: DeckStartPlayButtonProps) {
       {...buttonA11yProps(t('decks.deckDetail.startLesson'))}
       style={{
         alignItems: 'center',
-        backgroundColor: '#1a56db',
+        backgroundColor: theme.appPrimary.get(),
         borderRadius: 8,
         flexDirection: 'row',
         flexShrink: 0,
@@ -36,10 +38,10 @@ export function DeckStartPlayButton({ deckId }: DeckStartPlayButtonProps) {
       }}
       onPress={() => router.push(`/lessons/start?deckId=${deckId}`)}
     >
-      <AppText style={{ color: '#ffffff', fontSize: 11, fontWeight: '700' }}>
+      <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 11, fontWeight: '700' }}>
         {t('decks.cardStats.review')}
       </AppText>
-      <Ionicons color="#ffffff" name="chevron-forward" size={12} />
+      <Ionicons color={theme.appPrimaryText.get()} name="chevron-forward" size={12} />
     </Pressable>
   )
 }

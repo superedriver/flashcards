@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Pressable } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DecksPageSections } from '@/features/decks/components/decks-page-sections'
 import { ActiveDeckPreviewBanner } from '@/features/study-languages/components/active-deck-preview-banner'
@@ -13,6 +14,7 @@ import { buttonA11yProps } from '@/ui/utils/accessibility'
 
 export function MyDecksScreen() {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const { activeTargetLanguage, loading: studyLanguageLoading } = useStudyLanguageContext()
 
@@ -36,8 +38,8 @@ export function MyDecksScreen() {
             {...buttonA11yProps(t('decks.myDecks.createDeck'))}
             style={{
               alignItems: 'center',
-              backgroundColor: '#ffffff',
-              borderColor: '#1a56db',
+              backgroundColor: theme.appBackground.get(),
+              borderColor: theme.appPrimary.get(),
               borderRadius: 8,
               borderWidth: 1,
               flexDirection: 'row',
@@ -48,8 +50,8 @@ export function MyDecksScreen() {
             }}
             onPress={goCreateDeck}
           >
-            <Ionicons color="#1a56db" name="add" size={18} />
-            <AppText style={{ color: '#1a56db', fontSize: 14, fontWeight: '600' }}>
+            <Ionicons color={theme.appPrimary.get()} name="add" size={18} />
+            <AppText style={{ color: theme.appPrimary.get(), fontSize: 14, fontWeight: '600' }}>
               {t('decks.myDecks.createDeck')}
             </AppText>
           </Pressable>

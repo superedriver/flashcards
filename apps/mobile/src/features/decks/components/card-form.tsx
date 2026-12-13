@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { AiExampleGenerator } from '@/features/ai-examples/components/ai-example-generator'
 import { useUnsavedChangesGuard } from '@/features/decks/hooks/use-unsaved-changes-guard'
@@ -89,6 +90,7 @@ export function CardForm({
   successMessage,
 }: CardFormProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const isSubmittingRef = useRef(false)
   const skipFrontChangeUntilRef = useRef(0)
   const cardFormSchema = useMemo(() => createCardFormSchema(t), [t])
@@ -291,8 +293,8 @@ export function CardForm({
     <View style={{ gap: 12, maxWidth: CARD_FORM_MAX_WIDTH, width: '100%' }}>
       <View
         style={{
-          backgroundColor: '#ffffff',
-          borderColor: '#e4e7ec',
+          backgroundColor: theme.appCard.get(),
+          borderColor: theme.appBorder.get(),
           borderRadius: 12,
           borderWidth: 1,
           gap: 12,
@@ -361,8 +363,8 @@ export function CardForm({
             <View
               accessibilityRole="alert"
               style={{
-                backgroundColor: '#fef3f2',
-                borderColor: '#fecdca',
+                backgroundColor: theme.appErrorBg.get(),
+                borderColor: theme.appError.get(),
                 borderRadius: 8,
                 borderWidth: 1,
                 gap: 4,
@@ -370,11 +372,14 @@ export function CardForm({
                 padding: 10,
               }}
             >
-              <AppText style={{ color: '#b42318', fontSize: 13, fontWeight: '700' }}>
+              <AppText style={{ color: theme.appError.get(), fontSize: 13, fontWeight: '700' }}>
                 {t('decks.createCard.bulkErrorTitle')}
               </AppText>
               {bulkFrontMessages.map((message, index) => (
-                <AppText key={`${index}-${message}`} style={{ color: '#b42318', fontSize: 13 }}>
+                <AppText
+                  key={`${index}-${message}`}
+                  style={{ color: theme.appError.get(), fontSize: 13 }}
+                >
                   {message}
                 </AppText>
               ))}
@@ -434,7 +439,7 @@ export function CardForm({
             <FieldLabel>{t('decks.cardForm.example')}</FieldLabel>
             {exampleField}
             <FormFieldError message={errors.example?.message} />
-            <AppText style={{ color: '#667085', fontSize: 13, marginTop: 6 }}>
+            <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 13, marginTop: 6 }}>
               {t('decks.cardForm.saveFirstForAi')}
             </AppText>
           </View>
@@ -465,7 +470,7 @@ export function CardForm({
         </View>
 
         {successMessage ? (
-          <AppText style={{ color: '#2e7d32', fontSize: 14, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appSuccess.get(), fontSize: 14, fontWeight: '600' }}>
             {successMessage}
           </AppText>
         ) : null}
@@ -478,13 +483,13 @@ export function CardForm({
         onPress={() => void handleFormSubmit()}
         style={{
           alignItems: 'center',
-          backgroundColor: '#1a56db',
+          backgroundColor: theme.appPrimary.get(),
           borderRadius: 8,
           opacity: canSubmit ? 1 : 0.45,
           paddingVertical: 12,
         }}
       >
-        <AppText style={{ color: '#ffffff', fontSize: 15, fontWeight: '700' }}>
+        <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 15, fontWeight: '700' }}>
           {isSubmitting ? (submittingLabel ?? `${submitLabel}...`) : submitLabel}
         </AppText>
       </Pressable>
@@ -496,7 +501,7 @@ export function CardForm({
           onPress={handleSkip}
           style={{ alignSelf: 'flex-start', opacity: isSubmitting ? 0.5 : 1, paddingVertical: 4 }}
         >
-          <AppText style={{ color: '#667085', fontSize: 15, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15, fontWeight: '600' }}>
             {skipLabel ?? t('decks.createCard.skip')}
           </AppText>
         </Pressable>
@@ -509,7 +514,7 @@ export function CardForm({
           onPress={handleCancel}
           style={{ alignSelf: 'flex-start', opacity: isSubmitting ? 0.5 : 1, paddingVertical: 4 }}
         >
-          <AppText style={{ color: '#667085', fontSize: 15, fontWeight: '600' }}>
+          <AppText style={{ color: theme.appTextSecondary.get(), fontSize: 15, fontWeight: '600' }}>
             {resolvedCancelLabel}
           </AppText>
         </Pressable>
@@ -517,7 +522,7 @@ export function CardForm({
 
       {showDelete && onDelete ? (
         <View style={{ gap: 8, marginTop: 8 }}>
-          <AppText style={{ color: '#b42318', fontSize: 13, fontWeight: '700' }}>
+          <AppText style={{ color: theme.appError.get(), fontSize: 13, fontWeight: '700' }}>
             {t('decks.actions.dangerZone')}
           </AppText>
           <Pressable
@@ -533,8 +538,8 @@ export function CardForm({
               paddingVertical: 4,
             }}
           >
-            <Ionicons color="#b42318" name="trash-outline" size={16} />
-            <AppText style={{ color: '#b42318', fontSize: 14, fontWeight: '600' }}>
+            <Ionicons color={theme.appError.get()} name="trash-outline" size={16} />
+            <AppText style={{ color: theme.appError.get(), fontSize: 14, fontWeight: '600' }}>
               {t('decks.card.deleteCard')}
             </AppText>
           </Pressable>

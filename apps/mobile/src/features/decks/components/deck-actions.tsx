@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { DeckMoreMenu } from '@/features/decks/components/deck-more-menu'
 import { confirmDestructiveAction } from '@/features/decks/utils/confirm-destructive'
@@ -29,6 +30,7 @@ const ICON_BUTTON_STYLE = {
 
 export function DeckActions({ deck, isOwner }: DeckActionsProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const [actionError, setActionError] = useState<string | null>(null)
 
@@ -96,7 +98,7 @@ export function DeckActions({ deck, isOwner }: DeckActionsProps) {
           style={ICON_BUTTON_STYLE}
           onPress={() => router.push(`/decks/${deck.id}/edit`)}
         >
-          <Ionicons color="#333333" name="create-outline" size={22} />
+          <Ionicons color={theme.appText.get()} name="create-outline" size={22} />
         </Pressable>
         <DeckMoreMenu deck={deck} />
       </View>
@@ -104,8 +106,8 @@ export function DeckActions({ deck, isOwner }: DeckActionsProps) {
       <View
         style={{
           alignItems: 'center',
-          backgroundColor: '#fdecea',
-          borderColor: '#f5c2c7',
+          backgroundColor: theme.appErrorBg.get(),
+          borderColor: theme.appError.get(),
           borderRadius: 8,
           borderWidth: 1,
           flexDirection: 'row',
@@ -115,7 +117,13 @@ export function DeckActions({ deck, isOwner }: DeckActionsProps) {
         }}
       >
         <AppText
-          style={{ color: '#b00020', flex: 1, fontSize: 14, fontWeight: '600', paddingRight: 8 }}
+          style={{
+            color: theme.appError.get(),
+            flex: 1,
+            fontSize: 14,
+            fontWeight: '600',
+            paddingRight: 8,
+          }}
         >
           {t('decks.actions.dangerZone')}
         </AppText>
@@ -124,7 +132,7 @@ export function DeckActions({ deck, isOwner }: DeckActionsProps) {
           disabled={isDeleting}
           style={{
             alignItems: 'center',
-            backgroundColor: '#b00020',
+            backgroundColor: theme.appError.get(),
             borderRadius: 8,
             flexDirection: 'row',
             gap: 6,
@@ -134,8 +142,8 @@ export function DeckActions({ deck, isOwner }: DeckActionsProps) {
           }}
           onPress={handleDelete}
         >
-          <Ionicons color="#ffffff" name="trash-outline" size={18} />
-          <AppText style={{ color: '#ffffff', fontSize: 14, fontWeight: '600' }}>
+          <Ionicons color={theme.appPrimaryText.get()} name="trash-outline" size={18} />
+          <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 14, fontWeight: '600' }}>
             {isDeleting ? t('decks.actions.deleting') : t('decks.actions.deleteDeck')}
           </AppText>
         </Pressable>

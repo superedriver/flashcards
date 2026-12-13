@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { LearningGroupBadge } from '@/features/decks/components/learning-group-badge'
 import type { DeckCardsQuery } from '@/graphql/generated'
@@ -24,14 +25,15 @@ export function CardListItem({
   onDelete,
 }: CardListItemProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const router = useRouter()
   const displayIndex = card.position + 1
 
   return (
     <View
       style={{
-        backgroundColor: isOdd ? '#eef2f7' : '#ffffff',
-        borderColor: '#c5cdd8',
+        backgroundColor: isOdd ? theme.appSubtle.get() : theme.appCard.get(),
+        borderColor: theme.appBorder.get(),
         borderRadius: 8,
         borderWidth: 1,
         marginBottom: 6,
@@ -39,11 +41,13 @@ export function CardListItem({
     >
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 8, paddingVertical: 8 }}>
         <View style={{ flex: 1, gap: 4, minWidth: 0 }}>
-          <AppText style={{ color: '#888888', fontSize: 12 }}>#{displayIndex}</AppText>
+          <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12 }}>
+            #{displayIndex}
+          </AppText>
           <AppText style={{ fontSize: 16, fontWeight: '600' }}>{card.front}</AppText>
-          <AppText style={{ color: '#444444' }}>{card.back}</AppText>
+          <AppText style={{ color: theme.appText.get() }}>{card.back}</AppText>
           {card.example ? (
-            <AppText style={{ color: '#666666' }}>
+            <AppText style={{ color: theme.appTextMuted.get() }}>
               {t('decks.card.example', { text: card.example })}
             </AppText>
           ) : null}
@@ -63,7 +67,7 @@ export function CardListItem({
                 }}
                 onPress={() => router.push(`/decks/${deckId}/cards/${card.id}/edit`)}
               >
-                <Ionicons color="#333333" name="create-outline" size={22} />
+                <Ionicons color={theme.appText.get()} name="create-outline" size={22} />
               </Pressable>
               {onDelete ? (
                 <Pressable
@@ -77,7 +81,7 @@ export function CardListItem({
                   }}
                   onPress={() => onDelete(card.id)}
                 >
-                  <Ionicons color="#b00020" name="trash-outline" size={22} />
+                  <Ionicons color={theme.appError.get()} name="trash-outline" size={22} />
                 </Pressable>
               ) : null}
             </View>

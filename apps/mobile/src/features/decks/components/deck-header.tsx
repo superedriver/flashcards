@@ -4,6 +4,7 @@ import { DeckModerationStatus, DeckVisibility } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 type DeckHeaderProps = {
   deck: DeckQuery['deck']
@@ -12,6 +13,7 @@ type DeckHeaderProps = {
 
 export function DeckHeader({ deck, trailing }: DeckHeaderProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
 
   if (!deck) {
     return null
@@ -35,9 +37,11 @@ export function DeckHeader({ deck, trailing }: DeckHeaderProps) {
         </AppText>
         {trailing}
       </View>
-      {deck.description ? <AppText style={{ color: '#666666' }}>{deck.description}</AppText> : null}
+      {deck.description ? (
+        <AppText style={{ color: theme.appTextMuted.get() }}>{deck.description}</AppText>
+      ) : null}
       {isPendingPublic ? (
-        <AppText style={{ color: '#ef6c00', fontSize: 14 }}>
+        <AppText style={{ color: theme.appWarning.get(), fontSize: 14 }}>
           {t('decks.actions.pendingModeration')}
         </AppText>
       ) : null}

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { LearningGroupStatsRow } from '@/features/decks/components/learning-group-stats-row'
 import { useDeckLearningStatsQuery } from '@/graphql/generated'
@@ -11,6 +12,7 @@ type DeckLearningStatsCompactProps = {
 
 export function DeckLearningStatsCompact({ deckId }: DeckLearningStatsCompactProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { data, error, loading } = useDeckLearningStatsQuery({
     variables: { deckId },
   })
@@ -21,7 +23,9 @@ export function DeckLearningStatsCompact({ deckId }: DeckLearningStatsCompactPro
 
   if (error || !data?.deckLearningStats) {
     return (
-      <AppText style={{ color: '#b42318', fontSize: 12 }}>{t('lessons.stats.loadError')}</AppText>
+      <AppText style={{ color: theme.appError.get(), fontSize: 12 }}>
+        {t('lessons.stats.loadError')}
+      </AppText>
     )
   }
 

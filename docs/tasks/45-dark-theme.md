@@ -707,7 +707,7 @@ TASK-45.08 Frontend: migrate Home and Lessons features to tokens
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

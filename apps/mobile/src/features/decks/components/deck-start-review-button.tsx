@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { Pressable } from 'react-native'
+import { useTheme } from 'tamagui'
 
 import { useDeckLearningStatsQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
@@ -13,6 +14,7 @@ type DeckStartReviewButtonProps = {
 
 export function DeckStartReviewButton({ deckId, onPress }: DeckStartReviewButtonProps) {
   const { t } = useTranslation()
+  const theme = useTheme()
   const { data } = useDeckLearningStatsQuery({
     variables: { deckId },
   })
@@ -28,7 +30,7 @@ export function DeckStartReviewButton({ deckId, onPress }: DeckStartReviewButton
       {...buttonA11yProps(t('decks.deckDetail.startLesson'))}
       style={{
         alignItems: 'center',
-        backgroundColor: '#1a56db',
+        backgroundColor: theme.appPrimary.get(),
         borderRadius: 8,
         flexDirection: 'row',
         flexShrink: 0,
@@ -38,8 +40,13 @@ export function DeckStartReviewButton({ deckId, onPress }: DeckStartReviewButton
       }}
       onPress={onPress}
     >
-      <Ionicons color="#ffffff" name="play" size={16} style={{ marginLeft: 1 }} />
-      <AppText style={{ color: '#ffffff', fontSize: 14, fontWeight: '600' }}>
+      <Ionicons
+        color={theme.appPrimaryText.get()}
+        name="play"
+        size={16}
+        style={{ marginLeft: 1 }}
+      />
+      <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 14, fontWeight: '600' }}>
         {t('decks.deckDetail.startLesson')}
       </AppText>
     </Pressable>
