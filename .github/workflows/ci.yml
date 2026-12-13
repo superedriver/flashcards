@@ -10,6 +10,8 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://user:password@localhost:5432/flashcards
 
     steps:
       - name: Checkout

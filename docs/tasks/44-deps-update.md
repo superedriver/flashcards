@@ -1112,3 +1112,31 @@ CLAUDE.md
 ```txt
 TASK-44.16 CI: fix lint failures — db:generate order, tsconfigRootDir, unused var
 ```
+
+---
+
+# TASK-44.17 CI: add DATABASE_URL env for Prisma steps
+
+## Status
+
+DONE
+
+## Goal
+
+Fix CI failure: `prisma validate` and `prisma generate` require `DATABASE_URL` even without a real database.
+
+## Fix
+
+Added `DATABASE_URL` as a job-level env variable with a mock PostgreSQL URL. Prisma uses it only to resolve the datasource — no actual connection is made during validate/generate.
+
+## Files Modified
+
+```txt
+.github/workflows/ci.yml
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.17 CI: add DATABASE_URL env for Prisma steps
+```
