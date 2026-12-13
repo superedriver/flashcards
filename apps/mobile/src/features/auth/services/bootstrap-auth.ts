@@ -28,6 +28,8 @@ export async function bootstrapAuth(): Promise<void> {
     }
 
     await syncLocaleFromBackend()
+    const { syncThemeFromBackend } = await import('@/features/settings/sync-theme-from-backend')
+    await syncThemeFromBackend()
   } finally {
     useAuthStore.getState().setBootstrapping(false)
   }

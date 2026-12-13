@@ -1156,3 +1156,58 @@ pnpm lint
 ```txt
 TASK-45.16 Frontend: fix offline theme retry, single source of truth, and AsyncStorage error handling
 ```
+
+---
+
+# TASK-45.17 Frontend: simplify theme mutation error handling and sync theme on session bootstrap
+
+## Status
+
+DONE
+
+## Context
+
+TASK-45.16 introduced a revert-on-error pattern for theme mutations: if `updateSettings` fails, the theme is rolled back to the previous value via `setThemePreference(previousTheme)`. This contradicts the agreed requirement that the local theme is preserved regardless of network availability. It also introduced `failedThemeRef` which carries stale state across flushes and can override a newer user selection (problem 3 from the analysis).
+
+Additionally, `bootstrapAuth` syncs locale from backend on session restore but does not sync theme.
+
+## Goal
+
+Remove the revert-on-error logic and `failedThemeRef`. Keep the optimistic theme change on mutation failure. Add `syncThemeFromBackend` to `bootstrapAuth`.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/features/settings/components/user-settings-form.tsx
+apps/mobile/src/features/auth/services/bootstrap-auth.ts
+```
+
+## Requirements
+
+```txt
+1. user-settings-form.tsx:
+   - Remove failedThemeRef.
+   - Remove all setThemePreference(previousTheme) revert calls.
+   - Remove previousTheme capture.
+   - Remove failedThemeRef inclusion in flush input.
+   - On mutation error: show error message only — do not revert theme.
+
+2. bootstrap-auth.ts:
+   - After syncLocaleFromBackend(), add syncThemeFromBackend().
+   - Follow the same dynamic import pattern used in applyAuthPayload.
+```
+
+## Acceptance Criteria
+
+```txt
+- Selecting Dark theme while offline — theme stays dark, error message shown.
+- After network restores and user changes any setting — backend is updated with current theme.
+- Session restore (app reopen with valid refresh token) applies backend theme preference.
+- Mobile typecheck passes.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.17 Frontend: simplify theme mutation error handling and sync theme on session bootstrap
+```
