@@ -1335,3 +1335,31 @@ apps/mobile/src/features/settings/components/user-settings-form.tsx
 ```txt
 TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retry on Settings mount
 ```
+
+---
+
+# TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
+
+## Status
+
+DONE
+
+## Context
+
+SplashScreen integration and automated tests for the theme subsystem were identified as out-of-scope for EPIC-45 and deferred as tech debt.
+
+## Goal
+
+Create `docs/tasks/tech-debt.md` to track these items for future epics.
+
+## Files to Create
+
+```txt
+docs/tasks/tech-debt.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.20 Docs: add tech-debt.md with SplashScreen and test coverage items
+```
