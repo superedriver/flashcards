@@ -1338,6 +1338,44 @@ TASK-45.19 Frontend: fix pending theme clear race, await storage write, and retr
 
 ---
 
+# TASK-45.23 Frontend: fix AppText default color on web and auth header theme
+
+## Status
+
+DONE
+
+## Context
+
+Three dark-theme defects on web:
+
+1. `AppText` on web renders as `RNText` with no default color — browser paints it black regardless of active theme.
+2. `(auth)/_layout.tsx` Stack had no `headerStyle` or `headerTintColor` — header stayed white in dark mode.
+3. As a result of fix 1, `verify-email-prompt.tsx` title («Перевірте вхідні») was black on dark background — fixed automatically by the AppText default.
+
+## Files to Modify
+
+```txt
+apps/mobile/src/ui/primitives/app-text.tsx
+apps/mobile/app/(auth)/_layout.tsx
+```
+
+## Requirements
+
+```txt
+1. app-text.tsx: add useTheme() and inject { color: theme.appText.get() } as a base style
+   before the caller's style prop so callers can still override it.
+2. (auth)/_layout.tsx: add headerStyle: { backgroundColor: theme.appBackground.get() }
+   and headerTintColor: theme.appText.get() to Stack screenOptions.
+```
+
+## Expected Commit Message
+
+```txt
+TASK-45.23 Frontend: fix AppText default color on web and auth header theme
+```
+
+---
+
 # TASK-45.22 Frontend: redesign theme preference segmented control with icons
 
 ## Status
@@ -1357,8 +1395,8 @@ apps/mobile/src/features/settings/components/theme-preference-field.tsx
 ## Requirements
 
 ```txt
-- Each option: Ionicons icon (monitor-outline / sunny-outline / moon-outline) above label text.
-- Active: appSubtle background, appBorder border (1.5px), appPrimary icon, appText label (600).
+- Each option: Ionicons icon (desktop-outline / sunny-outline / moon-outline) above label text.
+- Active: appInfoBg background, appLink border (2px), appLink icon and label (600).
 - Inactive: appCard background, appBorder border (1px), appTextMuted icon and label (400).
 - Press feedback via opacity.
 ```
