@@ -1046,3 +1046,32 @@ apps/mobile/src/features/lessons/components/review-flashcard.tsx
 ```txt
 TASK-44.14 Mobile: fix useNativeDriver web warning
 ```
+
+---
+
+# TASK-44.15 CI: add tests and web build
+
+## Status
+
+DONE
+
+## Goal
+
+Add missing CI steps: unit tests and web build verification.
+
+## Changes Made
+
+- Added `pnpm test` step — runs all 117 unit tests across the monorepo.
+- Added `pnpm build:web` step — verifies Expo web build succeeds (this step was broken during the epic and was fixed in TASK-44.09).
+
+## Files Modified
+
+```txt
+.github/workflows/ci.yml
+```
+
+## Expected Commit Message
+
+```txt
+TASK-44.15 CI: add tests and web build
+```

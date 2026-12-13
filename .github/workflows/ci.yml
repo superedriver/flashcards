@@ -44,3 +44,9 @@ jobs:
 
       - name: Typecheck mobile app
         run: pnpm --filter @flashcards/mobile typecheck
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build web
+        run: pnpm build:web
