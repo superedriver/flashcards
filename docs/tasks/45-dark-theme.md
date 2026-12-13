@@ -1080,7 +1080,7 @@ TASK-45.15 Frontend: fix theme sync after login, logout reset, and StatusBar
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

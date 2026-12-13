@@ -5,23 +5,36 @@ import { ThemePreference } from '@/graphql/generated'
 const THEME_STORAGE_KEY = 'flashcards.themePreference'
 
 export async function getPersistedThemePreference(): Promise<ThemePreference | null> {
-  const value = await AsyncStorage.getItem(THEME_STORAGE_KEY)
+  try {
+    const value = await AsyncStorage.getItem(THEME_STORAGE_KEY)
 
-  if (!value) {
+    if (!value) {
+      return null
+    }
+
+    if (Object.values(ThemePreference).includes(value as ThemePreference)) {
+      return value as ThemePreference
+    }
+
+    return null
+  } catch (error) {
+    console.warn('[theme-storage] Failed to read theme preference', error)
     return null
   }
-
-  if (Object.values(ThemePreference).includes(value as ThemePreference)) {
-    return value as ThemePreference
-  }
-
-  return null
 }
 
 export async function persistThemePreference(preference: ThemePreference): Promise<void> {
-  await AsyncStorage.setItem(THEME_STORAGE_KEY, preference)
+  try {
+    await AsyncStorage.setItem(THEME_STORAGE_KEY, preference)
+  } catch (error) {
+    console.warn('[theme-storage] Failed to persist theme preference', error)
+  }
 }
 
 export async function clearPersistedThemePreference(): Promise<void> {
-  await AsyncStorage.removeItem(THEME_STORAGE_KEY)
+  try {
+    await AsyncStorage.removeItem(THEME_STORAGE_KEY)
+  } catch (error) {
+    console.warn('[theme-storage] Failed to clear theme preference', error)
+  }
 }

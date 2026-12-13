@@ -28,6 +28,7 @@ import { getCurrentLocale, setAppLocale } from '@/i18n'
 import { persistLocale } from '@/i18n/locale-storage'
 import { AppText } from '@/ui/primitives'
 import { ErrorState, LoadingState } from '@/ui/components'
+import { useThemePreference } from '@/ui/tamagui-provider'
 
 type UserSettingsFormProps = {
   notificationsSlot?: ReactNode
@@ -38,6 +39,8 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const isSubmittingRef = useRef(false)
   const settingsFormSchema = useMemo(() => createSettingsFormSchema(t), [t])
+  const { themePreference, setThemePreference } = useThemePreference()
+  const failedThemeRef = useRef<ThemePreference | null>(null)
 
   const { data, error, loading, refetch } = useMySettingsQuery()
   const [updateSettings] = useUpdateMySettingsMutation({
@@ -85,7 +88,10 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
       return
     }
 
-    const input = pendingInputRef.current
+    const input: UpdateSettingsInput = {
+      ...pendingInputRef.current,
+      ...(failedThemeRef.current !== null ? { themePreference: failedThemeRef.current } : {}),
+    }
     pendingInputRef.current = {}
 
     if (Object.keys(input).length === 0) {
@@ -95,6 +101,8 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
     isSubmittingRef.current = true
     setErrorMessage(null)
 
+    const previousTheme = themePreference
+
     try {
       const result = await updateSettings({
         variables: { input },
@@ -102,8 +110,14 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
 
       if (!result.data?.updateSettings) {
         setErrorMessage(t('settings.saveError'))
+        if (input.themePreference) {
+          failedThemeRef.current = input.themePreference
+          await setThemePreference(previousTheme)
+        }
         return
       }
+
+      failedThemeRef.current = null
 
       if (input.interfaceLocale) {
         await setAppLocale(input.interfaceLocale === 'uk' ? 'uk' : 'en')
@@ -111,6 +125,10 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
       }
     } catch (submitError) {
       setErrorMessage(getGraphqlErrorMessage(submitError, t('settings.saveError')))
+      if (input.themePreference) {
+        failedThemeRef.current = input.themePreference
+        await setThemePreference(previousTheme)
+      }
     } finally {
       isSubmittingRef.current = false
 
@@ -143,9 +161,9 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
           <Controller
             control={control}
             name="themePreference"
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { onChange } }) => (
               <ThemePreferenceField
-                value={value}
+                value={themePreference}
                 onCommit={(preference) => {
                   onChange(preference)
                   void commit({ themePreference: preference })
