@@ -23,7 +23,7 @@ export function MyDecksScreen() {
   } = useStudyLanguageContext()
 
   const [updateSettings] = useUpdateMySettingsMutation({
-    refetchQueries: ['StudyLanguageBootstrap', 'DecksPage'],
+    refetchQueries: ['DecksPage'],
   })
 
   const { data, error, loading, refetch } = useDecksPageQuery({

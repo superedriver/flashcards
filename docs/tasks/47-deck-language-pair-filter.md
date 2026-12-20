@@ -271,3 +271,30 @@ TASK-47.06 Tests and smoke testing
 ```
 
 ---
+
+# TASK-47.07 Bugfix: showAllSourceLanguages toggle causes redirect to home
+
+## Status
+
+DONE
+
+## Context
+
+After TASK-47.05, the toggle called `useUpdateMySettingsMutation` with `refetchQueries: ['StudyLanguageBootstrap', 'DecksPage']`. Refetching `StudyLanguageBootstrap` set `bootstrapLoading = true` in `useStudyLanguageContext`, which caused `useStudyLanguageOnboardingGate` to return `status: 'loading'`. The tabs layout replaced the whole screen with a loading overlay, then restored — appearing as a redirect to the home screen.
+
+The fix: remove `'StudyLanguageBootstrap'` from `refetchQueries`. Apollo auto-merges the mutation response into the `UserSettings` cache entry (configured as `keyFields: []` in `apollo-client.ts`), so `showAllSourceLanguages` updates in the context without a network round-trip.
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/decks/screens/my-decks-screen.tsx
+docs/tasks/47-deck-language-pair-filter.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-47.07 Bugfix: showAllSourceLanguages toggle causes redirect to home
+```
+
+---
