@@ -1235,6 +1235,7 @@ export type MySettingsQuery = {
       timezone: string
       nativeLanguage: string
       themePreference: SchemaTypes.ThemePreference
+      showAllSourceLanguages: boolean
       createdAt: string
       updatedAt: string
     }
@@ -1255,9 +1256,16 @@ export type UpdateMySettingsMutation = {
     timezone: string
     nativeLanguage: string
     themePreference: SchemaTypes.ThemePreference
+    showAllSourceLanguages: boolean
     createdAt: string
     updatedAt: string
   }
+}
+
+export type AccountThemeQueryVariables = Exact<{ [key: string]: never }>
+
+export type AccountThemeQuery = {
+  myAccount: { settings: { themePreference: SchemaTypes.ThemePreference } }
 }
 
 export type LanguagesQueryVariables = Exact<{
@@ -1296,7 +1304,11 @@ export type StudyLanguageBootstrapQueryVariables = Exact<{ [key: string]: never 
 export type StudyLanguageBootstrapQuery = {
   myAccount: {
     needsStudyLanguageOnboarding: boolean
-    settings: { activeTargetLanguage: string | null; nativeLanguage: string }
+    settings: {
+      activeTargetLanguage: string | null
+      nativeLanguage: string
+      showAllSourceLanguages: boolean
+    }
     studyLanguages: Array<{
       languageCode: string
       isActive: boolean
@@ -5857,6 +5869,7 @@ export const MySettingsDocument = gql`
         timezone
         nativeLanguage
         themePreference
+        showAllSourceLanguages
         createdAt
         updatedAt
       }
@@ -5936,6 +5949,7 @@ export const UpdateMySettingsDocument = gql`
       timezone
       nativeLanguage
       themePreference
+      showAllSourceLanguages
       createdAt
       updatedAt
     }
@@ -5980,6 +5994,86 @@ export type UpdateMySettingsMutationResult = Apollo.MutationResult<UpdateMySetti
 export type UpdateMySettingsMutationOptions = Apollo.BaseMutationOptions<
   UpdateMySettingsMutation,
   UpdateMySettingsMutationVariables
+>
+export const AccountThemeDocument = gql`
+  query AccountTheme {
+    myAccount {
+      settings {
+        themePreference
+      }
+    }
+  }
+`
+
+/**
+ * __useAccountThemeQuery__
+ *
+ * To run a query within a React component, call `useAccountThemeQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAccountThemeQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAccountThemeQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useAccountThemeQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<AccountThemeQuery, AccountThemeQueryVariables>,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useQuery<AccountThemeQuery, AccountThemeQueryVariables>(
+    AccountThemeDocument,
+    options,
+  )
+}
+export function useAccountThemeLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    AccountThemeQuery,
+    AccountThemeQueryVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useLazyQuery<AccountThemeQuery, AccountThemeQueryVariables>(
+    AccountThemeDocument,
+    options,
+  )
+}
+// @ts-ignore
+export function useAccountThemeSuspenseQuery(
+  baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<
+    AccountThemeQuery,
+    AccountThemeQueryVariables
+  >,
+): ApolloReactHooks.UseSuspenseQueryResult<AccountThemeQuery, AccountThemeQueryVariables>
+export function useAccountThemeSuspenseQuery(
+  baseOptions?:
+    | ApolloReactHooks.SkipToken
+    | ApolloReactHooks.SuspenseQueryHookOptions<AccountThemeQuery, AccountThemeQueryVariables>,
+): ApolloReactHooks.UseSuspenseQueryResult<
+  AccountThemeQuery | undefined,
+  AccountThemeQueryVariables
+>
+export function useAccountThemeSuspenseQuery(
+  baseOptions?:
+    | ApolloReactHooks.SkipToken
+    | ApolloReactHooks.SuspenseQueryHookOptions<AccountThemeQuery, AccountThemeQueryVariables>,
+) {
+  const options =
+    baseOptions === ApolloReactHooks.skipToken ? baseOptions : { ...defaultOptions, ...baseOptions }
+  return ApolloReactHooks.useSuspenseQuery<AccountThemeQuery, AccountThemeQueryVariables>(
+    AccountThemeDocument,
+    options,
+  )
+}
+export type AccountThemeQueryHookResult = ReturnType<typeof useAccountThemeQuery>
+export type AccountThemeLazyQueryHookResult = ReturnType<typeof useAccountThemeLazyQuery>
+export type AccountThemeSuspenseQueryHookResult = ReturnType<typeof useAccountThemeSuspenseQuery>
+export type AccountThemeQueryResult = Apollo.QueryResult<
+  AccountThemeQuery,
+  AccountThemeQueryVariables
 >
 export const LanguagesDocument = gql`
   query Languages($search: String) {
@@ -6157,6 +6251,7 @@ export const StudyLanguageBootstrapDocument = gql`
       settings {
         activeTargetLanguage
         nativeLanguage
+        showAllSourceLanguages
       }
       studyLanguages {
         languageCode

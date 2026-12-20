@@ -6,6 +6,7 @@ export const decksEn = {
     loadError: 'Could not load decks.',
     empty: 'You have no decks yet.',
     emptyAction: 'Create your first deck',
+    showAllSourceLanguages: 'Show all source languages',
   },
   sections: {
     own: {

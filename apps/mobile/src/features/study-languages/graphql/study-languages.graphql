@@ -29,6 +29,7 @@ query StudyLanguageBootstrap {
     settings {
       activeTargetLanguage
       nativeLanguage
+      showAllSourceLanguages
     }
     studyLanguages {
       languageCode

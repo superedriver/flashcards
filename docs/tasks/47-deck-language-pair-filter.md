@@ -205,7 +205,7 @@ TASK-47.04 Backend: apply language pair filter to HomeLearningProgress and Start
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
@@ -219,13 +219,17 @@ The Decks screen has no toggle. `showAllSourceLanguages` is now in `UserSettings
 - Add the i18n key to `en` and `uk` locale files.
 - The `DecksPageInput` no longer needs a client-side `sourceLanguage` parameter — the backend reads it from settings.
 
-## Files to Modify
+## Files Modified
 
 ```txt
+apps/mobile/src/features/settings/graphql/settings.graphql
+apps/mobile/src/features/study-languages/graphql/study-languages.graphql
+apps/mobile/src/features/study-languages/hooks/use-study-language-context.ts
 apps/mobile/src/features/decks/screens/my-decks-screen.tsx
-apps/mobile/src/features/decks/components/decks-page-sections.tsx
 apps/mobile/src/i18n/resources/en/decks.ts
 apps/mobile/src/i18n/resources/uk/decks.ts
+apps/mobile/src/graphql/generated/schema.ts
+apps/mobile/src/graphql/generated/operations.ts
 ```
 
 ## Expected Commit Message
