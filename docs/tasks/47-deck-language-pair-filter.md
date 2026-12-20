@@ -52,7 +52,7 @@ An active lesson keeps its already-built card queue when the filter changes.
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
