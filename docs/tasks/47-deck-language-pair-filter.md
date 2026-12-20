@@ -85,7 +85,7 @@ TASK-47.01 Docs: document language filtering rules
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 

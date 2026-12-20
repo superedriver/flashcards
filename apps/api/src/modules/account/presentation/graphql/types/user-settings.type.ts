@@ -37,6 +37,9 @@ export class UserSettingsType {
   activeTargetLanguage: string | null;
 
   @Field()
+  showAllSourceLanguages: boolean;
+
+  @Field()
   createdAt: Date;
 
   @Field()

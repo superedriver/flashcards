@@ -26,4 +26,7 @@ export class UpdateSettingsInput {
 
   @Field({ nullable: true })
   nativeLanguage?: string;
+
+  @Field({ nullable: true })
+  showAllSourceLanguages?: boolean;
 }
