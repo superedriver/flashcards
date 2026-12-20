@@ -5,6 +5,7 @@ import { Input, useTheme } from 'tamagui'
 
 type AppInputProps = ComponentProps<typeof Input> & {
   hasError?: boolean
+  hasRightIcon?: boolean
   onPaste?: (event: {
     clipboardData?: { getData: (type: string) => string }
     nativeEvent?: { clipboardData?: { getData: (type: string) => string } }
@@ -17,6 +18,7 @@ export function AppInput({
   accessibilityLabel,
   accessibilityRole = 'text',
   hasError,
+  hasRightIcon,
   onBlur,
   onFocus,
   secureTextEntry,
@@ -32,17 +34,16 @@ export function AppInput({
       ? theme.appLink.get()
       : theme.appBorder.get()
 
-  const borderWidth = focused && !hasError ? 2 : 1
-
   const baseStyle = {
     backgroundColor: theme.appCard.get(),
     borderColor,
     borderRadius: 8,
-    borderWidth,
+    borderWidth: 1,
     color: theme.appText.get(),
     fontSize: 16,
+    minHeight: 48,
     paddingHorizontal: 12,
-    paddingRight: secureTextEntry !== undefined ? 44 : 12,
+    paddingRight: hasRightIcon ? 44 : 12,
     ...((style as object) ?? {}),
   }
 

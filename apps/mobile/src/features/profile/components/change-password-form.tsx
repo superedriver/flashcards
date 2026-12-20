@@ -130,6 +130,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.currentPassword')}
                   autoComplete="current-password"
+                  hasError={Boolean(errors.currentPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showCurrentPassword}
                   value={value}
@@ -180,6 +182,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.newPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.newPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showNewPassword}
                   value={value}
@@ -236,6 +240,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.confirmNewPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.confirmNewPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showConfirm}
                   value={value}

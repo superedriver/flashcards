@@ -47,7 +47,7 @@ export function AppButton({
   const bgStyle =
     variant === 'outline'
       ? {
-          backgroundColor: bgTokens[tone],
+          backgroundColor: 'transparent',
           borderColor: borderTokens[tone],
           borderWidth: 1,
           opacity: disabled ? 0.6 : 1,

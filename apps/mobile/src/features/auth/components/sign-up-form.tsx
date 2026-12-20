@@ -132,6 +132,7 @@ export function SignUpForm() {
                 accessibilityLabel={t('auth.email')}
                 autoCapitalize="none"
                 autoComplete="email"
+                hasError={Boolean(errors.email)}
                 keyboardType="email-address"
                 placeholder="you@example.com"
                 value={value}
@@ -157,6 +158,8 @@ export function SignUpForm() {
                 <AppInput
                   accessibilityLabel={t('auth.password')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.password)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   value={value}
@@ -209,6 +212,8 @@ export function SignUpForm() {
                 <AppInput
                   accessibilityLabel={t('auth.confirmPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.confirmPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showConfirm}
                   value={value}

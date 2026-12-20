@@ -255,3 +255,37 @@ TASK-46.07 Frontend: style AppInput with theme tokens, replace emoji eye icons
 ```
 
 ---
+
+# TASK-46.08 Frontend: fix AppButton outline colors and AppInput error/focus props
+
+## Status
+
+IN PROGRESS
+
+## Context
+
+`AppButton` with `variant="outline"` used the same `backgroundColor` as `solid` — making text invisible (1:1 contrast ratio). `AppInput` had `borderWidth: 2` on focus (causing layout shift), no `minHeight`, `paddingRight: 44` applied to all password fields regardless of icon presence, and `hasError` was not passed from any form.
+
+## Goal
+
+- `AppButton outline`: set `backgroundColor: 'transparent'`
+- `AppInput`: use `borderWidth: 1` always, add `minHeight: 48`, replace `secureTextEntry` guard with `hasRightIcon` prop
+- Pass `hasError` and `hasRightIcon` from all password forms
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/ui/primitives/app-input.tsx
+apps/mobile/src/features/auth/components/sign-in-form.tsx
+apps/mobile/src/features/auth/components/sign-up-form.tsx
+apps/mobile/src/features/profile/components/change-password-form.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.08 Frontend: fix AppButton outline colors and AppInput error/focus props
+```
+
+---

@@ -118,6 +118,7 @@ export function SignInForm() {
                 accessibilityLabel={t('auth.email')}
                 autoCapitalize="none"
                 autoComplete="email"
+                hasError={Boolean(errors.email)}
                 keyboardType="email-address"
                 placeholder="you@example.com"
                 value={value}
@@ -152,6 +153,8 @@ export function SignInForm() {
                 <AppInput
                   accessibilityLabel={t('auth.password')}
                   autoComplete="current-password"
+                  hasError={Boolean(errors.password)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   value={value}
