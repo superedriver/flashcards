@@ -33,6 +33,7 @@ const settings: UserSettings = {
   lessonSize: 20,
   nativeLanguage: 'en',
   activeTargetLanguage: 'es',
+  showAllSourceLanguages: false,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   updatedAt: new Date('2026-01-01T00:00:00.000Z'),
 };
@@ -228,11 +229,13 @@ describe('HomeLearningProgressUseCase', () => {
     ).toHaveBeenCalledWith({
       userId: 'owner-1',
       targetLanguage: 'es',
+      sourceLanguage: 'en',
     });
 
     const dueInput = countDueForOwnDecksWithTargetLanguage.mock.calls[0]![0];
     expect(dueInput.userId).toBe('owner-1');
     expect(dueInput.targetLanguage).toBe('es');
+    expect(dueInput.sourceLanguage).toBe('en');
     expect(dueInput.now).toBeInstanceOf(Date);
   });
 });

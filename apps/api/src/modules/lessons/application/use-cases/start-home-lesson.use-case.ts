@@ -113,9 +113,19 @@ export class StartHomeLessonUseCase {
       settings.lessonSize,
     );
 
+    const activeSourceLanguage =
+      settings.showAllSourceLanguages || !settings.nativeLanguage
+        ? null
+        : settings.nativeLanguage;
+
     const ownedDecks = (
       await this.deckRepository.findByOwner(input.currentUser.id)
-    ).filter((deck) => deck.targetLanguage === targetLanguage);
+    ).filter(
+      (deck) =>
+        deck.targetLanguage === targetLanguage &&
+        (activeSourceLanguage === null ||
+          deck.sourceLanguage === activeSourceLanguage),
+    );
 
     let totalCards = 0;
     const cardsById = new Map<string, Card>();
@@ -145,6 +155,7 @@ export class StartHomeLessonUseCase {
           {
             userId: input.currentUser.id,
             targetLanguage,
+            sourceLanguage: activeSourceLanguage,
             now,
             limit: lessonSize,
           },

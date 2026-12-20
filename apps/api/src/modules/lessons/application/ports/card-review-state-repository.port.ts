@@ -45,6 +45,7 @@ export type CardReviewStateRepositoryPort = {
   findDueCandidatesForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
     now: Date;
     limit?: number;
   }): Promise<LessonQueueCandidate[]>;
@@ -61,6 +62,7 @@ export type CardReviewStateRepositoryPort = {
   countDueForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
     now: Date;
   }): Promise<number>;
   countLearningGroupsForDeck(input: {
@@ -70,6 +72,7 @@ export type CardReviewStateRepositoryPort = {
   countLearningGroupsForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
   }): Promise<LearningGroupCounts>;
   findNextDueAtForDeck(input: {
     userId: string;

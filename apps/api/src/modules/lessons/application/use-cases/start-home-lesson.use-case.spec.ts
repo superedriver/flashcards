@@ -36,6 +36,7 @@ const settings: UserSettings = {
   lessonSize: 20,
   nativeLanguage: 'en',
   activeTargetLanguage: 'es',
+  showAllSourceLanguages: false,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   updatedAt: new Date('2026-01-01T00:00:00.000Z'),
 };

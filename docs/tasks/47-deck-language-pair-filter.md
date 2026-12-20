@@ -168,7 +168,7 @@ TASK-47.03 Backend: filter own, group, and public decks by language pair
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
@@ -182,9 +182,11 @@ TODO
 - An already-started session is not affected — `StartHomeLessonUseCase` only builds a new queue; in-progress sessions keep their existing cards.
 - Update specs for both use-cases.
 
-## Files to Modify
+## Files Modified
 
 ```txt
+apps/api/src/modules/lessons/application/ports/card-review-state-repository.port.ts
+apps/api/src/modules/lessons/infrastructure/persistence/prisma-card-review-state.repository.ts
 apps/api/src/modules/lessons/application/use-cases/home-learning-progress.use-case.ts
 apps/api/src/modules/lessons/application/use-cases/home-learning-progress.use-case.spec.ts
 apps/api/src/modules/lessons/application/use-cases/start-home-lesson.use-case.ts

@@ -86,10 +86,20 @@ export class HomeLearningProgressUseCase {
       };
     }
 
+    const activeSourceLanguage =
+      settings.showAllSourceLanguages || !settings.nativeLanguage
+        ? null
+        : settings.nativeLanguage;
+
     const now = new Date();
     const ownedDecks = (
       await this.deckRepository.findByOwner(input.currentUser.id)
-    ).filter((deck) => deck.targetLanguage === activeTargetLanguage);
+    ).filter(
+      (deck) =>
+        deck.targetLanguage === activeTargetLanguage &&
+        (activeSourceLanguage === null ||
+          deck.sourceLanguage === activeSourceLanguage),
+    );
 
     let totalCardCount = 0;
     for (const deck of ownedDecks) {
@@ -101,6 +111,7 @@ export class HomeLearningProgressUseCase {
         {
           userId: input.currentUser.id,
           targetLanguage: activeTargetLanguage,
+          sourceLanguage: activeSourceLanguage,
         },
       );
 
@@ -109,6 +120,7 @@ export class HomeLearningProgressUseCase {
         {
           userId: input.currentUser.id,
           targetLanguage: activeTargetLanguage,
+          sourceLanguage: activeSourceLanguage,
           now,
         },
       );
