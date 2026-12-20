@@ -156,6 +156,9 @@ export class PrismaDeckRepository implements DeckRepositoryPort {
         : input.targetLanguage
           ? { targetLanguage: input.targetLanguage }
           : {}),
+      ...(input.sourceLanguage != null
+        ? { sourceLanguage: input.sourceLanguage }
+        : {}),
       ...(query
         ? {
             OR: [

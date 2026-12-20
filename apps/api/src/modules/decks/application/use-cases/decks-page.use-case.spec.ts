@@ -1,18 +1,40 @@
 import { jest } from '@jest/globals';
 import { ErrorCodes } from '../../../../common/errors';
-import { SafeUser } from '../../../auth/domain/types';
+import { UserSettings } from '../../../account/domain/types';
+import { UserWithPassword } from '../../../auth/application/ports/user-repository.port';
 import { Deck } from '../../domain/types';
 import { DecksPageUseCase } from './decks-page.use-case';
 
-const safeUser: SafeUser = {
+const safeUser: UserWithPassword = {
   id: 'user-1',
   email: 'user@example.com',
   role: 'USER',
   emailVerifiedAt: null,
   blockedAt: null,
+  passwordHash: null,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   updatedAt: new Date('2026-01-01T00:00:00.000Z'),
 };
+
+function makeSettings(overrides?: Partial<UserSettings>): UserSettings {
+  return {
+    id: 'settings-1',
+    userId: 'user-1',
+    interfaceLocale: 'en',
+    themePreference: 'SYSTEM',
+    notificationsEnabled: false,
+    reminderTime: '09:00',
+    timezone: 'UTC',
+    audioAutoplayEnabled: false,
+    lessonSize: 10,
+    nativeLanguage: 'uk',
+    activeTargetLanguage: null,
+    showAllSourceLanguages: false,
+    createdAt: new Date('2026-01-01T00:00:00.000Z'),
+    updatedAt: new Date('2026-01-01T00:00:00.000Z'),
+    ...overrides,
+  };
+}
 
 function makeDeck(
   overrides: Partial<Deck> & Pick<Deck, 'id' | 'ownerId'>,
@@ -34,7 +56,8 @@ function makeDeck(
 }
 
 function createUseCase(options?: {
-  user?: SafeUser | null;
+  user?: UserWithPassword | null;
+  settings?: UserSettings | null;
   ownedDecks?: Deck[];
   sharedDecks?: Deck[];
   publicMatching?: Deck[];
@@ -43,12 +66,20 @@ function createUseCase(options?: {
   const findById = jest
     .fn()
     .mockResolvedValue(options?.user === undefined ? safeUser : options.user);
+  const findByUserId = jest
+    .fn()
+    .mockResolvedValue(
+      options?.settings === undefined ? makeSettings() : options.settings,
+    );
   const findByOwner = jest.fn().mockResolvedValue(options?.ownedDecks ?? []);
   const findSharedDecksForUser = jest
     .fn()
     .mockResolvedValue(options?.sharedDecks ?? []);
   const searchPublicApproved = jest
-    .fn()
+    .fn<
+      Promise<{ items: Deck[]; total: number }>,
+      [{ targetLanguage?: string | null; requireNullTargetLanguage?: boolean }]
+    >()
     .mockImplementation(
       (input: {
         targetLanguage?: string | null;
@@ -73,6 +104,7 @@ function createUseCase(options?: {
       findById,
       findByEmail: jest.fn(),
       create: jest.fn(),
+      createOAuthUser: jest.fn(),
       markEmailVerified: jest.fn(),
       updatePasswordHash: jest.fn(),
       deleteById: jest.fn(),
@@ -98,9 +130,21 @@ function createUseCase(options?: {
       findSharedDecksForUser,
       userHasAccessToDeck: jest.fn(),
     },
+    {
+      findByUserId,
+      createForUser: jest.fn(),
+      update: jest.fn(),
+      findWithNotificationsEnabled: jest.fn(),
+    },
   );
 
-  return { useCase, findByOwner, findSharedDecksForUser, searchPublicApproved };
+  return {
+    useCase,
+    findByOwner,
+    findSharedDecksForUser,
+    searchPublicApproved,
+    findByUserId,
+  };
 }
 
 describe('DecksPageUseCase', () => {
@@ -168,6 +212,7 @@ describe('DecksPageUseCase', () => {
       id: 'own-shared-en',
       ownerId: 'user-1',
       targetLanguage: 'en',
+      sourceLanguage: 'uk',
     });
 
     const { useCase, searchPublicApproved } = createUseCase({
@@ -206,5 +251,115 @@ describe('DecksPageUseCase', () => {
       ['group-null', 'GROUP'],
       ['public-null', 'PUBLIC'],
     ]);
+  });
+
+  it('Mode A: filters own/group decks by sourceLanguage when showAllSourceLanguages=false and nativeLanguage is set', async () => {
+    const ownUk = makeDeck({
+      id: 'own-uk',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'uk',
+    });
+    const ownPl = makeDeck({
+      id: 'own-pl',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'pl',
+    });
+    const sharedUk = makeDeck({
+      id: 'shared-uk',
+      ownerId: 'other',
+      targetLanguage: 'en',
+      sourceLanguage: 'uk',
+    });
+    const sharedPl = makeDeck({
+      id: 'shared-pl',
+      ownerId: 'other',
+      targetLanguage: 'en',
+      sourceLanguage: 'pl',
+    });
+
+    const { useCase, searchPublicApproved } = createUseCase({
+      settings: makeSettings({
+        nativeLanguage: 'uk',
+        showAllSourceLanguages: false,
+      }),
+      ownedDecks: [ownUk, ownPl],
+      sharedDecks: [sharedUk, sharedPl],
+    });
+
+    const result = await useCase.execute({
+      currentUserId: 'user-1',
+      activeTargetLanguage: 'en',
+    });
+
+    expect(result.ownDecks.map((d) => d.id)).toEqual(['own-uk']);
+    expect(result.groupDecks.map((d) => d.id)).toEqual(['shared-uk']);
+    expect(searchPublicApproved).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'en', sourceLanguage: 'uk' }),
+    );
+  });
+
+  it('Mode B: does not filter by sourceLanguage when showAllSourceLanguages=true', async () => {
+    const ownUk = makeDeck({
+      id: 'own-uk',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'uk',
+    });
+    const ownPl = makeDeck({
+      id: 'own-pl',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'pl',
+    });
+
+    const { useCase, searchPublicApproved } = createUseCase({
+      settings: makeSettings({
+        nativeLanguage: 'uk',
+        showAllSourceLanguages: true,
+      }),
+      ownedDecks: [ownUk, ownPl],
+    });
+
+    const result = await useCase.execute({
+      currentUserId: 'user-1',
+      activeTargetLanguage: 'en',
+    });
+
+    expect(result.ownDecks.map((d) => d.id)).toEqual(['own-uk', 'own-pl']);
+    expect(searchPublicApproved).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'en', sourceLanguage: null }),
+    );
+  });
+
+  it('Mode B: does not filter by sourceLanguage when settings are absent', async () => {
+    const ownUk = makeDeck({
+      id: 'own-uk',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'uk',
+    });
+    const ownPl = makeDeck({
+      id: 'own-pl',
+      ownerId: 'user-1',
+      targetLanguage: 'en',
+      sourceLanguage: 'pl',
+    });
+
+    const { useCase, searchPublicApproved } = createUseCase({
+      settings: null,
+      ownedDecks: [ownUk, ownPl],
+    });
+
+    const result = await useCase.execute({
+      currentUserId: 'user-1',
+      activeTargetLanguage: 'en',
+    });
+
+    expect(result.ownDecks.map((d) => d.id)).toEqual(['own-uk', 'own-pl']);
+    expect(searchPublicApproved).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'en', sourceLanguage: null }),
+    );
   });
 });

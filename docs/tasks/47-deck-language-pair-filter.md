@@ -132,7 +132,7 @@ TASK-47.02 Backend: add showAllSourceLanguages to UserSettings
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
@@ -147,7 +147,7 @@ TODO
 - `PrismaDeckRepository`: apply `sourceLanguage` filter in the WHERE clause before LIMIT.
 - Update `decks-page.use-case.spec.ts` with cases for both filter modes.
 
-## Files to Modify
+## Files Modified
 
 ```txt
 apps/api/src/modules/decks/application/use-cases/decks-page.use-case.ts

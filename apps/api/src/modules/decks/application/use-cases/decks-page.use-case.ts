@@ -5,6 +5,10 @@ import {
   UserRepositoryPort,
 } from '../../../auth/application/ports/user-repository.port';
 import {
+  USER_SETTINGS_REPOSITORY,
+  UserSettingsRepositoryPort,
+} from '../../../account/application/ports/user-settings-repository.port';
+import {
   DECK_GROUP_SHARE_REPOSITORY,
   DeckGroupShareRepositoryPort,
 } from '../../../groups/application/ports/deck-group-share-repository.port';
@@ -42,6 +46,8 @@ export class DecksPageUseCase {
     private readonly deckRepository: DeckRepositoryPort,
     @Inject(DECK_GROUP_SHARE_REPOSITORY)
     private readonly deckGroupShareRepository: DeckGroupShareRepositoryPort,
+    @Inject(USER_SETTINGS_REPOSITORY)
+    private readonly userSettingsRepository: UserSettingsRepositoryPort,
   ) {}
 
   async execute(input: DecksPageUseCaseInput): Promise<DecksPageUseCaseResult> {
@@ -49,7 +55,10 @@ export class DecksPageUseCase {
       input.activeTargetLanguage,
     );
 
-    const user = await this.userRepository.findById(input.currentUserId);
+    const [user, settings] = await Promise.all([
+      this.userRepository.findById(input.currentUserId),
+      this.userSettingsRepository.findByUserId(input.currentUserId),
+    ]);
 
     if (!user) {
       throw new ApplicationError(ErrorCodes.UNAUTHORIZED, 'Unauthorized');
@@ -59,6 +68,11 @@ export class DecksPageUseCase {
       throw new ApplicationError(ErrorCodes.USER_BLOCKED, 'User is blocked');
     }
 
+    const showAllSourceLanguages = settings?.showAllSourceLanguages ?? false;
+    const nativeLanguage = settings?.nativeLanguage ?? null;
+    const activeSourceLanguage =
+      showAllSourceLanguages || nativeLanguage === null ? null : nativeLanguage;
+
     const [ownedDecks, sharedDecks, publicMatching, publicNullLanguage] =
       await Promise.all([
         this.deckRepository.findByOwner(input.currentUserId),
@@ -67,6 +81,7 @@ export class DecksPageUseCase {
         ),
         this.deckRepository.searchPublicApproved({
           targetLanguage: activeTargetLanguage,
+          sourceLanguage: activeSourceLanguage,
           limit: PUBLIC_SECTION_LIMIT,
           offset: 0,
         }),
@@ -78,7 +93,11 @@ export class DecksPageUseCase {
       ]);
 
     const ownDecks = ownedDecks
-      .filter((deck) => deck.targetLanguage === activeTargetLanguage)
+      .filter(
+        (deck) =>
+          deck.targetLanguage === activeTargetLanguage &&
+          this.matchesSourceLanguage(deck, activeSourceLanguage),
+      )
       .map((deck) => this.withOrigin(deck, 'OWN'));
 
     const ownedIds = new Set(ownedDecks.map((deck) => deck.id));
@@ -87,7 +106,8 @@ export class DecksPageUseCase {
       .filter(
         (deck) =>
           deck.targetLanguage === activeTargetLanguage &&
-          !ownedIds.has(deck.id),
+          !ownedIds.has(deck.id) &&
+          this.matchesSourceLanguage(deck, activeSourceLanguage),
       )
       .map((deck) => this.withOrigin(deck, 'GROUP'));
 
@@ -151,6 +171,17 @@ export class DecksPageUseCase {
     }
 
     return items;
+  }
+
+  private matchesSourceLanguage(
+    deck: Deck,
+    activeSourceLanguage: string | null,
+  ): boolean {
+    if (activeSourceLanguage === null) {
+      return true;
+    }
+
+    return deck.sourceLanguage === activeSourceLanguage;
   }
 
   private withOrigin(deck: Deck, origin: DeckOrigin): DecksPageDeckItem {
