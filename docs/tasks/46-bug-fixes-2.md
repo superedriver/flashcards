@@ -122,3 +122,67 @@ TASK-46.03 Frontend: fix AppButton text colors and disabled state
 ```
 
 ---
+
+# TASK-46.04 Docs: fix task order in epics and add task description rules
+
+## Status
+
+DONE
+
+## Context
+
+Tasks in EPIC-42 and EPIC-43 were in reverse order (newest first). TASK-46.01 contained draft content (hypothesis, investigation steps). CLAUDE.md had no rules for task description format.
+
+## Goal
+
+- Fix task order in EPIC-42 and EPIC-43 (oldest first)
+- Clean up TASK-46.01 context (remove draft content, add actual root cause)
+- Add task description rules to CLAUDE.md
+
+## Files Modified
+
+```txt
+CLAUDE.md
+docs/tasks/46-bug-fixes-2.md
+docs/tasks/done/42-bug-fixes.md
+docs/tasks/done/43-resend-email-provider.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.04 Docs: fix task order in epics and add task description rules
+```
+
+---
+
+# TASK-46.05 Frontend: fix AppButton TypeScript errors and onboarding screen
+
+## Status
+
+DONE
+
+## Context
+
+`AppButton` had a TypeScript conflict: Tamagui `Button` has its own `variant` prop. `Omit` did not exclude it. Also `ButtonText color` prop expected a Tamagui token type, not `string`. The onboarding screen passed `<AppText>` as children to `AppButton` (incompatible with `children?: string`) and manually duplicated button colors.
+
+## Goal
+
+- Exclude `variant` from `Omit<ComponentProps<typeof Button>>` in `AppButton`
+- Use Tamagui token keys (`'appPrimaryText'` etc.) for `ButtonText color`
+- Fix onboarding screen: replace `<AppText>` children with string, remove manual color duplication
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.05 Frontend: fix AppButton TypeScript errors and onboarding screen
+```
+
+---

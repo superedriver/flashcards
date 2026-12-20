@@ -4,7 +4,7 @@ import { Button, ButtonText, useTheme } from 'tamagui'
 
 type AppButtonVariant = 'primary' | 'danger' | 'success'
 
-type AppButtonProps = Omit<ComponentProps<typeof Button>, 'children'> & {
+type AppButtonProps = Omit<ComponentProps<typeof Button>, 'children' | 'variant'> & {
   children?: string
   variant?: AppButtonVariant
 }
@@ -20,19 +20,25 @@ export function AppButton({
 }: AppButtonProps) {
   const theme = useTheme()
 
-  const variantColors = {
-    primary: { bg: theme.appPrimary.get(), text: theme.appPrimaryText.get() },
-    danger: { bg: theme.appError.get(), text: theme.appErrorText.get() },
-    success: { bg: theme.appSuccess.get(), text: theme.appSuccessText.get() },
+  const bgColors = {
+    primary: theme.appPrimary.get(),
+    danger: theme.appError.get(),
+    success: theme.appSuccess.get(),
   }[variant]
 
+  const textTokens = {
+    primary: 'appPrimaryText',
+    danger: 'appErrorText',
+    success: 'appSuccessText',
+  } as const
+
   const bgStyle = {
-    backgroundColor: variantColors.bg,
+    backgroundColor: bgColors,
     opacity: disabled ? 0.6 : 1,
     ...((props.style as object) ?? {}),
   }
 
-  const content = <ButtonText color={variantColors.text}>{children}</ButtonText>
+  const content = <ButtonText color={textTokens[variant]}>{children}</ButtonText>
 
   if (Platform.OS === 'web') {
     return (

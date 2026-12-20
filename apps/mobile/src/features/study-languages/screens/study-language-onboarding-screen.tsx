@@ -221,17 +221,13 @@ export function StudyLanguageOnboardingScreen() {
             disabled={!bothSelected || loading}
             onPress={() => void handleSubmit()}
             style={{
-              backgroundColor: bothSelected ? theme.appLink.get() : theme.appSubtle.get(),
-              borderColor: bothSelected ? theme.appLink.get() : theme.appBorder.get(),
               borderRadius: 10,
               height: 48,
             }}
           >
-            <AppText style={{ color: theme.appPrimaryText.get(), fontSize: 16, fontWeight: '600' }}>
-              {loading
-                ? t('studyLanguages.onboarding.submitting')
-                : t('studyLanguages.onboarding.submit')}
-            </AppText>
+            {loading
+              ? t('studyLanguages.onboarding.submitting')
+              : t('studyLanguages.onboarding.submit')}
           </AppButton>
         </View>
       </View>
