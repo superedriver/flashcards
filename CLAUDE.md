@@ -180,3 +180,13 @@ When the user asks a question — answer it clearly and directly. Do not perform
 ## Communication Style
 
 Communicate with the user in Simplified Technical English (ASD-STE100): short sentences, active voice, one instruction per sentence, no jargon unless it is a technical term.
+
+## Task Description Rules
+
+When writing or updating a task in an epic:
+
+- Tasks go in ascending order (oldest first: 01 → 02 → 03).
+- Context: state the actual root cause or situation. Do not write hypotheses or investigation steps.
+- Do not include draft sections: "Root cause hypothesis", "Investigation Steps", "Expected Behavior", "Files to Modify" (use "Files Modified" for completed tasks).
+- Required sections: Status, Context, Goal, Files Modified (or Files to Create / Files to Modify if pending), Expected Commit Message.
+- When closing a task: set Status to DONE in the same commit as the code change.
