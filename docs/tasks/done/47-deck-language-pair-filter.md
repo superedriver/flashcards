@@ -2,7 +2,7 @@
 
 ## Epic Status
 
-IN PROGRESS
+DONE
 
 ## Related Documents
 
