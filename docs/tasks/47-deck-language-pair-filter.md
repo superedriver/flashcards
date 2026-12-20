@@ -244,7 +244,7 @@ TASK-47.05 Frontend: integrate language pair filter toggle
 
 ## Status
 
-TODO
+DONE
 
 ## Context
 
