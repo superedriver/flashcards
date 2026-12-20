@@ -81,6 +81,8 @@ export function GoogleLoginButton() {
         accessibilityHint={t('auth.google.hint')}
         accessibilityLabel={t('auth.google.label')}
         disabled={isLoading}
+        tone="neutral"
+        variant="outline"
         onPress={() => void handlePress()}
       >
         {isLoading ? t('auth.google.loading') : t('auth.google.label')}

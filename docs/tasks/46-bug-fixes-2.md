@@ -186,3 +186,36 @@ TASK-46.05 Frontend: fix AppButton TypeScript errors and onboarding screen
 ```
 
 ---
+
+# TASK-46.06 Frontend: add tone and variant to AppButton, replace OAuthProviderButton
+
+## Status
+
+IN PROGRESS
+
+## Context
+
+OAuth buttons used a separate `OAuthProviderButton` (Pressable) with outline style. `AppButton` only supported solid primary/danger/success colors. This duplicated layout, spacing, disabled state, and press feedback logic across two components.
+
+## Goal
+
+- Add `tone?: 'primary' | 'neutral' | 'danger' | 'success'` and `variant?: 'solid' | 'outline'` to `AppButton`
+- Remove `OAuthProviderButton` from `oauth-buttons.tsx`
+- Use `AppButton` with `tone="neutral" variant="outline"` for all OAuth buttons
+- Update `google-login-button.tsx` to use `tone="neutral" variant="outline"`
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/features/auth/components/oauth-buttons.tsx
+apps/mobile/src/features/auth/components/google-login-button.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.06 Frontend: add tone and variant to AppButton, replace OAuthProviderButton
+```
+
+---

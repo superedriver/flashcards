@@ -3,7 +3,7 @@ import { useMutation } from '@apollo/client/react'
 import { useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Platform, Pressable, View } from 'react-native'
+import { Platform, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
 import { applyAuthPayload } from '@/features/auth/services/auth-session'
@@ -11,7 +11,7 @@ import { isAppleAuthAvailable, signInWithApple } from '@/features/auth/services/
 import { useGoogleAuth } from '@/features/auth/services/google-auth.service'
 import { mapSafeUserToAuthUser } from '@/features/auth/state/auth-store'
 import { getPostAuthRedirectHref } from '@/features/auth/utils/get-post-auth-redirect'
-import { AppText } from '@/ui/primitives'
+import { AppButton, AppText } from '@/ui/primitives'
 
 const GOOGLE_AUTH_MUTATION = gql`
   mutation GoogleAuth($input: GoogleOAuthInput!) {
@@ -136,19 +136,25 @@ export function OAuthButtons() {
   return (
     <View style={{ gap: 10 }}>
       {isGoogleConfigured ? (
-        <OAuthProviderButton
+        <AppButton
           disabled={loadingProvider !== null}
-          label={loadingProvider === 'google' ? t('auth.google.loading') : t('auth.google.label')}
+          tone="neutral"
+          variant="outline"
           onPress={() => void handleGoogle()}
-        />
+        >
+          {loadingProvider === 'google' ? t('auth.google.loading') : t('auth.google.label')}
+        </AppButton>
       ) : null}
 
       {isAppleAvailable ? (
-        <OAuthProviderButton
+        <AppButton
           disabled={loadingProvider !== null}
-          label={loadingProvider === 'apple' ? t('auth.apple.loading') : t('auth.apple.label')}
+          tone="neutral"
+          variant="outline"
           onPress={() => void handleApple()}
-        />
+        >
+          {loadingProvider === 'apple' ? t('auth.apple.loading') : t('auth.apple.label')}
+        </AppButton>
       ) : null}
 
       {error ? (
@@ -157,41 +163,5 @@ export function OAuthButtons() {
         </AppText>
       ) : null}
     </View>
-  )
-}
-
-function OAuthProviderButton({
-  label,
-  disabled,
-  onPress,
-}: {
-  label: string
-  disabled: boolean
-  onPress: () => void
-}) {
-  const theme = useTheme()
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      style={({ pressed }) => ({
-        alignItems: 'center',
-        backgroundColor: pressed ? theme.appSubtle.get() : theme.appBackground.get(),
-        borderColor: theme.appBorder.get(),
-        borderRadius: 8,
-        borderWidth: 1,
-        justifyContent: 'center',
-        minHeight: 44,
-        opacity: disabled ? 0.6 : 1,
-        paddingHorizontal: 16,
-        paddingVertical: 10,
-      })}
-      onPress={onPress}
-    >
-      <AppText style={{ color: theme.appText.get(), fontSize: 15, fontWeight: '500' }}>
-        {label}
-      </AppText>
-    </Pressable>
   )
 }
