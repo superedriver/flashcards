@@ -219,3 +219,39 @@ TASK-46.06 Frontend: add tone and variant to AppButton, replace OAuthProviderBut
 ```
 
 ---
+
+# TASK-46.07 Frontend: style AppInput with theme tokens, replace emoji eye icons
+
+## Status
+
+IN PROGRESS
+
+## Context
+
+`AppInput` had no custom styles — it used Tamagui's internal defaults. Fields looked inconsistent with the rest of the UI. Password fields used emoji for show/hide toggle instead of proper icons.
+
+## Goal
+
+- Add base styles to `AppInput`: `borderRadius: 8`, `paddingHorizontal: 12`, `fontSize: 16`, `backgroundColor: appCard`, `borderColor: appBorder`, `color: appText`, `placeholderTextColor: appTextMuted`
+- Focus ring: `borderColor: appLink` via `focusStyle`
+- Error state: `hasError?: boolean` prop — `borderColor: appError`, takes priority over focus
+- Do NOT set fixed `height` — multiline fields in `CardForm`, `DeckForm`, `CsvInputForm` must keep their own height
+- For password fields: add `paddingRight` to reserve space for the eye icon
+- Replace emoji eye icons with `Ionicons` (`eye` / `eye-off`) in all password fields
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-input.tsx
+apps/mobile/src/features/auth/components/sign-in-form.tsx
+apps/mobile/src/features/auth/components/sign-up-form.tsx
+apps/mobile/src/features/profile/components/change-password-form.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.07 Frontend: style AppInput with theme tokens, replace emoji eye icons
+```
+
+---

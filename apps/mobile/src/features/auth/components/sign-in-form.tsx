@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router'
 import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -176,7 +177,11 @@ export function SignInForm() {
               }}
               onPress={() => setShowPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           <AuthFieldError message={errors.password?.message} />

@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router'
 import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -186,7 +187,11 @@ export function SignUpForm() {
               }}
               onPress={() => setShowPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {showChecklist ? <PasswordStrengthChecklist password={passwordValue} /> : null}
@@ -232,7 +237,11 @@ export function SignUpForm() {
               }}
               onPress={() => setShowConfirm((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showConfirm ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showConfirm ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {confirmValue.length > 0 ? (

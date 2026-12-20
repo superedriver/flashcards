@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -156,7 +157,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowCurrentPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showCurrentPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showCurrentPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           <AuthFieldError message={errors.currentPassword?.message} />
@@ -207,7 +212,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowNewPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showNewPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showNewPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {showChecklist ? <PasswordStrengthChecklist password={newPasswordValue} /> : null}
@@ -255,7 +264,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowConfirm((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showConfirm ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showConfirm ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {confirmValue.length > 0 ? (
