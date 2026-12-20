@@ -2,7 +2,7 @@
 
 ## Epic Status
 
-IN PROGRESS
+DONE
 
 ## Related Documents
 
@@ -191,7 +191,7 @@ TASK-46.05 Frontend: fix AppButton TypeScript errors and onboarding screen
 
 ## Status
 
-IN PROGRESS
+DONE
 
 ## Context
 
@@ -224,7 +224,7 @@ TASK-46.06 Frontend: add tone and variant to AppButton, replace OAuthProviderBut
 
 ## Status
 
-IN PROGRESS
+DONE
 
 ## Context
 
@@ -260,7 +260,7 @@ TASK-46.07 Frontend: style AppInput with theme tokens, replace emoji eye icons
 
 ## Status
 
-IN PROGRESS
+DONE
 
 ## Context
 
