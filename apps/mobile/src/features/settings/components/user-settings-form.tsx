@@ -49,7 +49,7 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
 
   const { data, error, loading, refetch } = useMySettingsQuery()
   const [updateSettings] = useUpdateMySettingsMutation({
-    refetchQueries: ['MySettings', 'StudyLanguageBootstrap'],
+    refetchQueries: ['MySettings'],
   })
   const pendingInputRef = useRef<UpdateSettingsInput>({})
 
@@ -156,7 +156,7 @@ export function UserSettingsForm({ notificationsSlot }: UserSettingsFormProps) {
     void flush()
   }
 
-  if (loading) {
+  if (loading && !data) {
     return <LoadingState message={t('settings.loading')} />
   }
 
