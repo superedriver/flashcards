@@ -289,3 +289,50 @@ TASK-46.08 Frontend: fix AppButton outline colors and AppInput error/focus props
 ```
 
 ---
+
+# TASK-46.09 Frontend: replace emoji flags with local flag images
+
+## Status
+
+DONE
+
+## Context
+
+Windows does not render regional indicator emoji as flags — users see two-letter country codes instead. The language catalog contains 108 languages with 78 unique country flags and 6 languages that use a globe icon.
+
+## Goal
+
+- Download 78 PNG flag images (96×72px, 4:3) from lipis/flag-icons v7.9.0 (MIT).
+- Store images in `apps/mobile/src/assets/flags/` with LICENSE.
+- Create `LanguageFlag` component: renders PNG via `Image` for country flags, `Ionicons globe-outline` for globe or unknown emoji.
+- Create static asset map with `getFlagImage(emoji)` and `emojiToCountryCode(emoji)` utilities.
+- Replace all `<AppText>{language.flag}</AppText>` usages with `<LanguageFlag>`.
+- Refactor `LanguageSelectorRow` in `deck-form.tsx` and `native-language-field.tsx` to render flag and name as separate elements.
+- Add ESLint override for `flag-images.ts` to allow `require()` (required by Metro bundler for static assets).
+
+## Files Modified
+
+```txt
+apps/mobile/src/assets/flags/*.png (78 files)
+apps/mobile/src/assets/flags/LICENSE
+apps/mobile/src/ui/utils/flag-images.ts
+apps/mobile/src/ui/components/language-flag.tsx
+apps/mobile/src/ui/components/index.ts
+apps/mobile/src/ui/components/field-label.tsx
+apps/mobile/src/features/study-languages/components/language-list-row.tsx
+apps/mobile/src/features/study-languages/components/study-language-selector.tsx
+apps/mobile/src/features/study-languages/components/study-languages-list-modal.tsx
+apps/mobile/src/features/study-languages/screens/study-language-onboarding-screen.tsx
+apps/mobile/src/features/decks/components/deck-language-flags.tsx
+apps/mobile/src/features/decks/components/deck-form.tsx
+apps/mobile/src/features/settings/components/native-language-field.tsx
+eslint.config.mjs
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.09 Frontend: replace emoji flags with local flag images
+```
+
+---

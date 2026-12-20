@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
+import { LanguageFlag } from '@/ui/components'
 import { AppText } from '@/ui/primitives'
 
 export type LanguageRowItem = {
@@ -42,7 +43,7 @@ export function LanguageListRow({
         paddingVertical: 12,
       }}
     >
-      <AppText style={{ fontSize: 28 }}>{language.flag}</AppText>
+      <LanguageFlag flag={language.flag} size={32} />
       <View style={{ flex: 1, gap: 2 }}>
         <AppText style={{ fontSize: 16, fontWeight: '600' }}>{language.nativeName}</AppText>
         <AppText style={{ color: theme.appTextMuted.get(), fontSize: 14 }}>

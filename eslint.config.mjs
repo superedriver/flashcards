@@ -40,6 +40,12 @@ export default [
     },
   },
   {
+    files: ['apps/mobile/src/ui/utils/flag-images.ts'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
     files: ['**/babel.config.js', '**/metro.config.js'],
     languageOptions: {
       sourceType: 'commonjs',

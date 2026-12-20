@@ -11,7 +11,7 @@ import type { SettingsFormValues } from '@/features/settings/validation/settings
 import { LanguageCatalogModal } from '@/features/study-languages/components/language-catalog-modal'
 import { useLanguagesQuery } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
-import { FormFieldError } from '@/ui/components'
+import { FormFieldError, LanguageFlag } from '@/ui/components'
 
 type NativeLanguageFieldProps = {
   control: Control<SettingsFormValues>
@@ -61,6 +61,7 @@ export function NativeLanguageField({ control, errors, onCommit }: NativeLanguag
                         gap: 4,
                       }}
                     >
+                      {language ? <LanguageFlag flag={language.flag} size={16} /> : null}
                       <AppText
                         numberOfLines={1}
                         style={{
@@ -70,7 +71,7 @@ export function NativeLanguageField({ control, errors, onCommit }: NativeLanguag
                         }}
                       >
                         {language
-                          ? `${language.flag} ${language.englishName}`
+                          ? language.englishName
                           : value || t('settings.fields.nativeLanguage.placeholder')}
                       </AppText>
                       <Ionicons color={theme.appTextMuted.get()} name="chevron-forward" size={16} />

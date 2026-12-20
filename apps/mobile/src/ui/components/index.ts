@@ -1,4 +1,5 @@
 export { EmptyState } from './empty-state'
+export { LanguageFlag } from './language-flag'
 export { ErrorState } from './error-state'
 export { FieldLabel } from './field-label'
 export { FormFieldError } from './form-field-error'

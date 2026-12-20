@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { useTheme } from 'tamagui'
 
 import { useLanguagesQuery } from '@/graphql/generated'
+import { LanguageFlag } from '@/ui/components'
 import { AppText } from '@/ui/primitives'
 
 type DeckLanguageFlagsProps = {
@@ -41,11 +42,11 @@ export function DeckLanguageFlags({
       accessibilityLabel={`${targetLanguage ?? ''} → ${sourceLanguage ?? ''}`}
       style={{ alignItems: 'center', flexDirection: 'row', gap: 6 }}
     >
-      <AppText style={{ fontSize: flagSize, lineHeight: flagSize + 4 }}>{targetFlag}</AppText>
+      <LanguageFlag flag={targetFlag} size={flagSize} />
       <AppText style={{ color: theme.appTextMuted.get(), fontSize: Math.max(12, flagSize - 6) }}>
         →
       </AppText>
-      <AppText style={{ fontSize: flagSize, lineHeight: flagSize + 4 }}>{sourceFlag}</AppText>
+      <LanguageFlag flag={sourceFlag} size={flagSize} />
     </View>
   )
 }

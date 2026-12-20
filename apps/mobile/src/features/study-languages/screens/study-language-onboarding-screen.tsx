@@ -14,7 +14,7 @@ import {
 } from '@/features/study-languages/storage/legacy-no-language-hint-storage'
 import { useCompleteStudyLanguageOnboardingMutation } from '@/graphql/generated'
 import { AppButton, AppText } from '@/ui/primitives'
-import { PageTitle, Screen } from '@/ui/components'
+import { LanguageFlag, PageTitle, Screen } from '@/ui/components'
 
 type SelectedLanguage = {
   code: string
@@ -51,7 +51,7 @@ function LanguageRow({
     >
       {language ? (
         <>
-          <AppText style={{ fontSize: 24, marginRight: 12 }}>{language.flag}</AppText>
+          <LanguageFlag flag={language.flag} size={28} />
           <AppText style={{ flex: 1, fontSize: 16, fontWeight: '500' }}>
             {language.nativeName}
           </AppText>
@@ -202,11 +202,11 @@ export function StudyLanguageOnboardingScreen() {
                 paddingVertical: 12,
               }}
             >
-              <AppText style={{ fontSize: 22 }}>{nativeLanguage.flag}</AppText>
+              <LanguageFlag flag={nativeLanguage.flag} size={26} />
               <AppText style={{ color: theme.appLink.get(), fontSize: 16, fontWeight: '600' }}>
                 →
               </AppText>
-              <AppText style={{ fontSize: 22 }}>{targetLanguage.flag}</AppText>
+              <LanguageFlag flag={targetLanguage.flag} size={26} />
               <AppText style={{ color: theme.appText.get(), fontSize: 14, marginLeft: 4 }}>
                 {nativeLanguage.englishName} → {targetLanguage.englishName}
               </AppText>
