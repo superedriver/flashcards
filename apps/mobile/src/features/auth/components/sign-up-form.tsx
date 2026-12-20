@@ -251,7 +251,6 @@ export function SignUpForm() {
 
       {/* Primary action */}
       <AppButton
-        style={{ opacity: isLoading || !allRulesMet || !passwordsMatch ? 0.6 : 1 }}
         disabled={isLoading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >

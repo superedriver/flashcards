@@ -191,11 +191,7 @@ export function SignInForm() {
       ) : null}
 
       {/* Primary action */}
-      <AppButton
-        style={{ opacity: isLoading ? 0.6 : 1 }}
-        disabled={isLoading}
-        onPress={() => void onSubmit()}
-      >
+      <AppButton disabled={isLoading} onPress={() => void onSubmit()}>
         {isLoading ? t('auth.signIn.submitting') : t('auth.signIn.submit')}
       </AppButton>
 

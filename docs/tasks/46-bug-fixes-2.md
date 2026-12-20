@@ -27,6 +27,40 @@ docs/tasks/cursor-task-template.md
 
 ---
 
+# TASK-46.03 Frontend: fix AppButton text colors and disabled state
+
+## Status
+
+DONE
+
+## Context
+
+`AppButton` used `color` via `style` which does not work in Tamagui v3. Text color must go through `ButtonText`. Also, `disabled` opacity was duplicated in every caller.
+
+## Goal
+
+- Use `ButtonText` for text color
+- Apply correct tokens: `appPrimaryText`, `appErrorText`, `appSuccessText`
+- Centralize `disabled` opacity in `AppButton`
+- Remove duplicated `style={{ opacity }}` from callers
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/features/auth/components/sign-in-form.tsx
+apps/mobile/src/features/auth/components/sign-up-form.tsx
+apps/mobile/src/features/profile/components/change-password-form.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.03 Frontend: fix AppButton text colors and disabled state
+```
+
+---
+
 # TASK-46.02 Frontend: fix AppButton colors and add variant support
 
 ## Status

@@ -272,7 +272,6 @@ export function ChangePasswordForm() {
       ) : null}
 
       <AppButton
-        style={{ opacity: loading || !allRulesMet || !passwordsMatch ? 0.6 : 1 }}
         disabled={loading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >
