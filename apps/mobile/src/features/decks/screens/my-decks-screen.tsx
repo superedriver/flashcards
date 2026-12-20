@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { useState } from 'react'
 import { Pressable, Switch, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -19,8 +20,12 @@ export function MyDecksScreen() {
   const {
     activeTargetLanguage,
     loading: studyLanguageLoading,
-    showAllSourceLanguages,
+    showAllSourceLanguages: showAllSourceLanguagesFromServer,
   } = useStudyLanguageContext()
+
+  const [showAllSourceLanguages, setShowAllSourceLanguages] = useState(
+    showAllSourceLanguagesFromServer,
+  )
 
   const [updateSettings] = useUpdateMySettingsMutation({
     refetchQueries: ['DecksPage'],
@@ -38,6 +43,7 @@ export function MyDecksScreen() {
   const goCreateDeck = () => router.push('/decks/new')
 
   const handleToggleSourceLanguages = (value: boolean) => {
+    setShowAllSourceLanguages(value)
     void updateSettings({ variables: { input: { showAllSourceLanguages: value } } })
   }
 

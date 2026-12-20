@@ -298,3 +298,36 @@ TASK-47.07 Bugfix: showAllSourceLanguages toggle causes redirect to home
 ```
 
 ---
+
+# TASK-47.08 Bugfix: showAllSourceLanguages toggle does not update UI or deck list
+
+## Status
+
+DONE
+
+## Context
+
+After TASK-47.07, the toggle still did not work: it stayed in the same position after tap and no new decks appeared. Two root causes:
+
+1. `showAllSourceLanguages` was read from `bootstrapData.myAccount.settings` via context. Apollo's `keyFields: []` singleton merge updates the `UserSettings:{}` cache entry when the mutation responds, but does not trigger a re-render of components that read it via a nested `myAccount { settings { ... } }` query — the reference chain `MyAccount:{} → UserSettings:{}` does not invalidate.
+
+2. `refetchQueries: ['DecksPage']` refetches all active `DecksPage` query instances — but the deck list was already filtered by the stale `showAllSourceLanguages` value from the server, so no visual change occurred until `showAllSourceLanguages` updated.
+
+## Fix
+
+Add a local `useState` for `showAllSourceLanguages` initialized from the server value. `handleToggleSourceLanguages` updates local state immediately (optimistic UI) and fires the mutation + `refetchQueries: ['DecksPage']` in parallel. The Switch responds instantly; the deck list refetches with the new filter value already applied on the backend.
+
+## Files Modified
+
+```txt
+apps/mobile/src/features/decks/screens/my-decks-screen.tsx
+docs/tasks/47-deck-language-pair-filter.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-47.08 Bugfix: showAllSourceLanguages toggle does not update UI or deck list
+```
+
+---
