@@ -43,11 +43,7 @@ export function ModerationDeckListItem({
       <DeckStatusBadge moderationStatus={deck.moderationStatus} visibility={deck.visibility} />
 
       {onApprove ? (
-        <AppButton
-          disabled={isSubmitting}
-          style={{ backgroundColor: theme.appSuccess.get(), color: theme.appPrimaryText.get() }}
-          onPress={() => onApprove(deck.id)}
-        >
+        <AppButton disabled={isSubmitting} variant="success" onPress={() => onApprove(deck.id)}>
           {isSubmitting ? t('admin.moderation.working') : t('admin.moderation.approve')}
         </AppButton>
       ) : null}
@@ -56,7 +52,7 @@ export function ModerationDeckListItem({
           accessibilityHint={t('admin.moderation.rejectA11yHint')}
           accessibilityLabel={t('admin.moderation.rejectA11yLabel')}
           disabled={isSubmitting}
-          style={{ backgroundColor: theme.appError.get(), color: theme.appPrimaryText.get() }}
+          variant="danger"
           onPress={() => onReject(deck.id)}
         >
           {isSubmitting ? t('admin.moderation.working') : t('admin.moderation.reject')}

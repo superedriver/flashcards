@@ -27,6 +27,40 @@ docs/tasks/cursor-task-template.md
 
 ---
 
+# TASK-46.02 Frontend: fix AppButton colors and add variant support
+
+## Status
+
+DONE
+
+## Context
+
+`AppButton` had no default colors — it used Tamagui's internal grey defaults. This caused poor contrast on the "Copy to my decks" button and other places. Each caller manually duplicated `backgroundColor: theme.appPrimary.get(), color: theme.appPrimaryText.get()`.
+
+## Goal
+
+Add `variant` prop (`'primary' | 'danger' | 'success'`, default `'primary'`) to `AppButton`. Colors come from theme tokens. Remove color duplication from all callers.
+
+## Files Modified
+
+```txt
+apps/mobile/src/ui/primitives/app-button.tsx
+apps/mobile/src/features/auth/components/sign-in-form.tsx
+apps/mobile/src/features/auth/components/sign-up-form.tsx
+apps/mobile/src/features/profile/components/change-password-form.tsx
+apps/mobile/src/features/admin/components/moderation-deck-list-item.tsx
+apps/mobile/src/features/admin/components/admin-user-list-item.tsx
+apps/mobile/src/features/public-decks/screens/public-deck-detail-screen.tsx
+```
+
+## Expected Commit Message
+
+```txt
+TASK-46.02 Frontend: fix AppButton colors and add variant support
+```
+
+---
+
 # TASK-46.01 Frontend: fix redirect to home on theme or language change
 
 ## Status

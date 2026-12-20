@@ -272,11 +272,7 @@ export function ChangePasswordForm() {
       ) : null}
 
       <AppButton
-        style={{
-          backgroundColor: theme.appPrimary.get(),
-          color: theme.appPrimaryText.get(),
-          opacity: loading || !allRulesMet || !passwordsMatch ? 0.6 : 1,
-        }}
+        style={{ opacity: loading || !allRulesMet || !passwordsMatch ? 0.6 : 1 }}
         disabled={loading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >

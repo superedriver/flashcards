@@ -192,11 +192,7 @@ export function SignInForm() {
 
       {/* Primary action */}
       <AppButton
-        style={{
-          backgroundColor: theme.appPrimary.get(),
-          color: theme.appPrimaryText.get(),
-          opacity: isLoading ? 0.6 : 1,
-        }}
+        style={{ opacity: isLoading ? 0.6 : 1 }}
         disabled={isLoading}
         onPress={() => void onSubmit()}
       >

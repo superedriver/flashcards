@@ -1,11 +1,12 @@
 import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { View } from 'react-native'
 import { useTheme } from 'tamagui'
 
 import { PublicDeckActions } from '@/features/public-decks/components/public-deck-actions'
 import { PublicDeckHeader } from '@/features/public-decks/components/public-deck-header'
 import { usePublicDeckCardsQuery, usePublicDeckQuery } from '@/graphql/generated'
-import { AppCard, AppText } from '@/ui/primitives'
+import { AppText } from '@/ui/primitives'
 import { EmptyState, ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 
 export function PublicDeckDetailScreen() {
@@ -52,7 +53,18 @@ export function PublicDeckDetailScreen() {
             </AppText>
           )}
           {cards.map((card) => (
-            <AppCard key={card.id} style={{ gap: 6, marginBottom: 12, padding: 16 }}>
+            <View
+              key={card.id}
+              style={{
+                backgroundColor: theme.appCard.get(),
+                borderColor: theme.appBorder.get(),
+                borderRadius: 8,
+                borderWidth: 1,
+                gap: 6,
+                marginBottom: 12,
+                padding: 16,
+              }}
+            >
               <AppText style={{ color: theme.appTextMuted.get(), fontSize: 12 }}>
                 #{card.position + 1}
               </AppText>
@@ -63,7 +75,7 @@ export function PublicDeckDetailScreen() {
                   {t('publicDecks.detail.example', { text: card.example })}
                 </AppText>
               ) : null}
-            </AppCard>
+            </View>
           ))}
         </>
       ) : null}
