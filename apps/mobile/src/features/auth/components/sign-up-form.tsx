@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router'
 import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -131,6 +132,7 @@ export function SignUpForm() {
                 accessibilityLabel={t('auth.email')}
                 autoCapitalize="none"
                 autoComplete="email"
+                hasError={Boolean(errors.email)}
                 keyboardType="email-address"
                 placeholder="you@example.com"
                 value={value}
@@ -156,6 +158,8 @@ export function SignUpForm() {
                 <AppInput
                   accessibilityLabel={t('auth.password')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.password)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   value={value}
@@ -186,7 +190,11 @@ export function SignUpForm() {
               }}
               onPress={() => setShowPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {showChecklist ? <PasswordStrengthChecklist password={passwordValue} /> : null}
@@ -204,6 +212,8 @@ export function SignUpForm() {
                 <AppInput
                   accessibilityLabel={t('auth.confirmPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.confirmPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showConfirm}
                   value={value}
@@ -232,7 +242,11 @@ export function SignUpForm() {
               }}
               onPress={() => setShowConfirm((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showConfirm ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showConfirm ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {confirmValue.length > 0 ? (
@@ -251,11 +265,6 @@ export function SignUpForm() {
 
       {/* Primary action */}
       <AppButton
-        style={{
-          backgroundColor: theme.appPrimary.get(),
-          color: theme.appPrimaryText.get(),
-          opacity: isLoading || !allRulesMet || !passwordsMatch ? 0.6 : 1,
-        }}
         disabled={isLoading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >

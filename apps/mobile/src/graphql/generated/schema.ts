@@ -1141,6 +1141,7 @@ export type UpdateSettingsInput = {
   nativeLanguage?: InputMaybe<Scalars['String']['input']>
   notificationsEnabled?: InputMaybe<Scalars['Boolean']['input']>
   reminderTime?: InputMaybe<Scalars['String']['input']>
+  showAllSourceLanguages?: InputMaybe<Scalars['Boolean']['input']>
   themePreference?: InputMaybe<ThemePreference>
   timezone?: InputMaybe<Scalars['String']['input']>
 }
@@ -1172,6 +1173,7 @@ export type UserSettings = {
   nativeLanguage: Scalars['String']['output']
   notificationsEnabled: Scalars['Boolean']['output']
   reminderTime: Scalars['String']['output']
+  showAllSourceLanguages: Scalars['Boolean']['output']
   themePreference: ThemePreference
   timezone: Scalars['String']['output']
   updatedAt: Scalars['DateTime']['output']

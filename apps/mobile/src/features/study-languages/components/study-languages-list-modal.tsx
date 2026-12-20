@@ -19,6 +19,7 @@ import {
   useRemoveStudyLanguageMutation,
   useStudyLanguageRemovalImpactLazyQuery,
 } from '@/graphql/generated'
+import { LanguageFlag } from '@/ui/components'
 import { AppText } from '@/ui/primitives'
 
 type StudyLanguagesListModalProps = {
@@ -180,7 +181,7 @@ export function StudyLanguagesListModal({ onClose, visible }: StudyLanguagesList
                       }}
                       onPress={() => void handleSelect(item.languageCode, item.isActive)}
                     >
-                      <AppText style={{ fontSize: 28 }}>{item.language.flag}</AppText>
+                      <LanguageFlag flag={item.language.flag} size={32} />
                       <View style={{ flex: 1, gap: 2 }}>
                         <AppText style={{ fontSize: 16, fontWeight: '600' }}>
                           {item.language.nativeName}

@@ -6,6 +6,7 @@ export const decksUk = {
     loadError: 'Не вдалося завантажити колоди.',
     empty: 'У вас ще немає колод.',
     emptyAction: 'Створіть свою першу колоду',
+    showAllSourceLanguages: 'Показати всі мови джерела',
   },
   sections: {
     own: {

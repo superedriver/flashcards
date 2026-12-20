@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -129,6 +130,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.currentPassword')}
                   autoComplete="current-password"
+                  hasError={Boolean(errors.currentPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showCurrentPassword}
                   value={value}
@@ -156,7 +159,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowCurrentPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showCurrentPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showCurrentPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           <AuthFieldError message={errors.currentPassword?.message} />
@@ -175,6 +182,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.newPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.newPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showNewPassword}
                   value={value}
@@ -207,7 +216,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowNewPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showNewPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showNewPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {showChecklist ? <PasswordStrengthChecklist password={newPasswordValue} /> : null}
@@ -227,6 +240,8 @@ export function ChangePasswordForm() {
                 <AppInput
                   accessibilityLabel={t('profile.changePassword.confirmNewPassword')}
                   autoComplete="new-password"
+                  hasError={Boolean(errors.confirmNewPassword)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showConfirm}
                   value={value}
@@ -255,7 +270,11 @@ export function ChangePasswordForm() {
               }}
               onPress={() => setShowConfirm((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showConfirm ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showConfirm ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           {confirmValue.length > 0 ? (
@@ -272,11 +291,6 @@ export function ChangePasswordForm() {
       ) : null}
 
       <AppButton
-        style={{
-          backgroundColor: theme.appPrimary.get(),
-          color: theme.appPrimaryText.get(),
-          opacity: loading || !allRulesMet || !passwordsMatch ? 0.6 : 1,
-        }}
         disabled={loading || !allRulesMet || !passwordsMatch}
         onPress={() => void onSubmit()}
       >

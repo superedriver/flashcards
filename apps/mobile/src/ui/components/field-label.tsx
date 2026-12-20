@@ -1,5 +1,6 @@
 import { View } from 'react-native'
 
+import { LanguageFlag } from '@/ui/components/language-flag'
 import { AppText } from '@/ui/primitives'
 
 type FieldLabelProps = {
@@ -14,7 +15,7 @@ export function FieldLabel({ children, flag }: FieldLabelProps) {
         <AppText accessibilityRole="text" style={{ fontWeight: '600' }}>
           {children}
         </AppText>
-        <AppText style={{ fontSize: 18, lineHeight: 22 }}>{flag}</AppText>
+        <LanguageFlag flag={flag} size={20} />
       </View>
     )
   }

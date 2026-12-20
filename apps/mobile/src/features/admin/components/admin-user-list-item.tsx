@@ -72,7 +72,7 @@ export function AdminUserListItem({
         <AppButton
           {...destructiveButtonA11yProps(t('admin.users.blockUser'))}
           disabled={isSubmitting}
-          style={{ backgroundColor: theme.appError.get(), color: theme.appPrimaryText.get() }}
+          tone="danger"
           onPress={() => onBlock(user.id)}
         >
           {isSubmitting ? t('admin.users.updating') : t('admin.users.blockUser')}

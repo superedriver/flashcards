@@ -181,8 +181,9 @@ model UserSettings {
   timezone             String          @default("UTC")
   audioAutoplayEnabled Boolean         @default(false)
   lessonSize           Int             @default(20)
-  nativeLanguage       String          @default("en")
-  activeTargetLanguage String?
+  nativeLanguage           String          @default("en")
+  activeTargetLanguage     String?
+  showAllSourceLanguages   Boolean         @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

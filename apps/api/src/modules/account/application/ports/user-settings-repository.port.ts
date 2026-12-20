@@ -13,6 +13,7 @@ export type UpdateUserSettingsInput = {
   lessonSize?: number;
   nativeLanguage?: string;
   activeTargetLanguage?: string | null;
+  showAllSourceLanguages?: boolean;
 };
 
 export type UserSettingsRepositoryPort = {

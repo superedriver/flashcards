@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
-import { Pressable } from 'react-native'
+import { useState } from 'react'
+import { Pressable, Switch, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
 import { DecksPageSections } from '@/features/decks/components/decks-page-sections'
 import { ActiveDeckPreviewBanner } from '@/features/study-languages/components/active-deck-preview-banner'
 import { useStudyLanguageContext } from '@/features/study-languages/hooks/use-study-language-context'
-import { useDecksPageQuery } from '@/graphql/generated'
+import { useDecksPageQuery, useUpdateMySettingsMutation } from '@/graphql/generated'
 import { AppText } from '@/ui/primitives'
 import { ErrorState, LoadingState, PageTitle, Screen } from '@/ui/components'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
@@ -16,7 +17,19 @@ export function MyDecksScreen() {
   const { t } = useTranslation()
   const theme = useTheme()
   const router = useRouter()
-  const { activeTargetLanguage, loading: studyLanguageLoading } = useStudyLanguageContext()
+  const {
+    activeTargetLanguage,
+    loading: studyLanguageLoading,
+    showAllSourceLanguages: showAllSourceLanguagesFromServer,
+  } = useStudyLanguageContext()
+
+  const [showAllSourceLanguages, setShowAllSourceLanguages] = useState(
+    showAllSourceLanguagesFromServer,
+  )
+
+  const [updateSettings] = useUpdateMySettingsMutation({
+    refetchQueries: ['DecksPage'],
+  })
 
   const { data, error, loading, refetch } = useDecksPageQuery({
     skip: !activeTargetLanguage,
@@ -28,6 +41,11 @@ export function MyDecksScreen() {
   })
 
   const goCreateDeck = () => router.push('/decks/new')
+
+  const handleToggleSourceLanguages = (value: boolean) => {
+    setShowAllSourceLanguages(value)
+    void updateSettings({ variables: { input: { showAllSourceLanguages: value } } })
+  }
 
   const listHeader = (
     <>
@@ -58,6 +76,18 @@ export function MyDecksScreen() {
         }
       />
       <ActiveDeckPreviewBanner />
+      <View
+        style={{
+          alignItems: 'center',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          paddingHorizontal: 16,
+          paddingVertical: 8,
+        }}
+      >
+        <AppText style={{ fontSize: 14 }}>{t('decks.myDecks.showAllSourceLanguages')}</AppText>
+        <Switch value={showAllSourceLanguages} onValueChange={handleToggleSourceLanguages} />
+      </View>
     </>
   )
 

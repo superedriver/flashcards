@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router'
 import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, View } from 'react-native'
 import { useTheme } from 'tamagui'
 
@@ -117,6 +118,7 @@ export function SignInForm() {
                 accessibilityLabel={t('auth.email')}
                 autoCapitalize="none"
                 autoComplete="email"
+                hasError={Boolean(errors.email)}
                 keyboardType="email-address"
                 placeholder="you@example.com"
                 value={value}
@@ -151,6 +153,8 @@ export function SignInForm() {
                 <AppInput
                   accessibilityLabel={t('auth.password')}
                   autoComplete="current-password"
+                  hasError={Boolean(errors.password)}
+                  hasRightIcon
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   value={value}
@@ -176,7 +180,11 @@ export function SignInForm() {
               }}
               onPress={() => setShowPassword((v) => !v)}
             >
-              <AppText style={{ fontSize: 16 }}>{showPassword ? '🙈' : '👁'}</AppText>
+              <Ionicons
+                color={theme.appTextMuted.get()}
+                name={showPassword ? 'eye-off' : 'eye'}
+                size={20}
+              />
             </Pressable>
           </View>
           <AuthFieldError message={errors.password?.message} />
@@ -191,15 +199,7 @@ export function SignInForm() {
       ) : null}
 
       {/* Primary action */}
-      <AppButton
-        style={{
-          backgroundColor: theme.appPrimary.get(),
-          color: theme.appPrimaryText.get(),
-          opacity: isLoading ? 0.6 : 1,
-        }}
-        disabled={isLoading}
-        onPress={() => void onSubmit()}
-      >
+      <AppButton disabled={isLoading} onPress={() => void onSubmit()}>
         {isLoading ? t('auth.signIn.submitting') : t('auth.signIn.submit')}
       </AppButton>
 

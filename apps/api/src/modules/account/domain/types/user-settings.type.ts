@@ -12,6 +12,7 @@ export type UserSettings = {
   lessonSize: number;
   nativeLanguage: string;
   activeTargetLanguage: string | null;
+  showAllSourceLanguages: boolean;
   createdAt: Date;
   updatedAt: Date;
 };

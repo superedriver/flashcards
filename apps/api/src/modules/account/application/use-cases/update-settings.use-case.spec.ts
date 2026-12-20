@@ -27,6 +27,7 @@ const settings: UserSettings = {
   lessonSize: 20,
   nativeLanguage: 'en',
   activeTargetLanguage: null,
+  showAllSourceLanguages: false,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   updatedAt: new Date('2026-01-01T00:00:00.000Z'),
 };
@@ -290,5 +291,16 @@ describe('UpdateSettingsUseCase', () => {
     await expect(
       useCase.execute({ userId: 'user-1', nativeLanguage: '   ' }),
     ).rejects.toMatchObject({ code: ErrorCodes.VALIDATION_ERROR });
+  });
+
+  it('updates showAllSourceLanguages when provided', async () => {
+    const { useCase, update } = createUseCase();
+
+    await useCase.execute({ userId: 'user-1', showAllSourceLanguages: true });
+
+    expect(update).toHaveBeenCalledWith({
+      userId: 'user-1',
+      showAllSourceLanguages: true,
+    });
   });
 });

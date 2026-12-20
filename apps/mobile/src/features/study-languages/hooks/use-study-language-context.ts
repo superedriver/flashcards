@@ -69,6 +69,7 @@ export function useStudyLanguageContext() {
     studyLanguages.find((item) => item.languageCode === activeTargetLanguage)?.language ?? null
 
   const nativeLanguage = bootstrapData?.myAccount.settings.nativeLanguage ?? null
+  const showAllSourceLanguages = bootstrapData?.myAccount.settings.showAllSourceLanguages ?? false
 
   const needsStudyLanguageOnboarding =
     bootstrapData?.myAccount.needsStudyLanguageOnboarding ??
@@ -111,6 +112,7 @@ export function useStudyLanguageContext() {
     refetch,
     setActiveTargetLanguage,
     settingActive,
+    showAllSourceLanguages,
     studyLanguages,
   }
 }

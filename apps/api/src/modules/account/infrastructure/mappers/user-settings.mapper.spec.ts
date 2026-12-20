@@ -12,6 +12,7 @@ const prismaSettings = {
   lessonSize: 25,
   nativeLanguage: 'en',
   activeTargetLanguage: null,
+  showAllSourceLanguages: false,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   updatedAt: new Date('2026-06-01T00:00:00.000Z'),
 };
@@ -30,6 +31,7 @@ describe('user-settings.mapper', () => {
       lessonSize: 25,
       nativeLanguage: 'en',
       activeTargetLanguage: null,
+      showAllSourceLanguages: false,
       createdAt: prismaSettings.createdAt,
       updatedAt: prismaSettings.updatedAt,
     });

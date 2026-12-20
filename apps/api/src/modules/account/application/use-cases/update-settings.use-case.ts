@@ -24,6 +24,7 @@ export type UpdateSettingsInput = {
   audioAutoplayEnabled?: boolean;
   lessonSize?: number;
   nativeLanguage?: string;
+  showAllSourceLanguages?: boolean;
 };
 
 export type UpdateSettingsResult = UserSettings;
@@ -66,6 +67,7 @@ export class UpdateSettingsUseCase {
       audioAutoplayEnabled?: boolean;
       lessonSize?: number;
       nativeLanguage?: string;
+      showAllSourceLanguages?: boolean;
     } = {};
 
     if (input.interfaceLocale !== undefined) {
@@ -168,6 +170,10 @@ export class UpdateSettingsUseCase {
       }
 
       updateData.nativeLanguage = nativeLanguage;
+    }
+
+    if (input.showAllSourceLanguages !== undefined) {
+      updateData.showAllSourceLanguages = input.showAllSourceLanguages;
     }
 
     const existingSettings = await this.userSettingsRepository.findByUserId(

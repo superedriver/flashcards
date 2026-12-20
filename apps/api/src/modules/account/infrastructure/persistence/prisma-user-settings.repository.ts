@@ -38,6 +38,7 @@ export class PrismaUserSettingsRepository implements UserSettingsRepositoryPort 
       lessonSize?: number;
       nativeLanguage?: string;
       activeTargetLanguage?: string | null;
+      showAllSourceLanguages?: boolean;
     } = {};
 
     if (input.interfaceLocale !== undefined) {
@@ -74,6 +75,10 @@ export class PrismaUserSettingsRepository implements UserSettingsRepositoryPort 
 
     if (input.activeTargetLanguage !== undefined) {
       data.activeTargetLanguage = input.activeTargetLanguage;
+    }
+
+    if (input.showAllSourceLanguages !== undefined) {
+      data.showAllSourceLanguages = input.showAllSourceLanguages;
     }
 
     const settings = await this.prisma.userSettings.update({

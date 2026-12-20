@@ -6,6 +6,7 @@ import { useTheme } from 'tamagui'
 import { LanguageCatalogModal } from '@/features/study-languages/components/language-catalog-modal'
 import { StudyLanguagesListModal } from '@/features/study-languages/components/study-languages-list-modal'
 import { useStudyLanguageContext } from '@/features/study-languages/hooks/use-study-language-context'
+import { LanguageFlag } from '@/ui/components'
 import { AppText } from '@/ui/primitives'
 
 export function StudyLanguageSelector() {
@@ -44,7 +45,7 @@ export function StudyLanguageSelector() {
           {loading && !activeLanguage ? (
             <ActivityIndicator size="small" />
           ) : (
-            <AppText style={{ fontSize: 22 }}>{flag}</AppText>
+            <LanguageFlag flag={flag} size={26} />
           )}
         </Pressable>
 

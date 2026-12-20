@@ -126,6 +126,7 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
   async findDueCandidatesForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
     now: Date;
     limit?: number;
   }): Promise<LessonQueueCandidate[]> {
@@ -141,6 +142,9 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
             deletedAt: null,
             ownerId: input.userId,
             targetLanguage: input.targetLanguage,
+            ...(input.sourceLanguage != null
+              ? { sourceLanguage: input.sourceLanguage }
+              : {}),
           },
         },
       },
@@ -201,6 +205,7 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
   async countDueForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
     now: Date;
   }): Promise<number> {
     return this.prisma.cardReviewState.count({
@@ -215,6 +220,9 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
             deletedAt: null,
             ownerId: input.userId,
             targetLanguage: input.targetLanguage,
+            ...(input.sourceLanguage != null
+              ? { sourceLanguage: input.sourceLanguage }
+              : {}),
           },
         },
       },
@@ -245,6 +253,7 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
   async countLearningGroupsForOwnDecksWithTargetLanguage(input: {
     userId: string;
     targetLanguage: string;
+    sourceLanguage?: string | null;
   }): Promise<LearningGroupCounts> {
     const rows = await this.prisma.cardReviewState.groupBy({
       by: ['learningStep'],
@@ -256,6 +265,9 @@ export class PrismaCardReviewStateRepository implements CardReviewStateRepositor
             deletedAt: null,
             ownerId: input.userId,
             targetLanguage: input.targetLanguage,
+            ...(input.sourceLanguage != null
+              ? { sourceLanguage: input.sourceLanguage }
+              : {}),
           },
         },
       },

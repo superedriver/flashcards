@@ -12,6 +12,7 @@ type PrismaUserSettingsRecord = {
   lessonSize: number;
   nativeLanguage: string;
   activeTargetLanguage: string | null;
+  showAllSourceLanguages: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -31,6 +32,7 @@ export function toUserSettings(
     lessonSize: settings.lessonSize,
     nativeLanguage: settings.nativeLanguage,
     activeTargetLanguage: settings.activeTargetLanguage,
+    showAllSourceLanguages: settings.showAllSourceLanguages,
     createdAt: settings.createdAt,
     updatedAt: settings.updatedAt,
   };

@@ -13,7 +13,7 @@ import {
 import { LanguageCatalogModal } from '@/features/study-languages/components/language-catalog-modal'
 import { useLanguagesQuery } from '@/graphql/generated'
 import { AppInput, AppText } from '@/ui/primitives'
-import { ErrorState, FieldLabel, FormFieldError } from '@/ui/components'
+import { ErrorState, FieldLabel, FormFieldError, LanguageFlag } from '@/ui/components'
 import { buttonA11yProps } from '@/ui/utils/accessibility'
 
 const DECK_FORM_MAX_WIDTH = 640
@@ -33,13 +33,15 @@ type DeckFormProps = {
 function LanguageSelectorRow({
   accessibilityLabel,
   caption,
-  displayValue,
+  flag,
+  name,
   isEmpty,
   onPress,
 }: {
   accessibilityLabel: string
   caption: string
-  displayValue: string
+  flag: string | null
+  name: string
   isEmpty: boolean
   onPress: () => void
 }) {
@@ -57,6 +59,7 @@ function LanguageSelectorRow({
           minHeight: 36,
         }}
       >
+        {flag ? <LanguageFlag flag={flag} size={18} /> : null}
         <AppText
           numberOfLines={1}
           style={{
@@ -66,7 +69,7 @@ function LanguageSelectorRow({
             fontWeight: '600',
           }}
         >
-          {displayValue}
+          {name}
         </AppText>
         <Ionicons color={theme.appTextMuted.get()} name="chevron-forward" size={16} />
       </Pressable>
@@ -171,14 +174,12 @@ export function DeckForm({
     onClearError?.()
   }
 
-  function renderLanguageValue(code: string) {
+  function getLanguageDisplay(code: string): { flag: string | null; name: string } {
     const language = languagesByCode.get(code)
-
     if (!language) {
-      return code || t('decks.deckForm.languagePlaceholder')
+      return { flag: null, name: code || t('decks.deckForm.languagePlaceholder') }
     }
-
-    return `${language.flag} ${language.nativeName}`
+    return { flag: language.flag, name: language.nativeName }
   }
 
   const openPicker = (field: 'targetLanguage' | 'sourceLanguage') => {
@@ -259,14 +260,14 @@ export function DeckForm({
               <LanguageSelectorRow
                 accessibilityLabel={t('decks.deckForm.targetLanguage')}
                 caption={t('decks.deckForm.targetShort')}
-                displayValue={renderLanguageValue(targetLanguage ?? '')}
+                {...getLanguageDisplay(targetLanguage ?? '')}
                 isEmpty={!targetLanguage}
                 onPress={() => openPicker('targetLanguage')}
               />
               <LanguageSelectorRow
                 accessibilityLabel={t('decks.deckForm.sourceLanguage')}
                 caption={t('decks.deckForm.sourceShort')}
-                displayValue={renderLanguageValue(sourceLanguage ?? '')}
+                {...getLanguageDisplay(sourceLanguage ?? '')}
                 isEmpty={!sourceLanguage}
                 onPress={() => openPicker('sourceLanguage')}
               />
