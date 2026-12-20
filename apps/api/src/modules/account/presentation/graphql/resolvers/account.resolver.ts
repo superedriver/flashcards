@@ -85,6 +85,7 @@ export class AccountResolver {
       audioAutoplayEnabled: input.audioAutoplayEnabled,
       lessonSize: input.lessonSize,
       nativeLanguage: input.nativeLanguage,
+      showAllSourceLanguages: input.showAllSourceLanguages,
     });
 
     return {

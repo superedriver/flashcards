@@ -331,3 +331,28 @@ TASK-47.08 Bugfix: showAllSourceLanguages toggle does not update UI or deck list
 ```
 
 ---
+
+# TASK-47.09 Bugfix: updateSettings resolver does not pass showAllSourceLanguages to use case
+
+## Status
+
+DONE
+
+## Context
+
+`account.resolver.ts` mapped all fields from `UpdateSettingsInput` to `UpdateSettingsUseCase` input manually. `showAllSourceLanguages` was added to the input class and the use case in TASK-47.02, but was never added to the resolver mapping. The mutation accepted the field, the use case handled it, but the resolver silently dropped it — so the value was never persisted to the database.
+
+## Files Modified
+
+```txt
+apps/api/src/modules/account/presentation/graphql/resolvers/account.resolver.ts
+docs/tasks/47-deck-language-pair-filter.md
+```
+
+## Expected Commit Message
+
+```txt
+TASK-47.09 Bugfix: updateSettings resolver does not pass showAllSourceLanguages to use case
+```
+
+---
